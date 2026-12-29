@@ -23,7 +23,7 @@ const { crumbs, kicker, index = '01', name, title, lead, figure, escena, status,
 ---
 <section class:list={['phero theme-dark', { 'phero--escena': escena, 'phero--largo': name.length > 14 }]} data-arte={escena ? '' : undefined}>
   <div class="phero-fig" aria-hidden="true" data-speed={escena ? undefined : '0.25'}>
-    <Figure kind={figure} number={index} seed={seed} annotate={!escena} spin />
+    <Figure kind={figure} number={index} seed={seed} annotate={false} spin />
   </div>
   {escena && <div class="phero-luz"><Rocio color="#ffd7a3" densidad={0.5} /></div>}
   <div class="wrap phero-in">
