@@ -123,7 +123,7 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
   .escena :is(.mece, .ondea, .saluda, .ala, .aleta, .cabecea, .empeno, .gira, .lanza, .empuja, .busca, .titila, .tiembla, .pelo, .parpadea, .asiente, .late, .cuida, .revolotea, .alcanza, .atrapado) { transform-origin: var(--o); }
   /* El búho vuela junto a la niña; en el celular, a su derecha, para no salirse de la pantalla */
   .escena .lejos { transform: translate(-50px, 340px); }
-  @media (max-width: 999px) { .escena .lejos { transform: translate(845px, 55px); } }
+  @media (max-width: 999px) { .escena .lejos { transform: translate(765px, 45px); } }
   .escena .alivio { fill: var(--acento); opacity: 0; transform-origin: 1106px 296px; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -188,6 +188,6 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
   @keyframes busca { from { transform: rotate(-3.5deg); } to { transform: rotate(3deg); } }
   @keyframes titila { from { transform: scale(0.9) rotate(-5deg); } to { transform: scale(1.12) rotate(6deg); } }
   @keyframes lejos { from { transform: translate(-70px, 390px); } to { transform: translate(-30px, 290px); } }
-  @keyframes lejos-celular { from { transform: translate(830px, 90px); } to { transform: translate(860px, 20px); } }
+  @keyframes lejos-celular { from { transform: translate(750px, 70px); } to { transform: translate(785px, 10px); } }
   @keyframes pelo { from { transform: skewX(-1.6deg); } to { transform: skewX(2.6deg); } }
 </style>
