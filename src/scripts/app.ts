@@ -103,7 +103,7 @@ function splits() {
       onSplit(self) {
         const targets = chars ? self.chars : self.lines;
         return gsap.from(targets, {
-          yPercent: 110,
+          yPercent: 150,
           rotate: chars ? 6 : 2,
           transformOrigin: '0% 100%',
           duration: chars ? 1.1 : 1.2,

@@ -64,7 +64,7 @@ const featured = cases.slice(0, 4);
     <div class="wrap hero-in">
       <p class="kicker hero-kicker" data-reveal><b>Gen.Health</b> La solución de Geniality para la salud</p>
       <h1 class="t-mega hero-title" data-split="chars">
-        El saber<br />médico, <span class="serif-em accent">vivo.</span>
+        El saber <br />médico, <span class="serif-em accent">vivo.</span>
       </h1>
       <div class="hero-foot">
         <p class="t-lead" data-reveal>
@@ -112,7 +112,7 @@ const featured = cases.slice(0, 4);
           </ol>
         </div>
         <svg class="paths-curve" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
-          <path data-draw-scrub d="M10 150 C 200 20, 330 190, 520 110 S 860 10, 1000 90 S 1150 160, 1190 60" />
+          <path data-draw-scrub d="M556 50 C 660 2, 800 78, 930 46 S 1130 20, 1160 96 S 1080 176, 1012 150" />
         </svg>
       </div>
       <div class="cambio-orden"><RuidoOrden semilla={5} /></div>
@@ -201,7 +201,8 @@ const featured = cases.slice(0, 4);
               <circle r="150" class="core-ring" />
               <circle r="118" class="core-fill" />
               <text text-anchor="middle" dy="-6" class="core-t">Gen.oma</text>
-              <text text-anchor="middle" dy="26" class="core-s">el conocimiento, en el centro</text>
+              <text text-anchor="middle" dy="24" class="core-s">el conocimiento,</text>
+              <text text-anchor="middle" dy="44" class="core-s">en el centro</text>
             </g>
           </svg>
         </div>
@@ -254,7 +255,7 @@ const featured = cases.slice(0, 4);
   </section>
 
   <!-- ───────── ARMONÓGRAFO -->
-  <section class="harmo" aria-labelledby="harmo-t" data-harmo-section>
+  <section class="harmo muro" aria-labelledby="harmo-t" data-harmo-section>
     <div class="harmo-stage">
       <canvas class="harmo-canvas" data-harmo aria-hidden="true"></canvas>
       <div class="wrap harmo-text">
@@ -370,7 +371,9 @@ const featured = cases.slice(0, 4);
 <style>
   /* HERO */
   .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; padding: calc(var(--header-h) + 24px) 0 clamp(40px, 6vw, 80px); }
-  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Las semillas se apagan detrás del menú y del texto, para que se lean sin esfuerzo */
+  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 56px, #000 130px, #000 46%, rgba(0, 0, 0, 0.22) 64%); mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 56px, #000 130px, #000 46%, rgba(0, 0, 0, 0.22) 64%); }
+  @media (min-width: 1000px) { .hero-canvas { -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 56px, #000 130px), radial-gradient(56% 42% at 20% 88%, rgba(0, 0, 0, 0.12) 62%, #000); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 56px, #000 130px), radial-gradient(56% 42% at 20% 88%, rgba(0, 0, 0, 0.12) 62%, #000); mask-composite: intersect; } }
   .hero::before { content: ''; position: absolute; inset: auto -10% -46% 34%; height: 96%; background: radial-gradient(closest-side, rgba(250, 146, 9, 0.3), rgba(250, 146, 9, 0.1) 55%, transparent); pointer-events: none; }
   .hero h1 .accent { color: var(--spark); }
   .hero-in { position: relative; z-index: 1; display: grid; gap: clamp(20px, 3vw, 40px); pointer-events: none; }
@@ -402,8 +405,9 @@ const featured = cases.slice(0, 4);
   .node { padding: 0; }
   .node.solid { color: var(--moss); }
   .node.question { padding: 8px 16px; border: 1.5px dashed var(--spark); border-radius: 999px; color: #8a5510; }
-  .paths-curve { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.6; }
+  .paths-curve { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.6; }
   .paths-curve path { fill: none; stroke: var(--sepia); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  @media (min-width: 1200px) { .paths-curve { display: block; } }
   .cambio-orden { margin-top: 12px; color: var(--ink); }
   .cambio-puente { max-width: 38ch; margin-left: auto; margin-top: 18px; }
   .cambio-answer { margin-top: clamp(24px, 4vw, 56px); }
@@ -489,7 +493,7 @@ const featured = cases.slice(0, 4);
   .genoma-text .btn { justify-self: start; }
 
   /* ARMONÓGRAFO */
-  .harmo { position: relative; background: url('../assets/textura/muro.webp') 0 0 / 560px, var(--paper); }
+  .harmo { background: var(--paper); }
   .harmo-stage { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; }
   .harmo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .harmo-text { position: relative; z-index: 1; display: grid; gap: 24px; max-width: 1100px; margin-left: 0; pointer-events: none; }
