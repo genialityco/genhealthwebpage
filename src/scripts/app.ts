@@ -119,7 +119,10 @@ function splits() {
 }
 
 function reveals() {
-  ScrollTrigger.batch('[data-reveal]', {
+  // Lo de la entrada se muestra al cargar: abajo de la pantalla, los botones esperarían a que alguien se desplazara
+  const entrada = $$('[data-hero] [data-reveal], .phero [data-reveal]');
+  if (entrada.length) gsap.fromTo(entrada, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.3 });
+  ScrollTrigger.batch($$('[data-reveal]').filter((el) => !entrada.includes(el)), {
     start: 'top 90%',
     once: true,
     onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, overwrite: true }),
