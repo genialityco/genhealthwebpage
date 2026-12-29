@@ -235,8 +235,10 @@ function cycle(mm: gsap.MatchMedia) {
     return () => st.kill();
   });
   mm.add('(max-width: 999px)', () => {
-    nodes.forEach((nd) => nd.classList.add('is-on'));
+    nodes.forEach((nd) => nd.classList.remove('is-on'));
     gsap.to(rotor, { rotation: 360, svgOrigin: '0 0', duration: 90, repeat: -1, ease: 'none' });
+    /* los números giran al revés para quedar siempre derechos */
+    gsap.to(nodes.map((nd) => nd.querySelector('text')), { rotation: -360, transformOrigin: '50% 50%', duration: 90, repeat: -1, ease: 'none' });
   });
 }
 
