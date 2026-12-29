@@ -4,7 +4,6 @@ import votando from '@/assets/img/acho-2026-votando-de-espaldas.jpg';
 import totem from '@/assets/img/acho-2026-totem-de-espaldas.jpg';
 import aquaepi from '@/assets/img/aquaepi-2026-totem.jpg';
 import esmoversePantalla from '@/assets/img/esmoverse-pantalla.jpg';
-import esmoverseApp from '@/assets/img/esmoverse-app.jpg';
 import pepper from '@/assets/img/pepper-robot.jpg';
 import pepperAnfitrion from '@/assets/img/pepper-anfitrion.jpg';
 import desafiando from '@/assets/img/desafiando-el-cancer.jpg';
@@ -272,7 +271,6 @@ export const products: Product[] = [
     ],
     gallery: [
       { src: esmoversePantalla, alt: 'Dos personas frente a una pantalla con una molécula digital de conexiones', caption: `${REFERENCIA} · Diseño para un congreso de oncología, 2026` },
-      { src: esmoverseApp, alt: 'Una mano sostiene un celular con la aplicación de encuentros', caption: REFERENCIA },
     ],
     faqs: [
       { q: '¿Qué datos ven los patrocinadores?', a: 'Solo reportes generales de participación. Los datos personales quedan con la asociación y con la autorización de cada médico.' },
