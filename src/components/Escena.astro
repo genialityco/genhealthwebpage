@@ -1,0 +1,188 @@
+---
+/**
+ * Una escena dibujada con código: cada figura está hecha de piezas (cabeza, brazo, ala) que giran sobre su articulación.
+ *   color    la tinta es el `color` CSS; el detalle, `--acento`
+ *   --p      avance de la escena, de 0 a 1 (en el dominó lo mueve escenas.js)
+ * Lo que depende de una línea viva (hilos, bufanda, dominó) lo mueve `scripts/escenas.js`.
+ * Sin JavaScript, o con menos movimiento, queda el dibujo quieto y completo.
+ */
+import { ENREDADO, LIBRE, SUELTO, cinta, curva } from '@/scripts/curvas.js';
+interface Props { nombre: string; alt?: string; class?: string }
+const { nombre, alt = '', class: clase } = Astro.props;
+const cajas: Record<string, string> = {
+  curita: '590 -14 830 640', mariposas: '60 40 1420 960', lata: '0 0 1335 1140', latas: '0 0 1530 612', vuelo: '0 0 1070 1064',
+  cuerda: '180 0 1080 963', avion: '0 0 1260 748', domino: '0 0 1620 763', telescopio: '0 0 890 988', bufanda: '0 0 667 988',
+};
+/* globos de diálogo iguales: x, y, tamaño */
+const globos = [[560, 470, 0.9], [800, 380, 1.1], [1010, 520, 0.95], [840, 610, 0.8], [1130, 300, 1.05], [930, 180, 0.85], [1240, 560, 1], [1290, 130, 0.9], [1090, 720, 1], [700, 760, 0.75], [1330, 380, 0.8]];
+const caja = cajas[nombre], [, , an, al] = caja.split(' ');
+const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556, 714, 21, 0.28], ['f4', 742, 714, 21, 0.4], ['f5', 998, 714, 22, 0.54]] as const;
+---
+<div class:list={['escena', `escena--${nombre}`, clase]} style={`aspect-ratio:${an}/${al}`} data-escena={nombre}>
+  <svg viewBox={caja} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'}>
+    {nombre === 'curita' && <Fragment>
+      <use href="#t-doctora-cuerpo" /><use href="#t-doctora-cabeza" class="asiente" style="--o:822px 205px" />
+      <use href="#t-hala-cuerpo" /><use href="#t-hala-cabeza" class="mece" style="--o:1298px 165px" />
+      <use href="#t-doctora-brazo" />
+      <ellipse class="alivio" cx="1106" cy="296" rx="74" ry="52" /><use href="#t-cura-t" class="acento late" style="--o:1106px 296px" />
+      <g transform="rotate(-8 1315 222)"><use href="#t-hala-brazo" class="cuida" style="--o:1315px 222px" /></g>
+    </Fragment>}
+
+    {nombre === 'mariposas' && <Fragment>
+      {globos.map(([x, y, k], i) => <g transform={`translate(${x} ${y}) scale(${k})`}><use href="#t-globo-t" class="revolotea" style={`--n:${i};--o:95px 72px`} /></g>)}
+      <use href="#t-adios-cuerpo" /><use href="#t-adios-cabeza" class="mece" style="--o:190px 555px" />
+      <g class="alcanza" style="--o:196px 604px">
+        <g transform="translate(486 96) scale(.95)"><use href="#t-globo-limpio" class="acento atrapado" style="--o:95px 72px" /></g>
+        <use href="#t-red-t" /><use href="#t-adios-brazo" />
+      </g>
+    </Fragment>}
+
+    {nombre === 'lata' && <Fragment>
+      <use href="#t-oye-suelo" /><use href="#t-oye-lata" /><use href="#t-oye-cuerpo" />
+      <g class="mece" style="--o:1060px 325px"><use href="#t-oye-arriba" /><use href="#t-oye-ojoI" /><use href="#t-oye-ojoD" /><use href="#t-oye-boca" class="boca" /></g>
+      <path class="linea hilo-vivo" data-hilo d={curva(SUELTO)} />
+      <g data-pulsos></g>
+    </Fragment>}
+
+    {nombre === 'latas' && <Fragment>
+      <use href="#t-nina-cuerpo" />
+      <g class="mece" style="--o:148px 150px"><use href="#t-nina-trenza" class="ondea" style="--o:86px 80px" /><use href="#t-nina-cabeza" /></g>
+      <use href="#t-nina-brazo" class="mece mece--b" style="--o:140px 210px" />
+      <g transform="translate(803 8) scale(.53)"><use href="#t-oye-cuerpo" /><g class="mece mece--b" style="--o:1060px 325px"><use href="#t-oye-arriba" /><use href="#t-oye-ojoI" /><use href="#t-oye-ojoD" /><use href="#t-oye-boca" class="boca" /></g></g>
+      <path class="linea fina" data-hilo d={curva(ENREDADO)} data-libre={curva(LIBRE)} />
+      <g data-pulsos></g>
+    </Fragment>}
+
+    {nombre === 'vuelo' && <Fragment>
+      <use href="#t-adios-cuerpo" /><use href="#t-adios-cabeza" class="mece" style="--o:190px 555px" /><use href="#t-adios-brazo" class="saluda" style="--o:196px 604px" />
+      <g class="flota">
+        <use href="#t-vuela-alaI" class="ala" style="--o:545px 335px;--g:1" /><use href="#t-vuela-alaD" class="ala" style="--o:820px 340px;--g:-1" />
+        <use href="#t-llavin-t" class="acento" /><use href="#t-vuela-cuerpo" /><use href="#t-vuela-antena" /><use href="#t-vuela-cabeza" />
+        <g class="parpadea" style="--o:680px 168px"><use href="#t-vuela-ojoI" /><use href="#t-vuela-ojoD" /></g>
+      </g>
+    </Fragment>}
+
+    {nombre === 'cuerda' && <Fragment>
+      <use href="#t-sentado-suelo" /><use href="#t-sentado-cuerpo" />
+      <use href="#t-sentado-alaI" class="aleta" style="--o:815px 500px;--g:1" /><use href="#t-sentado-alaD" class="aleta" style="--o:1172px 500px;--g:-1" />
+      <g class="cabecea" style="--o:990px 455px"><ellipse class="luz-ojo despierta" cx="990" cy="268" rx="182" ry="112" /><use href="#t-sentado-antena" class="antena" /><use href="#t-sentado-cabeza" />
+        <g class="parpadea" style="--o:990px 278px"><g class="mirada"><use href="#t-sentado-ojoI" /><use href="#t-sentado-ojoD" /></g></g></g>
+      <use href="#t-llave-t" class="acento gira" style="--o:640px 609px" />
+      <use href="#t-da-cuerpo" /><use href="#t-da-cabeza" class="mece" style="--o:345px 250px" /><use href="#t-da-brazo" class="empeno" style="--o:340px 335px" />
+    </Fragment>}
+
+    {nombre === 'avion' && <Fragment>
+      <path class="estela" d="M1150 70C1330-60 1180-250 960-170S640 120 420 40 120-150-160-120" pathLength="100" />
+      <use href="#t-lanza-cajas" /><use href="#t-lanza-cuerpo" /><use href="#t-lanza-cabeza" class="mece" style="--o:1018px 105px" /><use href="#t-lanza-brazo" class="lanza" style="--o:1014px 138px" />
+      <g class="vuelo-papel"><g transform="rotate(35) translate(-1199 -50)"><use href="#t-avion-t" class="acento" /></g></g>
+    </Fragment>}
+
+    {nombre === 'domino' && <Fragment>
+      <use href="#t-empuja-suelo" /><use href="#t-empuja-cuerpo" /><use href="#t-empuja-cabeza" class="mece" style="--o:186px 478px" /><use href="#t-empuja-brazo" class="empuja" style="--o:190px 510px" />
+      {fichas.map(([f, x, y, g, t]) => <use href={`#t-empuja-${f}`} class="cae" style={`--o:${x}px ${y}px;--g:${g};--t:${t}`} />)}
+      <g class="cae" style="--o:1346px 714px;--g:5;--t:.74"><use href="#t-ficha-t" class="acento tiembla" style="--o:1346px 714px" /></g>
+    </Fragment>}
+
+    {nombre === 'telescopio' && <Fragment>
+      <use href="#t-mira-cuerpo" /><use href="#t-mira-suelo" /><use href="#t-mira-arriba" class="busca" style="--o:188px 440px" />
+      <g class="titila" style="--o:805px 90px"><use href="#t-estrella-t" class="acento" /></g>
+    </Fragment>}
+
+    {nombre === 'bufanda' && <Fragment>
+      <g class="lejos"><g transform="translate(-250 -120) scale(.23)">
+        <use href="#t-vuela-alaI" class="ala" style="--o:545px 335px;--g:1" /><use href="#t-vuela-alaD" class="ala" style="--o:820px 340px;--g:-1" /><use href="#t-vuela-cuerpo" /><use href="#t-vuela-cabeza" /><use href="#t-vuela-ojoI" /><use href="#t-vuela-ojoD" />
+      </g></g>
+      <use href="#t-abraza-suelo" />
+      <use href="#t-abraza-brazoI" class="alza" style="--o:236px 318px;--g:-1" />
+      <g class="alza" style="--o:424px 322px;--g:1"><path d="M408 312L470 262 536 298 452 350 416 352Z" /><use href="#t-abraza-brazoD" /></g>
+      <use href="#t-abraza-cuerpo" />
+      <path class="acento" data-cinta d={cinta(0.6)} />
+      <use href="#t-nudo-t" class="acento" />
+      <use href="#t-abraza-cabeza" class="pelo" style="--o:328px 20px" />
+    </Fragment>}
+  </svg>
+</div>
+<script>import '@/scripts/escenas.js';</script>
+<style is:global>
+  .escena { position: relative; color: var(--azul); --acento: var(--naranja); --brillo: #ffe8cc; }
+  .escena svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+  .escena .acento { fill: var(--acento); }
+  .escena .linea { fill: none; stroke: var(--acento); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .escena .fina { stroke-width: 8; }
+  .escena .tinta { stroke: currentColor; stroke-width: 5.5; }
+  .escena .brillo { fill: var(--brillo); }
+  .escena .hilo-vivo { stroke-width: 10; }
+  .escena .luz-ojo { fill: #ffd28f; }
+  .escena .estela { fill: none; stroke: currentColor; stroke-width: 4; stroke-dasharray: 0.9 1.5; opacity: 0.5; }
+  .escena .vuelo-papel { transform: translate(1199px, 50px) rotate(-35deg); }
+  .escena .boca { transform-origin: 1046px 236px; transform: scale(1.16); }
+  .escena .pulso { fill: #fff6e6; }
+  .escena .pulso + .halo, .escena .halo { fill: #fff6e6; opacity: 0.28; }
+  .escena .cae { transform-origin: var(--o); transform: rotate(calc(clamp(0, (var(--p, 1) - var(--t)) * 5, 1) * var(--g) * 1deg)); }
+  .escena .alza { transform-origin: var(--o); transform: rotate(calc((1 - clamp(0, var(--p, 1) * 1.5 - 0.35, 1)) * var(--g) * 62deg)); }
+  .escena :is(.mece, .ondea, .saluda, .ala, .aleta, .cabecea, .empeno, .gira, .lanza, .empuja, .busca, .titila, .tiembla, .pelo, .parpadea, .asiente, .late, .cuida, .revolotea, .alcanza, .atrapado) { transform-origin: var(--o); }
+  .escena .alivio { fill: var(--acento); opacity: 0; transform-origin: 1106px 296px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .viva .asiente { animation: asiente 5.6s ease-in-out infinite; }
+    .viva .late { animation: late 5.6s ease-in-out infinite; }
+    .viva .cuida { animation: cuida 5.6s ease-in-out infinite; }
+    .viva .alivio { animation: alivio 5.6s ease-out infinite; }
+    .viva .revolotea { animation: revolotea 4.6s ease-in-out calc(var(--n) * -0.83s) infinite alternate; }
+    .viva .alcanza { animation: alcanza 4.2s ease-in-out infinite alternate; }
+    .viva .atrapado { animation: atrapado 1.9s ease-in-out infinite alternate; }
+    .viva .mece { animation: mece 3.4s ease-in-out infinite alternate; }
+    .viva .mece--b { animation-duration: 2.7s; animation-delay: -1.2s; }
+    .viva .ondea { animation: ondea 2.1s ease-in-out infinite alternate; }
+    .viva .saluda { animation: saluda 0.9s ease-in-out infinite alternate; }
+    .viva .flota { animation: flota 3.2s ease-in-out infinite alternate; }
+    .viva .ala { animation: ala 0.8s ease-in-out infinite alternate; }
+    .viva .parpadea { animation: parpadea 5.2s infinite; }
+    .viva .gira { animation: gira 2.6s ease-in-out infinite; }
+    .viva .empeno { animation: empeno 1.3s ease-in-out infinite alternate; }
+    .viva .aleta { animation: aleta 2.6s ease-in-out infinite; }
+    .viva .cabecea { animation: cabecea 5.2s ease-in-out infinite; }
+    .viva .despierta { animation: despierta 5.2s ease-in-out infinite; }
+    .viva .mirada { animation: mirada 5.2s ease-in-out infinite; }
+    .viva .antena { animation: antena 1.3s steps(1) infinite; }
+    .viva .lanza { animation: lanza 9s var(--curva) infinite; }
+    .viva .estela { animation: estela 9s linear infinite; }
+    .viva .vuelo-papel { offset-path: path('M1150 70C1330-60 1180-250 960-170S640 120 420 40 120-150-160-120'); transform: none; animation: papel 9s cubic-bezier(0.3, 0.1, 0.6, 1) infinite; }
+    .viva .empuja { animation: empuja 1.7s ease-in-out infinite alternate; }
+    .viva .tiembla { animation: tiembla 1.9s ease-in-out infinite; }
+    .viva .busca { animation: busca 6s ease-in-out infinite alternate; }
+    .viva .titila { animation: titila 1.8s ease-in-out infinite alternate; }
+    .viva .lejos { animation: lejos 16s ease-in-out infinite alternate; }
+    .viva .pelo { animation: pelo 2.4s ease-in-out infinite alternate; }
+  }
+  /* El niño aprieta la curita, algo se alivia, y la médica asiente */
+  @keyframes cuida { 0%, 12%, 60%, 100% { transform: rotate(3.5deg); } 28%, 44% { transform: none; } }
+  @keyframes late { 0%, 24%, 60%, 100% { transform: none; } 32% { transform: scale(0.93); } 42% { transform: scale(1.07); } }
+  @keyframes alivio { 0%, 30% { opacity: 0; transform: scale(0.7); } 40% { opacity: 0.34; } 78%, 100% { opacity: 0; transform: scale(2.1); } }
+  @keyframes asiente { 0%, 34%, 100% { transform: rotate(-1.4deg); } 56%, 74% { transform: rotate(4deg); } }
+  @keyframes revolotea { from { transform: translate(-16px, 20px) rotate(-5deg); } to { transform: translate(18px, -24px) rotate(6deg); } }
+  @keyframes alcanza { from { transform: rotate(-2.4deg); } to { transform: rotate(3.6deg); } }
+  @keyframes atrapado { from { transform: translate(-3px, 5px) rotate(-6deg); } to { transform: translate(4px, -4px) rotate(7deg); } }
+  @keyframes mece { from { transform: rotate(-2deg); } to { transform: rotate(2.4deg); } }
+  @keyframes ondea { from { transform: rotate(-9deg); } to { transform: rotate(13deg); } }
+  @keyframes saluda { from { transform: rotate(-9deg); } to { transform: rotate(15deg); } }
+  @keyframes flota { from { transform: translate(0, 26px) rotate(-1deg); } to { transform: translate(14px, -22px) rotate(1.4deg); } }
+  @keyframes ala { from { transform: rotate(calc(var(--g) * 9deg)); } to { transform: rotate(calc(var(--g) * -13deg)); } }
+  @keyframes parpadea { 0%, 44%, 50%, 100% { transform: none; } 47% { transform: scaleY(0.08); } }
+  @keyframes gira { 0% { transform: scaleY(1); } 50% { transform: scaleY(-1); } 100% { transform: scaleY(1); } }
+  @keyframes empeno { from { transform: rotate(-1.6deg); } to { transform: rotate(2deg); } }
+  @keyframes aleta { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(calc(var(--g) * 16deg)); } 80% { transform: rotate(calc(var(--g) * 4deg)); } 90% { transform: rotate(calc(var(--g) * 14deg)); } }
+  @keyframes cabecea { 0%, 40%, 100% { transform: rotate(-1.5deg); } 55%, 85% { transform: rotate(3.5deg); } }
+  @keyframes despierta { 0%, 100% { opacity: 0.25; } 50%, 85% { opacity: 1; } }
+  @keyframes mirada { 0%, 40%, 100% { transform: translateX(-12px); } 55%, 85% { transform: translate(10px, -4px); } }
+  @keyframes antena { 0%, 50% { fill: var(--acento); } 51%, 100% { fill: currentColor; } }
+  @keyframes lanza { 0% { transform: rotate(-16deg); } 7%, 60% { transform: rotate(10deg); } 90%, 100% { transform: rotate(-16deg); } }
+  @keyframes estela { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -24; } }
+  @keyframes papel { 0% { offset-distance: 0%; opacity: 0; } 4% { opacity: 1; } 88% { opacity: 1; } 96%, 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes empuja { from { transform: rotate(3deg); } to { transform: rotate(-3deg); } }
+  @keyframes tiembla { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(2.4deg); } }
+  @keyframes busca { from { transform: rotate(-3.5deg); } to { transform: rotate(3deg); } }
+  @keyframes titila { from { transform: scale(0.9) rotate(-5deg); } to { transform: scale(1.12) rotate(6deg); } }
+  @keyframes lejos { from { transform: translate(-60px, 40px); } to { transform: translate(120px, -60px); } }
+  @keyframes pelo { from { transform: skewX(-1.6deg); } to { transform: skewX(2.6deg); } }
+</style>

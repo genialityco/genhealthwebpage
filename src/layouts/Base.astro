@@ -11,19 +11,30 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** Tema de la cabecera sobre el primer bloque. */
   headerTone?: 'light' | 'dark';
+  /** La página abre con la escena viva de un producto. */
+  arte?: boolean;
 }
 
-const { title, description, image, jsonLd, headerTone = 'light' } = Astro.props;
+const { title, description, image, jsonLd, headerTone = 'light', arte = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="es-CO" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b2219" />
+    <meta name="theme-color" content="#133851" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script is:inline define:vars={{ arte }}>
+      (function () {
+        var h = document.documentElement;
+        h.classList.replace('no-js', 'js');
+        if (!arte) return;
+        h.classList.add('con-arte');
+        /* si el arte no alcanza a cargar, queda la ilustración quieta */
+        setTimeout(function () { if (!window.arteListo) h.classList.remove('con-arte'); }, 5000);
+      })();
+    </script>
     <SEO title={title} description={description} image={image} jsonLd={jsonLd} />
   </head>
   <body data-header={headerTone}>
@@ -36,7 +47,7 @@ const { title, description, image, jsonLd, headerTone = 'light' } = Astro.props;
 
     <div class="curtain" aria-hidden="true">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="curtain-path" d="M0 100 C 30 100 70 100 100 100 L100 100 L0 100Z" /></svg>
-      <span class="curtain-mark t-mono">Gen.Health · Lámina siguiente</span>
+      <span class="curtain-mark t-mono">Gen.Health</span>
     </div>
 
     <div class="cursor" aria-hidden="true">
@@ -63,6 +74,6 @@ const { title, description, image, jsonLd, headerTone = 'light' } = Astro.props;
   .curtain-path { fill: var(--ink); }
   .curtain-mark {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    color: var(--chloro); opacity: 0;
+    color: #fff; opacity: 0;
   }
 </style>

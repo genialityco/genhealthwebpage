@@ -6,6 +6,7 @@ import BlobImage from '@/components/BlobImage.astro';
 import Stats from '@/components/Stats.astro';
 import Faq from '@/components/Faq.astro';
 import CtaBand from '@/components/CtaBand.astro';
+import Borde from '@/components/Borde.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import Figure from '@/components/Figure.astro';
 import { pillars, productsOf, telemedicina, type Pillar } from '@/data/catalog';
@@ -23,26 +24,27 @@ const faqs = list.flatMap((p) => p.faqs.slice(0, 1));
 const jsonLd = [breadcrumbLd(crumbs, Astro.site!), collectionLd(pillar, list, Astro.site!), faqLd(faqs)];
 
 const pillarCases = {
-  'congresos-y-eventos': ['acn-neurologia', 'ascofame', 'cnqf', 'acis-clis'],
+  'congresos-y-eventos': ['acho-congreso-2026', 'ascofame', 'cnqf', 'acn-neurologia'],
   'educacion-medica-continua': ['ace-endocrinologia'],
-  'comunicacion-y-audiencia-medica': ['colfi', 'ascofame', 'acis-clis'],
+  'comunicacion-y-audiencia-medica': ['colfi', 'ascofame'],
   'practica-clinica': [],
   'gen-oma': [],
 }[pillar.slug];
 const related = cases.filter((c) => pillarCases.includes(c.slug));
 const statsOf = list.find((p) => p.stats)?.stats;
+const statsTitle = list.find((p) => p.stats)?.statsTitle;
 const statsSrc = list.find((p) => p.stats)?.statsSource;
 ---
-<Base title={`${pillar.name}: ${pillar.verb.toLowerCase()}`} description={pillar.description} jsonLd={jsonLd} headerTone="dark">
-  <PageHero crumbs={crumbs} kicker={`Frente ${pillar.index} · ${pillar.verb}`} index={pillar.index} name={pillar.name} title={pillar.title} lead={pillar.lead} figure={pillar.figure} />
+<Base title={`${pillar.name}: ${pillar.verb.toLowerCase()}`} description={pillar.description} jsonLd={jsonLd} headerTone="dark" arte={!!pillar.escena}>
+  <PageHero crumbs={crumbs} kicker={`${pillar.index} · ${pillar.verb}`} index={pillar.index} name={pillar.name} title={pillar.title} lead={pillar.lead} figure={pillar.figure} escena={pillar.escena} />
 
   {pillar.hero && (
     <section class="section section--tight intro">
       <div class="wrap grid">
         <div class="intro-img"><BlobImage src={pillar.hero.src} alt={pillar.hero.alt} caption={pillar.hero.caption} ratio="5 / 4" seed={3} /></div>
         <div class="intro-text">
-          <p class="annot">Frente {pillar.index}</p>
-          <p class="t-h3" data-reveal>{pillar.description}</p>
+          <p class="annot">{pillar.verb}</p>
+          <p class="t-h3 intro-p" data-reveal>{pillar.intro}</p>
           <ul class="intro-kw">{pillar.keywords.map((k) => <li class="chip"><i></i>{k}</li>)}</ul>
         </div>
       </div>
@@ -51,7 +53,7 @@ const statsSrc = list.find((p) => p.stats)?.statsSource;
 
   <section class="section theme-paper2" aria-labelledby="sol-t">
     <div class="wrap">
-      <SectionHead id="sol-t" annot={`${list.length} soluciones`} title={`Soluciones de <span class='serif-em accent'>${pillar.name.toLowerCase()}</span>`} />
+      <SectionHead id="sol-t" annot={pillar.name} title="En qué le podemos <span class='serif-em accent'>dar una mano</span>" />
       <div class="cards">
         {list.map((p, i) => <ProductCard product={p} index={i} />)}
       </div>
@@ -60,15 +62,16 @@ const statsSrc = list.find((p) => p.stats)?.statsSource;
 
   {pillar.slug === 'educacion-medica-continua' && (
     <section class="section theme-dark tele" aria-labelledby="tele-t">
+      <Borde semilla={6} />
       <div class="wrap grid">
         <div class="tele-text">
-          <p class="annot">Oportunidad 2027 · Resolución 1644 de 2026</p>
+          <p class="annot">Resolución 1644 de 2026 · Telemedicina</p>
           <h2 id="tele-t" class="t-h2" data-split>{telemedicina.title}</h2>
           <p class="t-lead soft">{telemedicina.lead}</p>
         </div>
         <ol class="tele-points">
           {telemedicina.points.map((pt, i) => (
-            <li data-reveal><span class="t-mono accent">Requisito {String(i + 1).padStart(2, "0")}</span><h3 class="t-h3">{pt.title}</h3><p class="t-body">{pt.text}</p></li>
+            <li data-reveal><span class="t-mono accent">{String(i + 1).padStart(2, "0")}</span><h3 class="t-h3">{pt.title}</h3><p class="t-body">{pt.text}</p></li>
           ))}
         </ol>
         <p class="t-mono soft tele-src">Fuente: {telemedicina.source}. Confirme el articulado vigente con su área jurídica.</p>
@@ -79,7 +82,7 @@ const statsSrc = list.find((p) => p.stats)?.statsSource;
   {statsOf && (
     <section class="section">
       <div class="wrap">
-        <SectionHead annot="Resultados" title="Lo que ya <span class='serif-em accent'>logramos</span>" />
+        <SectionHead annot="Lo que ya pasó" title={statsTitle ?? "Lo que <span class='serif-em accent'>ya pasó</span>"} />
         <Stats stats={statsOf} source={statsSrc} />
       </div>
     </section>
@@ -88,7 +91,7 @@ const statsSrc = list.find((p) => p.stats)?.statsSource;
   {related.length > 0 && (
     <section class="section section--tight cases" aria-labelledby="cs-t">
       <div class="wrap">
-        <SectionHead id="cs-t" annot="Casos" title="Proyectos que <span class='serif-em accent'>hablan por nosotros</span>" />
+        <SectionHead id="cs-t" annot="Casos" title="Lo que pasó cuando <span class='serif-em accent'>trabajamos juntos</span>" />
         <ol class="cs-grid">
           {related.map((c) => (
             <li data-reveal>
@@ -109,9 +112,9 @@ const statsSrc = list.find((p) => p.stats)?.statsSource;
       <div class="wrap grid">
         <div class="pr-fig" aria-hidden="true"><Figure kind="vesica" number="04" /></div>
         <div class="pr-text">
-          <p class="annot">Principio</p>
-          <p class="t-display" data-split>Siempre con el especialista en el centro: <span class="serif-em accent">la IA apoya, el médico decide.</span></p>
-          <p class="t-body">Gen.ON Adherencia Pacientes es educación y recordatorios bajo lineamientos de teleorientación, nunca seguimiento clínico ni telemedicina: la Resolución 1644 de 2026 no acepta WhatsApp como plataforma de telemedicina.</p>
+          <p class="annot">Lo que siempre cuidamos</p>
+          <p class="t-display" data-split>La IA apoya; <span class="serif-em accent">el especialista decide.</span></p>
+          <p class="t-body">La tecnología busca una guía, recuerda una cita o pregunta cómo va la semana. La atención, el diagnóstico y las decisiones son de los profesionales que conocen al paciente.</p>
         </div>
       </div>
     </section>
@@ -125,6 +128,7 @@ const statsSrc = list.find((p) => p.stats)?.statsSource;
   .intro-img { grid-column: 1 / -1; }
   .intro-text { grid-column: 1 / -1; display: grid; gap: 22px; align-content: center; }
   @media (min-width: 1000px) { .intro-img { grid-column: 1 / span 6; } .intro-text { grid-column: 8 / -1; } }
+  .intro-p { font-size: clamp(1.5rem, 2.5vw, 2.5rem); line-height: 1.14; text-wrap: pretty; }
   .intro-kw { display: flex; flex-wrap: wrap; gap: 8px; }
   .cards { display: grid; gap: 16px; }
   @media (min-width: 700px) { .cards { grid-template-columns: repeat(2, 1fr); } }

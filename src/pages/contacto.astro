@@ -5,21 +5,21 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import { site, startHere } from '@/data/site';
 import { breadcrumbLd } from '@/lib/ld';
 const crumbs = [{ name: 'Inicio', href: '/' }, { name: 'Contacto', href: '/contacto/' }];
-const description = 'Agende una reunión corta con Gen.Health para conocer a su asociación, IPS o compañía farmacéutica y recibir una propuesta a la medida.';
+const description = 'Escríbale a Gen.Health por WhatsApp o por correo. Cuéntenos de su asociación, su clínica o su congreso médico y conversamos sobre lo que quiere lograr.';
 const jsonLd = [
   breadcrumbLd(crumbs, Astro.site!),
   { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contacto Gen.Health', url: new URL('/contacto/', Astro.site).href, about: { '@id': new URL('/#organizacion', Astro.site).href } },
 ];
 const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent('Reunión con Gen.Health')}`;
 ---
-<Base title="Contacto: agende una reunión" description={description} jsonLd={jsonLd} headerTone="dark">
+<Base title="Contacto: conversemos" description={description} jsonLd={jsonLd} headerTone="dark">
   <section class="ct theme-dark">
     <div class="ct-fig" aria-hidden="true"><Figure kind="rose" number="∞" spin /></div>
     <div class="wrap ct-in">
       <Breadcrumbs items={crumbs} />
-      <p class="annot">Lámina final · Contacto</p>
+      <p class="annot">Lina Paola le responde</p>
       <h1 class="t-mega" data-split="chars">Hablemos<span class="spark">.</span></h1>
-      <p class="t-lead soft">Será un gusto conocer a su organización y escuchar lo que necesita. Una reunión corta y después una propuesta a su medida.</p>
+      <p class="t-lead soft">Cuéntenos como le salga: una idea, una preocupación o una fecha que ya se acerca. Con media hora empezamos.</p>
 
       <div class="ct-cards">
         <a class="ct-card" href={mail} data-cursor="Escribir">
@@ -27,7 +27,7 @@ const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent('Reunió
           <span class="ct-big">{site.contact.email}</span>
         </a>
         <a class="ct-card" href={site.contact.whatsapp} target="_blank" rel="noopener" data-cursor="WhatsApp">
-          <span class="t-mono accent">WhatsApp y teléfono</span>
+          <span class="t-mono accent">WhatsApp</span>
           <span class="ct-big">{site.contact.phone}</span>
         </a>
       </div>
@@ -37,10 +37,10 @@ const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent('Reunió
       </address>
 
       <div class="ct-needs">
-        <p class="t-mono soft">Si ya sabe qué le interesa, cuéntenos en el correo:</p>
+        <p class="t-mono soft">Si ya tiene algo en mente, puede empezar por aquí:</p>
         <ul>
           {startHere.map((s) => (
-            <li><a class="chip" href={`${mail}&body=${encodeURIComponent(`Hola, nos interesa: ${s.need}.`)}`}><i></i>{s.answer}</a></li>
+            <li><a class="chip" href={`${mail}&body=${encodeURIComponent(`Hola, nos gustaría conversar sobre esto: ${s.need.charAt(0).toLowerCase()}${s.need.slice(1)}.`)}`}><i></i>{s.answer}</a></li>
           ))}
         </ul>
       </div>
@@ -55,7 +55,7 @@ const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent('Reunió
   .ct-in .t-mega { margin-top: 6vh; margin-left: -0.04em; }
   .ct-cards { display: grid; gap: 16px; margin-top: 16px; }
   @media (min-width: 900px) { .ct-cards { grid-template-columns: 1fr 1fr; max-width: 1200px; } }
-  .ct-card { display: grid; gap: 14px; padding: 26px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--rule); background: rgba(11, 34, 25, 0.6); backdrop-filter: blur(6px); transition: background-color 0.4s, color 0.4s; }
+  .ct-card { display: grid; gap: 14px; padding: 26px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--rule); background: rgba(19, 56, 81, 0.6); backdrop-filter: blur(6px); transition: background-color 0.4s, color 0.4s; }
   .ct-card:hover { background: var(--chloro); color: var(--ink); }
   .ct-card:hover .t-mono { color: var(--ink); }
   .ct-big { font-weight: 720; font-size: clamp(1.25rem, 2.6vw, 2.4rem); letter-spacing: -0.04em; overflow-wrap: anywhere; }

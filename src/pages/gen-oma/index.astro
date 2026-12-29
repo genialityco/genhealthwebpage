@@ -27,8 +27,8 @@ const jsonLd = [
   faqLd(genoma.faqs),
 ];
 ---
-<Base title="Gen.oma: agentes de IA con el aval de su asociación médica" description={pillar.description} jsonLd={jsonLd} headerTone="dark">
-  <PageHero crumbs={crumbs} kicker="Frente 02 · Donde se guarda · Agentes de IA · RAG" index="02" name="Gen.oma" title={pillar.title} lead={pillar.lead} figure="cell" status="Disponible" />
+<Base title="Gen.oma: IA con el aval de su asociación médica" description={pillar.description} jsonLd={jsonLd} headerTone="dark" arte>
+  <PageHero crumbs={crumbs} kicker="02 · Donde se guarda · Inteligencia artificial con fuentes" index="02" name="Gen.oma" title={pillar.title} lead={pillar.lead} figure="cell" escena="gen-oma" status="Lista para demostrar" cta="Ver una demostración" />
 
   <!-- La pregunta -->
   <section class="section q">
@@ -45,7 +45,7 @@ const jsonLd = [
       <div class="how-text">
         <p class="annot">Cómo responde</p>
         <h2 id="how-t" class="t-h2" data-split>Responde <span class="serif-em accent">solo</span> con las fuentes de su asociación</h2>
-        <p class="t-lead soft">RAG significa que la IA consulta sus guías, consensos y trabajos en cada respuesta y los cita, en vez de responder de memoria.</p>
+        <p class="t-lead soft">El médico pregunta con sus palabras. Gen.oma busca en las guías, los consensos y los trabajos de su asociación, y le muestra de dónde salió cada respuesta para que pueda ir a leer el original.</p>
         <ol class="flow">
           {['Pregunta del especialista', 'Búsqueda en la biblioteca de la asociación', 'Respuesta con cita: guía · año · página', 'Validación del comité académico'].map((s, i) => (
             <li data-reveal><span class="t-mono accent">{String(i + 1).padStart(2, '0')}</span>{s}</li>
@@ -59,7 +59,7 @@ const jsonLd = [
   <!-- Módulos -->
   <section class="section" aria-labelledby="mod-t">
     <div class="wrap">
-      <SectionHead id="mod-t" annot="Módulos" title="Cuatro maneras de <span class='serif-em accent'>guardar y abrir</span> el conocimiento" />
+      <SectionHead id="mod-t" annot="Lo que hace posible" title="Cuatro maneras de <span class='serif-em accent'>guardar y abrir</span> el conocimiento" />
       <div class="mods">
         {genoma.modules.map((m, i) => (
           <article class="mod" data-reveal>
@@ -86,7 +86,7 @@ const jsonLd = [
         </ol>
       </div>
       <div class="acc-col">
-        <p class="annot">Límites de diseño</p>
+        <p class="annot">Lo que cuidamos</p>
         <h2 class="t-h2" data-split>Lo que Gen.oma <span class="serif-em accent">nunca</span> hace</h2>
         <ul class="never">
           {genoma.never.map((n) => <li data-reveal>{n}</li>)}
@@ -98,7 +98,7 @@ const jsonLd = [
   <!-- Proceso -->
   <section class="section section--tight theme-paper2" aria-labelledby="proc-t">
     <div class="wrap">
-      <SectionHead id="proc-t" annot="Cómo lo construimos juntos" title="Tres pasos, <span class='serif-em accent'>con su comité</span>" />
+      <SectionHead id="proc-t" annot="Cómo empezamos" title="Tres pasos, <span class='serif-em accent'>con su comité</span>" />
       <ol class="steps">
         {genoma.steps.map((s, i) => (
           <li class="step" data-reveal>
@@ -114,7 +114,15 @@ const jsonLd = [
   </section>
 
   <Faq faqs={genoma.faqs} title="Preguntas sobre Gen.oma" />
-  <CtaBand title="Traiga una pregunta real de su comité." text="La probamos juntos en una demostración con el conocimiento de su asociación." />
+  <section class="section section--tight mas">
+    <div class="wrap">
+      <a class="mas-a" href="https://geniality.com.co/gen-oma/" data-cursor="Conocer">
+        <span class="t-body">Aquí lo contamos desde la salud. Gen.oma también acompaña a gremios y empresas.</span>
+        <span class="t-h2">Conocer Gen.oma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+      </a>
+    </div>
+  </section>
+  <CtaBand text="Una buena manera de empezar es traer una pregunta real de su comité. La probamos juntos, con los documentos que ustedes escojan." />
 </Base>
 
 <style>
@@ -145,4 +153,7 @@ const jsonLd = [
   .step { display: grid; gap: 12px; padding-top: 20px; border-top: 2px solid var(--ink); }
   .step-n { font-weight: 780; font-size: clamp(3rem, 6vw, 5.4rem); letter-spacing: -0.06em; line-height: 0.9; color: var(--leaf); }
   .ref { max-width: 52ch; margin-bottom: 12px; }
+  .mas-a { display: grid; gap: 14px; padding-block: clamp(28px, 4vw, 52px); border-block: 1px solid var(--rule); transition: padding 0.5s var(--ease), background-color 0.5s; }
+  .mas-a svg { display: inline-block; width: 0.8em; height: 0.8em; vertical-align: -0.04em; transition: transform 0.4s var(--ease); }
+  @media (hover: hover) { .mas-a:hover { padding-inline: 20px; background: var(--paper-2); } .mas-a:hover svg { transform: translate(5px, -5px); } }
 </style>

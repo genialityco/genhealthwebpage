@@ -4,22 +4,42 @@ import PageHero from '@/components/PageHero.astro';
 import BlobImage from '@/components/BlobImage.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import CtaBand from '@/components/CtaBand.astro';
-import Figure from '@/components/Figure.astro';
+import Borde from '@/components/Borde.astro';
+import RuidoOrden from '@/components/RuidoOrden.astro';
 import { team, principles } from '@/data/site';
 import { gallery } from '@/data/catalog';
 import { breadcrumbLd } from '@/lib/ld';
 const crumbs = [{ name: 'Inicio', href: '/' }, { name: 'Nosotros', href: '/nosotros/' }];
-const description = 'Gen.Health es la línea de salud de Geniality: comunicadoras en salud, creativos, analistas e ingenieros al lado de asociaciones médicas y congresos.';
+const description = 'Quiénes somos: Lina Paola Bonilla, Juan Carlos López y un equipo de profesionales de la salud, creativos e ingenieros. La solución de Geniality para la salud.';
 ---
-<Base title="Nosotros: un equipo que entiende de salud y de tecnología" description={description} jsonLd={[breadcrumbLd(crumbs, Astro.site!)]} headerTone="dark">
-  <PageHero crumbs={crumbs} kicker="Quiénes somos" index="07" name="Nosotros" title="Un equipo que entiende de salud y de tecnología" lead="Somos la línea de salud de Geniality. Llevamos años al lado de asociaciones médicas, colegios profesionales y congresos, y conocemos el esfuerzo que hay detrás de cada evento, cada curso y cada guía. Nuestro trabajo es que ese esfuerzo llegue más lejos." figure="flower" />
+<Base title="Nosotros: la salud y la ingeniería, en la misma mesa" description={description} jsonLd={[breadcrumbLd(crumbs, Astro.site!)]} headerTone="dark">
+  <PageHero crumbs={crumbs} kicker="Quiénes somos" index="07" name="Nosotros" title="La salud y la ingeniería, en la misma mesa" lead="Gen.Health es la solución de Geniality para la salud. En Geniality combinamos ciencia, ingeniería y comunicación para ampliar lo que las personas pueden hacer. En salud, eso significa que un médico pueda aprender durante toda su vida, que una asociación llegue a quienes la necesitan y que un paciente pueda sostener su tratamiento." figure="flower" />
 
-  <section class="section">
+  <section class="section" aria-labelledby="dos-t">
+    <div class="wrap">
+      <SectionHead id="dos-t" annot="Quiénes empezaron" title="Dos miradas que <span class='serif-em accent'>se encontraron</span>" lead="De esa conversación nació una idea que todavía nos guía: que la tecnología le permita a una persona hacer algo que antes no podía." />
+      <div class="dos">
+        <article data-reveal>
+          <p class="t-mono accent">Las personas y la comunicación</p>
+          <h3 class="t-h2">Lina Paola Bonilla</h3>
+          <p class="t-lead soft">Fonoaudióloga y magíster en comunicación en medios, con énfasis en salud. Media la rehabilitación de la comunicación y la calidad de vida de pacientes y cuidadores.</p>
+        </article>
+        <article data-reveal>
+          <p class="t-mono accent">Comprender y construir</p>
+          <h3 class="t-h2">Juan Carlos López</h3>
+          <p class="t-lead soft">Ingeniero electrónico e inventor de productos tecnológicos que combinan ciencia, ingeniería e inteligencia artificial para resolver problemas complejos a escala.</p>
+        </article>
+      </div>
+      <a class="btn btn--ghost dos-mas" href="https://geniality.com.co/nosotros/">Conocer la historia de Geniality</a>
+    </div>
+  </section>
+
+  <section class="section theme-paper2">
     <div class="wrap grid">
-      <div class="tm-img"><BlobImage src={gallery.salaPosters} alt="Médicos conversando frente a los pósters digitales del congreso de ACHO" caption="Lo que más disfrutamos: ver a los médicos conversar sobre su propia investigación. ACHO, 2024." ratio="4 / 5" seed={6} /></div>
+      <div class="tm-img"><BlobImage src={gallery.votando} alt="Dos asistentes, de espaldas, leen un póster en una pantalla táctil" caption="Lo que más disfrutamos: ver a los médicos conversar sobre su propia investigación. ACHO, 2026." ratio="4 / 5" seed={6} /></div>
       <div class="tm-text">
-        <p class="annot">El taller</p>
-        <h2 class="t-h2" data-split>Salud, creatividad, datos y tecnología <span class="serif-em accent">en un solo equipo</span></h2>
+        <p class="annot">El equipo</p>
+        <h2 class="t-h2" data-split>Con ellos trabaja <span class="serif-em accent">mucha gente que cuida los detalles</span></h2>
         <ol class="tm-list">
           {team.map((t, i) => <li data-reveal><span class="t-mono accent">{String(i + 1).padStart(2, '0')}</span>{t}</li>)}
         </ol>
@@ -28,15 +48,16 @@ const description = 'Gen.Health es la línea de salud de Geniality: comunicadora
   </section>
 
   <section class="section theme-dark">
+    <Borde semilla={7} />
     <div class="wrap">
-      <SectionHead annot="Manifiesto" title="Vender conexiones, no metros. <span class='serif-em accent'>Crear significado, no alquilar espacios.</span>" lead="Ofrecer impacto medible, no visibilidad. Combinamos IA, ciencia del aprendizaje y creatividad para fortalecer la educación médica sin comprometer la neutralidad ni la calidad científica." />
-      <div class="man-fig" aria-hidden="true"><Figure kind="harmonograph" number="07" seed={21} /></div>
+      <SectionHead annot="Por qué lo hacemos" title="Del ruido <span class='serif-em accent'>al mensaje</span>" lead="Cada día se publica más información médica de la que un profesional alcanza a leer. Trabajamos para que lo esencial llegue a quien lo necesita, con el aval de quienes lo construyeron." />
     </div>
+    <RuidoOrden semilla={12} />
   </section>
 
   <section class="section">
     <div class="wrap">
-      <SectionHead annot="Lo que siempre cuidamos" title="Principios de <span class='serif-em accent'>trabajo</span>" />
+      <SectionHead annot="Lo que siempre cuidamos" title="Lo que usted puede <span class='serif-em accent'>esperar de nosotros</span>" />
       <ol class="pr-grid">
         {principles.map((p, i) => (
           <li class="pr" data-reveal><span class="pr-n">{i + 1}</span><h3 class="t-h3">{p.title}</h3><p class="t-body">{p.text}</p></li>
@@ -51,10 +72,14 @@ const description = 'Gen.Health es la línea de salud de Geniality: comunicadora
   .tm-text { grid-column: 1 / -1; display: grid; gap: 24px; align-content: center; }
   @media (min-width: 1000px) { .tm-img { grid-column: 1 / span 5; } .tm-text { grid-column: 7 / -1; } }
   .tm-list li { display: flex; gap: 18px; align-items: baseline; padding-block: 18px; border-top: 1px solid var(--rule); font-weight: 640; font-size: clamp(1.2rem, 2vw, 1.7rem); letter-spacing: -0.03em; line-height: 1.15; }
-  .man-fig { width: min(90vw, 620px); margin-inline: auto; }
   .pr-grid { display: grid; gap: 0 24px; border-bottom: 1px solid var(--rule); }
   @media (min-width: 700px) { .pr-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1100px) { .pr-grid { grid-template-columns: repeat(5, 1fr); } }
   .pr { display: grid; gap: 12px; align-content: start; padding-block: 24px 36px; border-top: 1px solid var(--rule); }
   .pr-n { font-family: var(--f-serif); font-style: italic; font-size: 3.4rem; line-height: 1; color: var(--leaf); }
+  .dos { display: grid; gap: clamp(36px, 5vw, 80px); }
+  .dos article { display: grid; gap: 18px; align-content: start; padding-top: 22px; border-top: 1px solid var(--rule); }
+  .dos .t-lead { max-width: 38ch; }
+  .dos-mas { margin-top: clamp(32px, 4vw, 56px); }
+  @media (min-width: 900px) { .dos { grid-template-columns: 1fr 1fr; } }
 </style>

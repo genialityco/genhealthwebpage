@@ -1,8 +1,10 @@
 ---
+import Rocio from '@/components/Rocio.astro';
 interface Props { title?: string; text?: string }
-const { title = '¿Le llama la atención?', text = 'Con gusto se lo mostramos en una reunión corta y le enviamos una propuesta a la medida de su organización.' } = Astro.props;
+const { title = 'Conversemos sobre su organización', text = 'Cuéntenos qué quiere lograr con sus médicos o con sus pacientes, y le mostramos qué ha funcionado en casos parecidos.' } = Astro.props;
 ---
 <section class="ctab theme-moss">
+  <div class="ctab-luz"><Rocio color="#ffd7a3" densidad={0.8} /></div>
   <div class="wrap ctab-in">
     <h2 class="t-display" data-split>{title}</h2>
     <div class="ctab-side">
@@ -15,8 +17,10 @@ const { title = '¿Le llama la atención?', text = 'Con gusto se lo mostramos en
   </div>
 </section>
 <style>
-  .ctab { padding-block: clamp(72px, 10vw, 160px); }
-  .ctab-in { display: grid; gap: 32px; }
+  .ctab { position: relative; overflow: hidden; padding-block: clamp(72px, 10vw, 160px); }
+  .ctab-luz { position: absolute; right: -12%; top: -40%; width: min(90vw, 900px); opacity: 0.42; }
+  .ctab-luz :global(.rocio) { width: 100%; }
+  .ctab-in { position: relative; display: grid; gap: 32px; }
   .ctab-side { display: grid; gap: 24px; justify-items: start; }
   @media (min-width: 1000px) { .ctab-in { grid-template-columns: 1.5fr 1fr; align-items: end; } }
 </style>

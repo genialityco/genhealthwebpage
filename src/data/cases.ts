@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
-import salaPosters from '@/assets/img/sala-posters-acho.jpg';
 import desafiando from '@/assets/img/desafiando-el-cancer.jpg';
-import colfi from '@/assets/img/colfi-campana-2.jpg';
+import colfi from '@/assets/img/colfi-campana-1.jpg';
+import votando from '@/assets/img/acho-2026-votando-de-espaldas.jpg';
 import campus from '@/assets/img/gen-campus-plataforma.jpg';
 
 export interface Case {
@@ -13,107 +13,104 @@ export interface Case {
   points: { value: string; label: string }[];
   story: string;
   services: string[];
-  image?: { src: ImageMetadata; alt: string };
+  image?: { src: ImageMetadata; alt: string; note?: string };
 }
 
 export const cases: Case[] = [
   {
-    slug: 'acn-neurologia',
-    client: 'ACN',
-    field: 'Asociación Colombiana de Neurología',
-    title: 'Éxito comercial y asistencia récord',
-    headline: { value: '111 %', label: 'de cumplimiento de la meta comercial con la industria farmacéutica' },
+    slug: 'acho-congreso-2026',
+    client: 'ACHO',
+    field: 'VII Congreso, Asociación Colombiana de Hematología y Oncología · 2026',
+    title: '259 investigaciones que alguien se detuvo a leer',
+    headline: { value: '518', label: 'votos de 427 médicos para los trabajos que más los sorprendieron' },
     points: [
-      { value: '+223 %', label: 'de asistencia a simposios nacionales' },
-      { value: '75 %', label: 'de los residentes de neurología del país convocados' },
-      { value: '+889 %', label: 'de alcance en Facebook en campañas para pacientes (Espasticidad y The Walking Head)' },
+      { value: '259', label: 'investigaciones en nueve pantallas táctiles' },
+      { value: '93 %', label: 'de los trabajos lo abrió por lo menos una persona' },
     ],
-    story: 'Arquitectura comercial del congreso, convocatoria médica multicanal y campañas para pacientes con aval científico y apoyo declarado de la industria.',
-    services: ['Arquitectura y comercialización', 'Audiencia médica', 'Comunicación científica'],
+    story: 'Durante tres días, los pósters dejaron de estar colgados en un pasillo. Los médicos los buscaron por tema, los ampliaron con los dedos y votaron por sus favoritos, en la pantalla o en el celular.',
+    services: ['Gen.Pósters'],
+    image: { src: votando, alt: 'Dos asistentes, de espaldas, leen un póster en una pantalla táctil' },
   },
   {
     slug: 'ascofame',
     client: 'ASCOFAME',
     field: 'III Congreso Mundial de Educación Médica',
     title: 'Un congreso del que habló el país',
-    headline: { value: '222.564', label: 'visualizaciones en Instagram durante la campaña del congreso' },
+    headline: { value: '222.564', label: 'visualizaciones en Instagram mientras preparaba y vivía su congreso' },
     points: [
       { value: '+3.258 %', label: 'en cuentas alcanzadas' },
-      { value: '11', label: 'impactos de free press en La FM, Caracol Radio, Red+ TV y Pulzo' },
+      { value: '11', label: 'apariciones en medios como La FM, Caracol Radio, Red+ TV y Pulzo' },
     ],
-    story: 'Campaña digital del congreso y gestión de medios con portavoces en radio, televisión y prensa digital.',
-    services: ['Comunicación científica', 'Free press'],
+    story: 'Las facultades de medicina tenían mucho que decir sobre cómo se forman los médicos. Acompañamos a sus voceros en radio, televisión y prensa digital, y contamos el congreso en redes desde los meses anteriores.',
+    services: ['Comunicación científica', 'Prensa'],
   },
   {
     slug: 'cnqf',
     client: 'CNQF',
     field: 'Congreso Nacional de Ciencias Farmacéuticas',
-    title: 'Una audiencia completamente perfilada',
-    headline: { value: '534', label: 'profesionales de 70 ciudades asistieron gracias a la estrategia, 100 % perfilados' },
+    title: 'Colegas que llegaron desde 70 ciudades',
+    headline: { value: '534', label: 'profesionales de 70 ciudades asistieron al congreso' },
     points: [
-      { value: '+167 %', label: 'de crecimiento en LinkedIn' },
       { value: '96,1 %', label: 'de los inscritos autorizó el uso de sus datos' },
+      { value: '+167 %', label: 'de crecimiento en LinkedIn' },
     ],
-    story: 'Convocatoria e inscripciones con perfilamiento por especialidad, ciudad e interés, y autorización de datos según la Ley 1581 de 2012.',
-    services: ['Audiencia médica', 'Arquitectura y comercialización'],
+    story: 'Cada invitación se escribió pensando en quién la iba a recibir: su especialidad, su ciudad y lo que le interesaba. Y a cada persona se le pidió su autorización, como lo pide la Ley 1581 de 2012.',
+    services: ['Audiencia médica', 'Arquitectura de congresos'],
   },
   {
-    slug: 'acis-clis',
-    client: 'ACIS',
-    field: 'Congreso Latinoamericano de Integración Sensorial (CLIS)',
-    title: 'Récord de inscritos con contenido de valor',
-    headline: { value: '140 %', label: 'de la meta: 560 inscritos frente a 400 esperados' },
+    slug: 'acn-neurologia',
+    client: 'ACN',
+    field: 'Asociación Colombiana de Neurología',
+    title: 'Una especialidad que volvió a encontrarse',
+    headline: { value: '75 %', label: 'de los residentes de neurología del país fueron convocados' },
     points: [
-      { value: '×30', label: 'alcance orgánico por publicación: de 400 a más de 12.000 personas' },
-      { value: '+90 %', label: 'de visitas al portal de pagos' },
-      { value: '+821 %', label: 'de interacciones en Facebook, sin pauta' },
+      { value: '+223 %', label: 'de asistencia a los simposios nacionales' },
+      { value: '+889 %', label: 'de alcance en Facebook en las campañas para pacientes sobre espasticidad y migraña' },
     ],
-    story: 'DOFA, caracterización de seis grupos de interés, lenguaje gráfico propio y contenido de valor con base en la investigación de los conferencistas, combinado con contacto directo.',
-    services: ['Comunicación científica', 'Arquitectura y comercialización'],
+    story: 'Convocamos a los médicos, preparamos campañas para pacientes con el aval de la asociación y le ayudamos a conversar con la industria. Se superó la meta comercial que el equipo se había puesto.',
+    services: ['Arquitectura de congresos', 'Audiencia médica', 'Comunicación científica'],
   },
   {
     slug: 'colfi',
     client: 'COLFI',
     field: 'Colegio Colombiano de Fisioterapeutas',
-    title: 'Ocho meses de estrategia digital',
-    headline: { value: '+2.308 %', label: 'de interacciones en Instagram en un mes (110 en mayo, 2.649 en junio de 2026)' },
+    title: 'El día en que una profesión se sintió orgullosa',
+    headline: { value: '44.916', label: 'reproducciones de la publicación por el Día Mundial de la Fisioterapia, en septiembre de 2026' },
     points: [
-      { value: '303.415', label: 'visualizaciones en Facebook' },
-      { value: '53.668', label: 'impresiones en Google en julio por búsquedas de ReTHUS' },
+      { value: '105.033', label: 'visualizaciones en Instagram en septiembre de 2026; un año antes fueron 35.041' },
+      { value: '2.649', label: 'interacciones en junio de 2026; en mayo habían sido 110' },
       { value: '46', label: 'visitas al portal desde asistentes de IA como ChatGPT y Gemini' },
     ],
-    story: 'Nuevo portal web, estrategia editorial con rostros reales de la profesión y posicionamiento en búsquedas de servicios como ReTHUS.',
-    services: ['Comunicación científica', 'Portal web y SEO'],
-    image: { src: colfi, alt: 'Publicación de COLFI con la presidenta del Colegio' },
+    story: 'Un portal nuevo, historias con los rostros de la profesión y respuestas claras para quien busca un trámite. Los fisioterapeutas empezaron a verse, y a compartirlo.',
+    services: ['Comunicación científica', 'Portal web'],
+    image: { src: colfi, alt: 'Sistema de identidad visual digital de COLFI' },
   },
   {
     slug: 'acho-desafiando-el-cancer',
     client: 'ACHO',
     field: '8.º Simposio de Actualización en Cáncer de Pulmón · 2024',
     title: 'Desafiando el Cáncer',
-    headline: { value: '1 pulmón', label: 'virtual en el escenario, resuelto en equipo desde cientos de celulares' },
+    headline: { value: '1 pulmón', label: 'virtual en el escenario, resuelto en equipo desde los celulares de la sala' },
     points: [
-      { value: 'ASCO', label: 'Lanzamiento del programa con Conquer Cancer – ASCO Foundation' },
-      { value: 'Gen.Pósters', label: 'Sala de pósters digitales con votación en vivo' },
+      { value: 'ASCO', label: 'Lanzamiento del programa con Conquer Cancer, la fundación de ASCO' },
     ],
-    story: 'Los asistentes se conectaron desde su celular y, con cada respuesta, fueron desintegrando el cáncer de pulmón de células pequeñas mientras sus nombres aparecían en pantalla.',
-    services: ['Experiencias interactivas', 'Gen.Pósters'],
-    image: { src: desafiando, alt: 'Pulmón virtual con celulares y código QR' },
+    story: 'Los asistentes se conectaron desde su celular y, con cada respuesta, el cáncer de pulmón de células pequeñas se fue deshaciendo en la pantalla mientras aparecían sus nombres.',
+    services: ['Experiencias interactivas'],
+    image: { src: desafiando, alt: 'Un pulmón virtual con celulares y código QR', note: 'Imagen de referencia · Pieza gráfica de la experiencia' },
   },
   {
     slug: 'ace-endocrinologia',
     client: 'ACE',
     field: 'Asociación Colombiana de Endocrinología, Diabetes y Metabolismo',
-    title: 'La base médica convertida en audiencia',
-    headline: { value: '1.543', label: 'asistentes en vivo en una sola sesión: «Juntos, es posible alcanzar las metas»' },
+    title: 'Una noche con 1.543 colegas',
+    headline: { value: '1.543', label: 'asistentes a una sola sesión, en vivo y en diferido: «Juntos, es posible alcanzar las metas»' },
     points: [
       { value: '602', label: 'profesionales de 22 países usaron EndoCampus' },
-      { value: '132', label: 'certificados en el curso de ACE, con mediana de 8 días' },
+      { value: '132', label: 'certificados en el curso de la ACE' },
+      { value: '28,7 %', label: 'de quienes habían dejado un curso y recibieron los mensajes de Gen.On volvió en seis días; sin mensajes volvió el 2,1 %' },
     ],
-    story: 'Eventos científicos en vivo con Gen.Live, EndoCampus sobre Gen.Campus y certificación con Gen.Cert.',
-    services: ['Gen.Live', 'Gen.Campus', 'Gen.Cert'],
-    image: { src: campus, alt: 'EndoCampus en la plataforma Gen.Campus' },
+    story: 'Los simposios se transmiten en Gen.Live, las clases quedan en EndoCampus y, desde noviembre, Gen.On les escribe a quienes se estaban quedando atrás.',
+    services: ['Gen.Live', 'Gen.Campus', 'Gen.Cert', 'Gen.On'],
+    image: { src: campus, alt: 'EndoCampus, la escuela en línea de la ACE' },
   },
 ];
-
-export const casesHero = { src: salaPosters, alt: 'Sala de pósters digitales del congreso de ACHO' };
