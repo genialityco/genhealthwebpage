@@ -97,7 +97,7 @@ function splits() {
     const inHero = !!el.closest('[data-hero], .phero');
     const split = SplitText.create(el, {
       type: chars ? 'lines,words,chars' : 'lines,words',
-      linesClass: 'split-line',
+      linesClass: 'renglon',
       mask: 'lines',
       autoSplit: true,
       onSplit(self) {

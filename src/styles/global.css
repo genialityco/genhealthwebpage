@@ -197,7 +197,7 @@ body::after {
 .serif-em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
 
 /* máscaras de líneas para SplitText */
-.split-line-mask { position: relative; top: -0.16em; padding: 0.16em 0.1em 0.24em; margin: 0 -0.1em -0.4em; }
+.renglon-mask { position: relative; top: -0.16em; padding: 0.16em 0.1em 0.24em; margin: 0 -0.1em -0.4em; }
 
 /* ───────────────────────── Anotaciones de lámina */
 .annot {

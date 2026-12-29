@@ -77,10 +77,12 @@ const { crumbs, kicker, index = '01', name, title, lead, figure, escena, status,
   .phero--escena :global(.phero-arte) { width: 100%; height: clamp(250px, 74vw, 440px); margin-top: 18px; margin-bottom: 26px; }
   @media (min-width: 1000px) {
     .phero--escena { min-height: 100svh; }
-    .phero--escena .phero-in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 5vw, 96px); grid-template-rows: auto auto auto 1fr; min-height: calc(100svh - var(--header-h) - 32px); }
+    .phero--escena .phero-in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 5vw, 96px); grid-template-rows: auto auto auto minmax(clamp(300px, 46vh, 620px), 1fr); min-height: calc(100svh - var(--header-h) - 32px); }
     .phero--escena .phero-in > :global(:is(nav, .phero-meta, .phero-name)) { grid-column: 1 / -1; }
     .phero--escena .phero-cuerpo { grid-column: 1; grid-row: 4; align-self: end; padding-bottom: clamp(36px, 6vh, 72px); }
-    .phero--escena :global(.phero-arte) { grid-column: 2; grid-row: 4; align-self: stretch; height: auto; min-height: clamp(300px, 46vh, 620px); margin: 0 0 clamp(20px, 3.4vh, 40px); }
+    .phero--escena :global(.phero-arte) { grid-column: 2; grid-row: 4; align-self: stretch; height: auto; margin: 0 0 clamp(20px, 3.4vh, 40px); }
+    /* el dibujo se acomoda al espacio; nunca lo empuja */
+    .phero--escena :global(.phero-arte img) { position: absolute; inset: 0; }
     .phero-luz { right: -8%; bottom: -26%; width: 62%; opacity: 0.24; }
   }
 </style>
