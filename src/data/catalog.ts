@@ -5,7 +5,6 @@ import totem from '@/assets/img/acho-2026-totem-de-espaldas.jpg';
 import aquaepi from '@/assets/img/aquaepi-2026-totem.jpg';
 import esmoversePantalla from '@/assets/img/esmoverse-pantalla.jpg';
 import pepper from '@/assets/img/pepper-robot.jpg';
-import pepperAnfitrion from '@/assets/img/pepper-anfitrion.jpg';
 import desafiando from '@/assets/img/desafiando-el-cancer.jpg';
 import pinkPulse from '@/assets/img/pink-pulse.jpg';
 import corazon from '@/assets/img/corazon-particulas.jpg';
@@ -297,7 +296,7 @@ export const products: Product[] = [
     audiences: ['El comité que quiere que se siga hablando del congreso', 'El médico que ya vio veinte presentaciones ese día', 'La institución que lanza un programa'],
     features: [
       { title: 'Desafiando el Cáncer', text: 'Un pulmón virtual en el escenario principal. Desde su celular, los asistentes respondieron juntos y, con cada respuesta, el tumor se fue deshaciendo. Fue en el 8.º Simposio de Cáncer de Pulmón de ACHO, con Conquer Cancer, la fundación de ASCO.', status: 'Realizada', pic: { src: desafiando, alt: 'Un pulmón virtual con dos celulares, de la experiencia Desafiando el Cáncer', caption: `${REFERENCIA} · Pieza gráfica de la experiencia, 2024` } },
-      { title: 'Pepper, el anfitrión', text: 'Un robot que recibe a los asistentes, responde preguntas y posa para la foto, con un guion escrito para el congreso.', status: 'Diseñada', pic: { src: pepperAnfitrion, alt: 'El robot Pepper con una tableta, como anfitrión de un congreso', caption: REFERENCIA } },
+      { title: 'Pepper, el anfitrión', text: 'Un robot que recibe a los asistentes, responde preguntas y posa para la foto, con un guion escrito para el congreso.', status: 'Diseñada', pic: { src: pepper, alt: 'El robot Pepper saluda con las manos abiertas', caption: REFERENCIA } },
       { title: 'ESMOverse', text: 'Cada vez que dos asistentes se conocen, una molécula crece en la pantalla principal. Al final del congreso, la figura es de todos.', status: 'Diseñada', pic: { src: adn, alt: 'Una hélice de ADN y moléculas en un entorno digital', caption: REFERENCIA } },
       { title: 'The Pink Pulse', text: 'El pulso del visitante se vuelve una onda de luz rosa, con su dedicatoria. Todos los latidos juntos forman un mural.', status: 'Diseñada', pic: { src: pinkPulse, alt: 'Dos personas frente a un corazón de luz rosa', caption: REFERENCIA } },
       { title: 'Lounge Connect Zone', text: 'Un rincón para sentarse un momento, tomar un café y seguir la conferencia con audífonos, sin sentir que uno se la está perdiendo.', status: 'Diseñada' },
