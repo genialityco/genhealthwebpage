@@ -121,6 +121,9 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
   .escena .cae { transform-origin: var(--o); transform: rotate(calc(clamp(0, (var(--p, 1) - var(--t)) * 5, 1) * var(--g) * 1deg)); }
   .escena .alza { transform-origin: var(--o); transform: rotate(calc((1 - clamp(0, var(--p, 1) * 1.5 - 0.35, 1)) * var(--g) * 62deg)); }
   .escena :is(.mece, .ondea, .saluda, .ala, .aleta, .cabecea, .empeno, .gira, .lanza, .empuja, .busca, .titila, .tiembla, .pelo, .parpadea, .asiente, .late, .cuida, .revolotea, .alcanza, .atrapado) { transform-origin: var(--o); }
+  /* El búho vuela junto a la niña; en el celular, a su derecha, para no salirse de la pantalla */
+  .escena .lejos { transform: translate(-50px, 340px); }
+  @media (max-width: 999px) { .escena .lejos { transform: translate(845px, 55px); } }
   .escena .alivio { fill: var(--acento); opacity: 0; transform-origin: 1106px 296px; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -153,6 +156,7 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
     .viva .busca { animation: busca 6s ease-in-out infinite alternate; }
     .viva .titila { animation: titila 1.8s ease-in-out infinite alternate; }
     .viva .lejos { animation: lejos 16s ease-in-out infinite alternate; }
+    @media (max-width: 999px) { .viva .lejos { animation-name: lejos-celular; } }
     .viva .pelo { animation: pelo 2.4s ease-in-out infinite alternate; }
   }
   /* El niño aprieta la curita, algo se alivia, y la médica asiente */
@@ -184,5 +188,6 @@ const fichas = [['f1', 325, 712, 15, 0.12], ['f2', 422, 712, 9, 0.2], ['f3', 556
   @keyframes busca { from { transform: rotate(-3.5deg); } to { transform: rotate(3deg); } }
   @keyframes titila { from { transform: scale(0.9) rotate(-5deg); } to { transform: scale(1.12) rotate(6deg); } }
   @keyframes lejos { from { transform: translate(-70px, 390px); } to { transform: translate(-30px, 290px); } }
+  @keyframes lejos-celular { from { transform: translate(830px, 90px); } to { transform: translate(860px, 20px); } }
   @keyframes pelo { from { transform: skewX(-1.6deg); } to { transform: skewX(2.6deg); } }
 </style>
