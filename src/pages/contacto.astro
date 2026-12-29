@@ -24,7 +24,7 @@ const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent('Reunió
       <div class="ct-cards">
         <a class="ct-card" href={mail} data-cursor="Escribir">
           <span class="t-mono accent">Correo</span>
-          <span class="ct-big">{site.contact.email}</span>
+          <span class="ct-big">{site.contact.email.split('@')[0]}<wbr />@{site.contact.email.split('@')[1]}</span>
         </a>
         <a class="ct-card" href={site.contact.whatsapp} target="_blank" rel="noopener" data-cursor="WhatsApp">
           <span class="t-mono accent">WhatsApp</span>
@@ -40,7 +40,7 @@ const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent('Reunió
         <p class="t-mono soft">Si ya tiene algo en mente, puede empezar por aquí:</p>
         <ul>
           {startHere.map((s) => (
-            <li><a class="chip" href={`${mail}&body=${encodeURIComponent(`Hola, nos gustaría conversar sobre esto: ${s.need.charAt(0).toLowerCase()}${s.need.slice(1)}.`)}`}><i></i>{s.answer}</a></li>
+            <li><a class="chip" href={`${mail}&body=${encodeURIComponent(`Hola, nos gustaría conversar sobre ${s.answer}.`)}`}><i></i>{s.answer}</a></li>
           ))}
         </ul>
       </div>
@@ -58,7 +58,7 @@ const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent('Reunió
   .ct-card { display: grid; gap: 14px; padding: 26px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--rule); background: rgba(19, 56, 81, 0.6); backdrop-filter: blur(6px); transition: background-color 0.4s, color 0.4s; }
   .ct-card:hover { background: var(--chloro); color: var(--ink); }
   .ct-card:hover .t-mono { color: var(--ink); }
-  .ct-big { font-weight: 720; font-size: clamp(1.25rem, 2.6vw, 2.4rem); letter-spacing: -0.04em; overflow-wrap: anywhere; }
+  .ct-big { font-weight: 720; font-size: clamp(1.15rem, 2.2vw, 1.9rem); letter-spacing: -0.04em;  }
   .ct-person { font-style: normal; display: grid; gap: 4px; }
   .ct-needs { display: grid; gap: 14px; max-width: 1100px; }
   .ct-needs ul { display: flex; flex-wrap: wrap; gap: 8px; }
