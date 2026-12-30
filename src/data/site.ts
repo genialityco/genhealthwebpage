@@ -62,8 +62,8 @@ export const industry = [
 ];
 
 export const principles = [
-  { title: 'Ustedes deciden', text: 'Los temas, los ponentes y el contenido son de la asociación. Nosotros nos encargamos del resto.' },
-  { title: 'Patrocinio a la vista', text: 'La industria apoya de forma declarada y recibe reportes generales, nunca datos personales.' },
+  { title: 'Ustedes deciden', text: 'La asociación decide los temas, los ponentes y el contenido. Nosotros aportamos la tecnología y el equipo.' },
+  { title: 'Patrocinio transparente', text: 'La industria apoya de forma declarada y recibe reportes generales, nunca datos personales.' },
   { title: 'Datos con autorización', text: 'Cada médico autoriza el uso de sus datos, como lo pide la Ley 1581 de 2012.' },
   { title: 'La IA como apoyo', text: 'Como pide la Resolución 1644 de 2026, la IA nunca sustituye el criterio clínico.' },
   { title: 'Su conocimiento es suyo', text: 'No se comparte ni se mezcla con el de otras asociaciones.' },
@@ -71,18 +71,18 @@ export const principles = [
 
 export const team = [
   'Comunicadoras que también son profesionales de la salud',
-  'Creativos y productores que cuidan cada detalle',
-  'Analistas que leen lo que cada evento dejó',
+  'Creativos y productores de eventos y contenidos',
+  'Analistas que estudian los resultados de cada proyecto',
   'Ingenieros que construyen la tecnología',
 ];
 
 export const startHere = [
-  { need: 'Que sus afiliados aprendan todo el año', answer: 'Gen.Live, Gen.Campus y Gen.Cert', href: '/educacion-medica-continua/' },
-  { need: 'Que más médicos terminen los cursos que ya ofrece', answer: 'Gen.On', href: '/practica-clinica/gen-on-adherencia-pacientes/' },
-  { need: 'Que lo que su asociación sabe esté a la mano, con su aval', answer: 'Gen.oma', href: '/gen-oma/' },
+  { need: 'Ofrecer educación a sus afiliados durante todo el año', answer: 'Gen.Live, Gen.Campus y Gen.Cert', href: '/educacion-medica-continua/' },
+  { need: 'Ayudar a que más médicos terminen los cursos que ya ofrece', answer: 'Gen.On', href: '/practica-clinica/gen-on-adherencia-pacientes/' },
+  { need: 'Facilitar la consulta del conocimiento de su asociación, con su aval', answer: 'Gen.oma', href: '/gen-oma/' },
   { need: 'Reunir a sus médicos en vivo, con un patrocinio transparente', answer: 'Gen.Live y Medinars LATAM', href: '/educacion-medica-continua/gen-live/' },
-  { need: 'Que su congreso se llene y encuentre quién lo respalde', answer: 'Arquitectura de congresos y Gen.Pósters', href: '/congresos-y-eventos/arquitectura-y-comercializacion/' },
-  { need: 'Que médicos y pacientes encuentren a su institución cuando la buscan', answer: 'Comunicación científica', href: '/comunicacion-y-audiencia-medica/comunicacion-cientifica/' },
+  { need: 'Convocar asistentes y patrocinadores para su congreso', answer: 'Arquitectura de congresos y Gen.Pósters', href: '/congresos-y-eventos/arquitectura-y-comercializacion/' },
+  { need: 'Facilitar que médicos y pacientes encuentren a su institución', answer: 'Comunicación científica', href: '/comunicacion-y-audiencia-medica/comunicacion-cientifica/' },
   { need: 'Apoyar la educación médica de manera transparente, con el aval de una asociación', answer: 'Medinars LATAM', href: '/educacion-medica-continua/medinars-latam/' },
-  { need: 'Que el médico general tenga a quién consultar y su equipo se forme en telemedicina', answer: 'Gen.CareFlow y Gen.Campus', href: '/practica-clinica/gen-careflow/' },
+  { need: 'Apoyar al médico general y formar a su equipo en telemedicina', answer: 'Gen.CareFlow y Gen.Campus', href: '/practica-clinica/gen-careflow/' },
 ];

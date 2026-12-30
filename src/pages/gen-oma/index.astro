@@ -33,9 +33,9 @@ const jsonLd = [
   <!-- La pregunta -->
   <section class="section q">
     <div class="wrap">
-      <p class="annot">La pregunta de hoy</p>
-      <p class="t-display q-text" data-split>Hoy el médico pregunta a Google, a las redes y a la IA general. <span class="serif-em accent">¿Dónde queda el aval de la asociación?</span></p>
-      <p class="t-lead soft q-ans" data-reveal>En Gen.oma: el conocimiento de su especialidad, consultable en segundos, con la guía, el año y la página.</p>
+      <p class="annot">Por qué es importante</p>
+      <p class="t-display q-text" data-split>Hoy el médico consulta en Google, en redes y en la IA general, <span class="serif-em accent">y no siempre sabe quién respalda la respuesta.</span></p>
+      <p class="t-lead soft q-ans" data-reveal>En Gen.oma consulta el conocimiento de su especialidad en segundos y puede ver la guía, el año y la página de donde sale cada respuesta.</p>
     </div>
   </section>
 
@@ -59,7 +59,7 @@ const jsonLd = [
   <!-- Módulos -->
   <section class="section" aria-labelledby="mod-t">
     <div class="wrap">
-      <SectionHead id="mod-t" annot="Lo que hace posible" title="Cuatro maneras de <span class='serif-em accent'>guardar y abrir</span> el conocimiento" />
+      <SectionHead id="mod-t" annot="Lo que hace posible" title="Cuatro maneras de <span class='serif-em accent'>conservar y consultar</span> el conocimiento" />
       <div class="mods">
         {genoma.modules.map((m, i) => (
           <article class="mod" data-reveal>
@@ -117,12 +117,12 @@ const jsonLd = [
   <section class="section section--tight mas">
     <div class="wrap">
       <a class="mas-a" href="https://geniality.com.co/gen-oma/" data-cursor="Conocer">
-        <span class="t-body">Aquí lo contamos desde la salud. Gen.oma también acompaña a gremios y empresas.</span>
+        <span class="t-body">Esta página explica su uso en salud. Gen.oma también está pensado para gremios y empresas.</span>
         <span class="t-h2">Conocer Gen.oma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
       </a>
     </div>
   </section>
-  <CtaBand text="Una buena manera de empezar es traer una pregunta real de su comité. La probamos juntos, con los documentos que ustedes escojan." />
+  <CtaBand text="Podemos empezar con una pregunta real de su comité. La probamos juntos, con los documentos que ustedes escojan." />
 </Base>
 
 <style>

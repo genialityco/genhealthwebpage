@@ -12,8 +12,8 @@ import { breadcrumbLd } from '@/lib/ld';
 const crumbs = [{ name: 'Inicio', href: '/' }, { name: 'Nosotros', href: '/nosotros/' }];
 const description = 'Quiénes somos: Lina Paola Bonilla, Juan Carlos López y un equipo de profesionales de la salud, creativos e ingenieros. La solución de Geniality para la salud.';
 ---
-<Base title="Nosotros: la salud y la ingeniería, en la misma mesa" description={description} jsonLd={[breadcrumbLd(crumbs, Astro.site!)]} headerTone="dark">
-  <PageHero crumbs={crumbs} kicker="Quiénes somos" index="07" name="Nosotros" title="La salud y la ingeniería, en la misma mesa" lead="Gen.Health es la solución de Geniality para la salud. En Geniality combinamos ciencia, ingeniería y comunicación para ampliar lo que las personas pueden hacer. En salud, eso significa que un médico pueda aprender durante toda su vida, que una asociación llegue a quienes la necesitan y que un paciente pueda sostener su tratamiento." figure="flower" />
+<Base title="Nosotros: salud, comunicación e ingeniería" description={description} jsonLd={[breadcrumbLd(crumbs, Astro.site!)]} headerTone="dark">
+  <PageHero crumbs={crumbs} kicker="Quiénes somos" index="07" name="Nosotros" title="Un equipo que une salud, comunicación e ingeniería" lead="Gen.Health es la solución de Geniality para la salud. En Geniality combinamos ciencia, ingeniería y comunicación para ampliar lo que las personas pueden hacer. En salud, eso significa que un médico pueda aprender durante toda su vida, que una asociación llegue a quienes la necesitan y que un paciente pueda sostener su tratamiento." figure="flower" />
 
   <section class="section" aria-labelledby="dos-t">
     <div class="wrap">
@@ -36,10 +36,10 @@ const description = 'Quiénes somos: Lina Paola Bonilla, Juan Carlos López y un
 
   <section class="section theme-paper2">
     <div class="wrap grid">
-      <div class="tm-img"><BlobImage src={gallery.votando} alt="Dos asistentes, de espaldas, leen un póster en una pantalla táctil" caption="Lo que más disfrutamos: ver a los médicos conversar sobre su propia investigación. ACHO, 2026." ratio="4 / 5" seed={6} /></div>
+      <div class="tm-img"><BlobImage src={gallery.votando} alt="Dos asistentes, de espaldas, leen un póster en una pantalla táctil" caption="Asistentes consultan los pósters digitales. Congreso de ACHO, 2026." ratio="4 / 5" seed={6} /></div>
       <div class="tm-text">
         <p class="annot">El equipo</p>
-        <h2 class="t-h2" data-split>Con ellos trabaja <span class="serif-em accent">mucha gente que cuida los detalles</span></h2>
+        <h2 class="t-h2" data-split>Las personas que <span class="serif-em accent">trabajan con ellos</span></h2>
         <ol class="tm-list">
           {team.map((t, i) => <li data-reveal><span class="t-mono accent">{String(i + 1).padStart(2, '0')}</span>{t}</li>)}
         </ol>

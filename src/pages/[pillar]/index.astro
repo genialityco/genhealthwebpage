@@ -53,7 +53,7 @@ const statsSrc = list.find((p) => p.stats)?.statsSource;
 
   <section class="section theme-paper2" aria-labelledby="sol-t">
     <div class="wrap">
-      <SectionHead id="sol-t" annot={pillar.name} title="En qué le podemos <span class='serif-em accent'>dar una mano</span>" />
+      <SectionHead id="sol-t" annot={pillar.name} title="En qué <span class='serif-em accent'>podemos ayudarle</span>" />
       <div class="cards">
         {list.map((p, i) => <ProductCard product={p} index={i} />)}
       </div>
@@ -82,7 +82,7 @@ const statsSrc = list.find((p) => p.stats)?.statsSource;
   {statsOf && (
     <section class="section">
       <div class="wrap">
-        <SectionHead annot="Lo que ya pasó" title={statsTitle ?? "Lo que <span class='serif-em accent'>ya pasó</span>"} />
+        <SectionHead annot="Resultados" title={statsTitle ?? "Resultados <span class='serif-em accent'>de nuestro trabajo</span>"} />
         <Stats stats={statsOf} source={statsSrc} />
       </div>
     </section>
@@ -91,7 +91,7 @@ const statsSrc = list.find((p) => p.stats)?.statsSource;
   {related.length > 0 && (
     <section class="section section--tight cases" aria-labelledby="cs-t">
       <div class="wrap">
-        <SectionHead id="cs-t" annot="Casos" title="Lo que pasó cuando <span class='serif-em accent'>trabajamos juntos</span>" />
+        <SectionHead id="cs-t" annot="Casos" title="Proyectos que <span class='serif-em accent'>hemos acompañado</span>" />
         <ol class="cs-grid">
           {related.map((c) => (
             <li data-reveal>
@@ -114,7 +114,7 @@ const statsSrc = list.find((p) => p.stats)?.statsSource;
         <div class="pr-text">
           <p class="annot">Lo que siempre cuidamos</p>
           <p class="t-display" data-split>La IA apoya; <span class="serif-em accent">el especialista decide.</span></p>
-          <p class="t-body">La tecnología busca una guía, recuerda una cita o pregunta cómo va la semana. La atención, el diagnóstico y las decisiones son de los profesionales que conocen al paciente.</p>
+          <p class="t-body">La tecnología busca una guía, recuerda una cita o pregunta cómo va el tratamiento. La atención, el diagnóstico y las decisiones son de los profesionales que conocen al paciente.</p>
         </div>
       </div>
     </section>

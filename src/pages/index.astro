@@ -68,7 +68,7 @@ const featured = cases.slice(0, 4);
       </h1>
       <div class="hero-foot">
         <p class="t-lead" data-reveal>
-          Detrás de cada guía, cada congreso y cada curso hay años de trabajo de una especialidad. Unimos tecnología y comunicación para que ese conocimiento llegue a más médicos y, a través de ellos, a más pacientes.
+          Las asociaciones médicas reúnen años de estudio, investigación y experiencia. Unimos tecnología y comunicación para que ese conocimiento llegue a más médicos y, a través de ellos, a más pacientes.
         </p>
         <div class="hero-actions" data-reveal>
           <a class="btn" href="#ciclo" data-magnetic>
@@ -116,9 +116,9 @@ const featured = cases.slice(0, 4);
         </svg>
       </div>
       <div class="cambio-orden"><RuidoOrden semilla={5} /></div>
-      <p class="t-lead cambio-puente" data-reveal>Entre tantas voces, el médico necesita reconocer cuál tiene el respaldo de su especialidad. A eso nos dedicamos: del ruido al mensaje.</p>
+      <p class="t-lead cambio-puente" data-reveal>Con tantas fuentes disponibles, el médico necesita saber cuáles tienen el respaldo de su especialidad.</p>
       <p class="cambio-answer t-display" data-split>
-        En <a href="/gen-oma/" class="accent link-u">Gen.oma</a>.
+        Lo encuentra en <a href="/gen-oma/" class="accent link-u">Gen.oma</a>.
       </p>
     </div>
   </section>
@@ -131,7 +131,7 @@ const featured = cases.slice(0, 4);
         {[
           { who: 'Asociación o colegio', what: 'Su conocimiento llega a más médicos durante todo el año, con su aval y sin sumarle carga a su equipo. De ahí también pueden nacer nuevos ingresos.', fig: 'flower' as const, href: '/educacion-medica-continua/', go: 'Educación médica continua' },
           { who: 'Médico, clínica e IPS', what: 'El médico se actualiza en el tiempo que tiene y consulta las guías de su especialidad cuando las necesita. La clínica acompaña a sus pacientes entre una cita y otra.', fig: 'vesica' as const, href: '/practica-clinica/', go: 'Práctica clínica' },
-          { who: 'Industria farmacéutica', what: 'Su apoyo a la educación médica queda a la vista de todos, con el aval de una asociación. Al terminar, usted recibe un reporte general de participación.', fig: 'lissajous' as const, href: '/educacion-medica-continua/medinars-latam/', go: 'Medinars LATAM' },
+          { who: 'Industria farmacéutica', what: 'Su apoyo a la educación médica se declara y cuenta con el aval de una asociación. Al terminar, usted recibe un reporte general de participación.', fig: 'lissajous' as const, href: '/educacion-medica-continua/medinars-latam/', go: 'Medinars LATAM' },
         ].map((a, i) => (
           <a class="actor" data-reveal href={a.href}>
             <div class="actor-fig"><Figure kind={a.fig} annotate={false} /></div>
@@ -150,7 +150,7 @@ const featured = cases.slice(0, 4);
     <Trazos escenas={['curita']} />
     <div class="wrap paciente-in">
       <div class="paciente-texto">
-        <h2 id="pac-t" class="t-h2" data-split>Todo esto termina <span class="serif-em">en alguien</span></h2>
+        <h2 id="pac-t" class="t-h2" data-split>Todo este trabajo llega <span class="serif-em">al paciente</span></h2>
         <ol class="cadena">
           <li data-reveal><b>La asociación</b> avala y decide</li>
           <li data-reveal><b>El médico</b> aprende y aplica</li>
@@ -261,7 +261,7 @@ const featured = cases.slice(0, 4);
       <div class="wrap harmo-text">
         <p class="annot">Principio físico · Péndulo amortiguado</p>
         <h2 id="harmo-t" class="t-display" data-split>Cada evento deja un <span class="serif-em accent">trazo medible.</span></h2>
-        <p class="t-lead soft">Como un péndulo que dibuja sobre el papel, cada simposio, curso y congreso deja una huella: quién se acercó, qué le interesó, qué aprendió. Esa huella le muestra a la asociación qué les interesa a sus médicos y qué conviene enseñar después.</p>
+        <p class="t-lead soft">Los informes de cada simposio, curso y congreso muestran quiénes participaron y qué temas les interesaron. Con esa información, la asociación puede decidir qué conviene enseñar después.</p>
       </div>
     </div>
   </section>
@@ -269,7 +269,7 @@ const featured = cases.slice(0, 4);
   <!-- ───────── RESULTADOS -->
   <section class="section results" aria-labelledby="results-t">
     <div class="wrap">
-      <SectionHead id="results-t" annot="Lámina 05 · Resultados 2026" title="Lo que hemos logrado <span class='serif-em accent'>juntos</span>" lead="Detrás de cada cifra hay profesionales de la salud que apartaron un momento de su día para aprender." />
+      <SectionHead id="results-t" annot="Lámina 05 · Resultados 2026" title="Lo que hemos logrado <span class='serif-em accent'>juntos</span>" lead="Estas cifras reúnen la participación de los profesionales de la salud en nuestros eventos y plataformas durante 2026." />
       <Stats stats={results2026.stats} source={results2026.source} cols={3} />
     </div>
   </section>
@@ -308,7 +308,7 @@ const featured = cases.slice(0, 4);
   <!-- ───────── CASOS -->
   <section class="section casos" aria-labelledby="casos-t">
     <div class="wrap">
-      <SectionHead id="casos-t" annot="Lámina 07 · Casos" title="Lo que pasó cuando <span class='serif-em accent'>trabajamos juntos</span>" />
+      <SectionHead id="casos-t" annot="Lámina 07 · Casos" title="Proyectos que <span class='serif-em accent'>hemos acompañado</span>" />
       <ol class="case-rows">
         {featured.map((c) => (
           <li class="case-row" data-reveal>
@@ -331,7 +331,7 @@ const featured = cases.slice(0, 4);
       <div class="start-head">
         <p class="annot">Lámina 08 · Cómo empezar</p>
         <h2 id="start-t" class="t-h2" data-split>¿Por dónde le gustaría empezar?</h2>
-        <p class="t-body">Casi siempre se empieza por una sola cosa, la que hoy más le preocupa. Lo demás se va sumando a lo que su organización ya hace bien.</p>
+        <p class="t-body">Puede empezar por la necesidad que hoy sea más importante para su organización. Con el tiempo, si le resulta útil, podemos sumar otras soluciones.</p>
         <div class="start-fig" aria-hidden="true"><Figure kind="spiral" number="08" /></div>
       </div>
       <ol class="start-list">
@@ -362,7 +362,7 @@ const featured = cases.slice(0, 4);
         ))}
       </ol>
       <div class="pr-photo">
-        <BlobImage src={gallery.votando} alt="Dos asistentes, de espaldas, leen un póster en una pantalla táctil" caption="Lo que más disfrutamos: ver a los médicos conversar sobre su propia investigación. ACHO, 2026." ratio="16 / 9" seed={4} sizes="(min-width: 1000px) 70vw, 92vw" />
+        <BlobImage src={gallery.votando} alt="Dos asistentes, de espaldas, leen un póster en una pantalla táctil" caption="Asistentes consultan los pósters digitales. Congreso de ACHO, 2026." ratio="16 / 9" seed={4} sizes="(min-width: 1000px) 70vw, 92vw" />
       </div>
     </div>
   </section>

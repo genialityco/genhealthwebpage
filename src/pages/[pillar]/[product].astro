@@ -48,7 +48,7 @@ const esReferencia = (c?: string) => c?.startsWith(REFERENCIA);
   {richItems ? (
     <section class="section rich" aria-labelledby="feat-t">
       <div class="wrap">
-        <SectionHead id="feat-t" annot="Para tocar, jugar y conversar" title="Ideas que se entienden <span class='serif-em accent'>cuando se viven</span>" />
+        <SectionHead id="feat-t" annot="Las experiencias" title="Ideas que se entienden <span class='serif-em accent'>al participar</span>" />
         <ol class="rich-list">
           {p.features.map((f, i) => (
             <li class:list={['rich-item', { flip: i % 2 }]}>
@@ -92,7 +92,7 @@ const esReferencia = (c?: string) => c?.startsWith(REFERENCIA);
     <section class="section theme-dark compare" aria-labelledby="cmp-t">
       <Borde semilla={8} />
       <div class="wrap">
-        <SectionHead id="cmp-t" annot="Por qué se siente distinto" title="Lo que cambia cuando la sala <span class='serif-em accent'>es de su asociación</span>" />
+        <SectionHead id="cmp-t" annot="Las diferencias" title="Un espacio <span class='serif-em accent'>propio de su asociación</span>" />
         <div class="cmp-scroll">
           <table class="cmp">
             <thead><tr>{p.compare.head.map((h, i) => <th scope="col" class:list={{ hl: i === 2 }}>{h}</th>)}</tr></thead>
@@ -110,7 +110,7 @@ const esReferencia = (c?: string) => c?.startsWith(REFERENCIA);
   {p.stats && (
     <section class="section" aria-labelledby="st-t">
       <div class="wrap">
-        <SectionHead id="st-t" annot="Lo que ya pasó" title={p.statsTitle ?? "Lo que <span class='serif-em accent'>ya pasó</span>"} />
+        <SectionHead id="st-t" annot="Resultados" title={p.statsTitle ?? "Resultados <span class='serif-em accent'>de nuestro trabajo</span>"} />
         <Stats stats={p.stats} source={p.statsSource} cols={p.stats.length === 3 ? 3 : 4} />
       </div>
     </section>
@@ -166,7 +166,7 @@ const esReferencia = (c?: string) => c?.startsWith(REFERENCIA);
     <section class="section section--tight mas">
       <div class="wrap">
         <a class="mas-a" href={p.more.href} data-cursor="Conocer">
-          <span class="t-body">Aquí lo contamos desde la salud. Cómo funciona y quién más lo usa está en su página.</span>
+          <span class="t-body">Esta página explica su uso en salud. En su página general encuentra cómo funciona y quién más lo usa.</span>
           <span class="t-h2">Conocer {p.more.label} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
         </a>
       </div>
