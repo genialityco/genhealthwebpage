@@ -113,4 +113,17 @@ export const cases: Case[] = [
     services: ['Gen.Live', 'Gen.Campus', 'Gen.Cert', 'Gen.On'],
     image: { src: campus, alt: 'EndoCampus, la escuela en línea de la ACE' },
   },
+  {
+    slug: 'acis-integracion-sensorial',
+    client: 'ACIS',
+    field: 'V Congreso Latinoamericano de Integración Sensorial · Bogotá, 2019',
+    title: 'Un congreso que superó la asistencia esperada',
+    headline: { value: '560', label: 'asistentes al congreso de 2019; la meta era de 400' },
+    points: [
+      { value: '+264 %', label: 'de seguidores en Facebook, entre marzo y septiembre de 2019' },
+      { value: '+821 %', label: 'de interacciones mensuales en Facebook, en ese mismo periodo' },
+    ],
+    story: 'Acompañamos a la Asociación Colombiana de Integración Sensorial en los seis meses previos al congreso. Compartimos el conocimiento de los conferencistas en infografías, publicaciones y correos, con información pensada para los profesionales y también para las familias. Además, hablamos directamente con las instituciones interesadas.',
+    services: ['Comunicación científica', 'Audiencia médica'],
+  },
 ];
