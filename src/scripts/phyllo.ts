@@ -10,9 +10,9 @@ export function phyllotaxisField(canvas: HTMLCanvasElement, { reduce = false } =
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const css = getComputedStyle(document.documentElement);
-  const chloro = css.getPropertyValue('--chloro').trim() || '#9bcb4b';
-  const spark = css.getPropertyValue('--spark').trim() || '#f08a24';
-  const sepia = '#b99a6f';
+  const claro = css.getPropertyValue('--lichen').trim() || '#bcd2df';
+  const spark = css.getPropertyValue('--spark').trim() || '#fa9209';
+  const sepia = '#93b1c3';
 
   let w = 0, h = 0, dpr = 1, cx = 0, cy = 0, scale = 1;
   let seeds: Seed[] = [];
@@ -89,10 +89,10 @@ export function phyllotaxisField(canvas: HTMLCanvasElement, { reduce = false } =
       const hot = s.i % 34 === 0;
       const speed = Math.min(1, Math.hypot(s.vx, s.vy) / 6);
       ctx!.globalAlpha = hot ? 0.95 : 0.35 + 0.45 * (1 - s.i / seeds.length) + speed * 0.3;
-      ctx!.fillStyle = hot ? spark : chloro;
+      ctx!.fillStyle = hot ? spark : claro;
       ctx!.beginPath();
       ctx!.arc(s.x, s.y, s.r * (1 + speed * 0.8), 0, Math.PI * 2);
-      if (s.i % 8 === 0 && !hot) { ctx!.strokeStyle = chloro; ctx!.lineWidth = 0.8; ctx!.stroke(); }
+      if (s.i % 8 === 0 && !hot) { ctx!.strokeStyle = claro; ctx!.lineWidth = 0.8; ctx!.stroke(); }
       else ctx!.fill();
     }
     ctx!.globalAlpha = 1;

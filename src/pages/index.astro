@@ -6,13 +6,18 @@ import Marquee from '@/components/Marquee.astro';
 import Stats from '@/components/Stats.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import BlobImage from '@/components/BlobImage.astro';
+import Borde from '@/components/Borde.astro';
+import Escena from '@/components/Escena.astro';
+import Rocio from '@/components/Rocio.astro';
+import RuidoOrden from '@/components/RuidoOrden.astro';
+import Trazos from '@/components/Trazos.astro';
 import { site, associations, results2026, startHere, principles } from '@/data/site';
 import { pillars, productsOf, productUrl, genoma, gallery } from '@/data/catalog';
 import { cases } from '@/data/cases';
 
-const title = 'Gen.Health · Conocimiento médico con aval científico para asociaciones, industria e IPS';
+const title = 'Gen.Health · Conocimiento médico con aval, para asociaciones y clínicas';
 const description =
-  'Congresos médicos, educación médica continua, agentes de IA con aval científico (Gen.oma) y comunicación en salud para asociaciones médicas, farmacéuticas e IPS.';
+  'Congresos médicos, educación médica continua, inteligencia artificial con aval científico y comunicación en salud, junto a asociaciones médicas, clínicas e IPS.';
 
 const jsonLd = [
   {
@@ -38,12 +43,12 @@ const jsonLd = [
 
 const cycle = pillars;
 const experiences = [
-  { src: gallery.desafiando, alt: 'Pulmón virtual y celulares de la experiencia Desafiando el Cáncer', label: 'Desafiando el Cáncer', tag: 'Realizado · ACHO 2024' },
-  { src: gallery.salaPosters, alt: 'Sala de pósters digitales del congreso de ACHO', label: 'Gen.Pósters', tag: 'Sala de pósters · ACHO' },
-  { src: gallery.pepper, alt: 'Robot social Pepper saludando', label: 'Pepper', tag: 'Robótica social' },
-  { src: gallery.esmoversePantalla, alt: 'Pantalla gigante con una molécula de conexiones', label: 'ESMOverse', tag: 'Networking con IA' },
-  { src: gallery.pinkPulse, alt: 'Instalación luminosa The Pink Pulse', label: 'The Pink Pulse', tag: 'Experiencia biométrica' },
-  { src: gallery.campus, alt: 'Plataforma Gen.Campus en tres pantallas', label: 'Gen.Campus', tag: 'EndoCampus · ACE' },
+  { src: gallery.desafiando, alt: 'Un pulmón virtual con dos celulares, de la experiencia Desafiando el Cáncer', label: 'Desafiando el Cáncer', tag: 'Realizada · ACHO 2024', ref: true },
+  { src: gallery.votando, alt: 'Dos asistentes, de espaldas, leen un póster en una pantalla táctil', label: 'Gen.Pósters', tag: 'Congreso de ACHO, 2026' },
+  { src: gallery.pepper, alt: 'El robot Pepper, con una pantalla en el pecho, inclina la cabeza para saludar', label: 'Pepper, el anfitrión', tag: 'Diseñada', ref: true },
+  { src: gallery.esmoversePantalla, alt: 'Una pantalla gigante con una molécula de conexiones', label: 'ESMOverse', tag: 'Diseñada · Encuentros entre colegas', ref: true },
+  { src: gallery.pinkPulse, alt: 'Dos personas frente a un corazón de luz rosa', label: 'The Pink Pulse', tag: 'Diseñada', ref: true },
+  { src: gallery.campus, alt: 'EndoCampus en tres pantallas', label: 'Gen.Campus', tag: 'EndoCampus, la escuela en línea de la ACE' },
 ];
 const featured = cases.slice(0, 4);
 ---
@@ -57,17 +62,17 @@ const featured = cases.slice(0, 4);
       <span class="annot ha-3">r = c√n</span>
     </div>
     <div class="wrap hero-in">
-      <p class="kicker hero-kicker" data-reveal><b>Gen.Health</b> Línea de salud de Geniality · Portafolio 2027</p>
+      <p class="kicker hero-kicker" data-reveal><b>Gen.Health</b> La solución de Geniality para la salud</p>
       <h1 class="t-mega hero-title" data-split="chars">
-        El saber<br />médico, <span class="serif-em accent">vivo.</span>
+        El saber <br />médico, <span class="serif-em accent">vivo.</span>
       </h1>
       <div class="hero-foot">
         <p class="t-lead" data-reveal>
-          El aval científico de su asociación y su comunicación digital son hoy más importantes que nunca. Llevamos el conocimiento médico a más profesionales, con aval y con la tecnología de hoy.
+          Las asociaciones médicas reúnen años de estudio, investigación y experiencia. Unimos tecnología y comunicación para que ese conocimiento llegue a más médicos y, a través de ellos, a más pacientes.
         </p>
         <div class="hero-actions" data-reveal>
           <a class="btn" href="#ciclo" data-magnetic>
-            Recorrer el ciclo
+            Ver cómo lo hacemos
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
           </a>
           <a class="btn btn--ghost" href="/contacto/">Hablemos</a>
@@ -107,41 +112,63 @@ const featured = cases.slice(0, 4);
           </ol>
         </div>
         <svg class="paths-curve" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
-          <path data-draw-scrub d="M10 150 C 200 20, 330 190, 520 110 S 860 10, 1000 90 S 1150 160, 1190 60" />
+          <path data-draw-scrub d="M556 50 C 660 2, 800 78, 930 46 S 1130 20, 1160 96 S 1080 176, 1012 150" />
         </svg>
       </div>
+      <div class="cambio-orden"><RuidoOrden semilla={5} /></div>
+      <p class="t-lead cambio-puente" data-reveal>Con tantas fuentes disponibles, el médico necesita saber cuáles tienen el respaldo de su especialidad.</p>
       <p class="cambio-answer t-display" data-split>
-        En <a href="/gen-oma/" class="accent link-u">Gen.oma</a>.
+        Lo encuentra en <a href="/gen-oma/" class="accent link-u">Gen.oma</a>.
       </p>
     </div>
   </section>
 
-  <!-- ───────── VALOR PARA CADA ACTOR -->
+  <!-- ───────── PARA CADA QUIEN -->
   <section class="section section--tight theme-paper2 actors" aria-labelledby="actors-t">
     <div class="wrap">
-      <h2 id="actors-t" class="sr-only">Valor para cada actor</h2>
+      <h2 id="actors-t" class="sr-only">Para quién trabajamos</h2>
       <div class="actors-grid">
         {[
-          { who: 'Asociación o colegio', what: 'Nuevos ingresos más allá de las cuotas, vigencia digital todo el año y operación delegada en un equipo experto.', fig: 'flower' as const },
-          { who: 'Industria farmacéutica', what: 'Patrocinios educativos con aval científico declarado y reportes verificables de alcance, perfil médico y retención del aprendizaje.', fig: 'lissajous' as const },
-          { who: 'Médico, clínica e IPS', what: 'Educación continua que cabe en su agenda, consulta de guías en segundos y herramientas de teleexperticia normativa.', fig: 'vesica' as const },
+          { who: 'Asociación o colegio', what: 'Su conocimiento llega a más médicos durante todo el año, con su aval y sin sumarle carga a su equipo. De ahí también pueden nacer nuevos ingresos.', fig: 'flower' as const, href: '/educacion-medica-continua/', go: 'Educación médica continua' },
+          { who: 'Médico, clínica e IPS', what: 'El médico se actualiza en el tiempo que tiene y consulta las guías de su especialidad cuando las necesita. La clínica acompaña a sus pacientes entre una cita y otra.', fig: 'vesica' as const, href: '/practica-clinica/', go: 'Práctica clínica' },
+          { who: 'Industria farmacéutica', what: 'Su apoyo a la educación médica se declara y cuenta con el aval de una asociación. Al terminar, usted recibe un reporte general de participación.', fig: 'lissajous' as const, href: '/educacion-medica-continua/medinars-latam/', go: 'Medinars LATAM' },
         ].map((a, i) => (
-          <article class="actor" data-reveal>
+          <a class="actor" data-reveal href={a.href}>
             <div class="actor-fig"><Figure kind={a.fig} annotate={false} /></div>
             <p class="t-mono accent">0{i + 1}</p>
             <h3 class="t-h3">{a.who}</h3>
             <p class="t-body">{a.what}</p>
-          </article>
+            <span class="actor-go">{a.go} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+          </a>
         ))}
       </div>
-      <p class="pact" data-reveal>
-        La industria patrocina con transparencia <i>·</i> La asociación avala y decide <i>·</i> El médico aprende y aplica <i>·</i> <b>Gen.Health opera y mide.</b>
-      </p>
+    </div>
+  </section>
+
+  <!-- ───────── EL PACIENTE: a él llega todo el trabajo -->
+  <section class="paciente theme-alba" aria-labelledby="pac-t">
+    <Trazos escenas={['curita']} />
+    <div class="wrap paciente-in">
+      <div class="paciente-texto">
+        <h2 id="pac-t" class="t-h2" data-split>Todo este trabajo llega <span class="serif-em">al paciente</span></h2>
+        <ol class="cadena">
+          <li data-reveal><b>La asociación</b> avala y decide</li>
+          <li data-reveal><b>El médico</b> aprende y aplica</li>
+          <li data-reveal class="es-paciente"><b>El paciente</b> lo recibe en la consulta</li>
+          <li data-reveal><b>La industria</b> apoya con transparencia</li>
+          <li data-reveal><b>Gen.Health</b> pone la tecnología y el equipo</li>
+        </ol>
+      </div>
+      <div class="paciente-escena">
+        <Rocio color="#fa9209" densidad={0.8} />
+        <Escena nombre="curita" alt="Una médica se agacha a la altura de un niño, y él le pone una curita naranja en el brazo" />
+      </div>
     </div>
   </section>
 
   <!-- ───────── CICLO DEL CONOCIMIENTO (pin) -->
   <section class="ciclo theme-dark" id="ciclo" aria-labelledby="ciclo-t" data-cycle>
+    <Borde semilla={5} />
     <div class="ciclo-stage">
       <div class="wrap ciclo-head">
         <p class="annot">Lámina 03 · Del congreso a la consulta</p>
@@ -174,7 +201,8 @@ const featured = cases.slice(0, 4);
               <circle r="150" class="core-ring" />
               <circle r="118" class="core-fill" />
               <text text-anchor="middle" dy="-6" class="core-t">Gen.oma</text>
-              <text text-anchor="middle" dy="26" class="core-s">el conocimiento, en el centro</text>
+              <text text-anchor="middle" dy="24" class="core-s">el conocimiento,</text>
+              <text text-anchor="middle" dy="44" class="core-s">en el centro</text>
             </g>
           </svg>
         </div>
@@ -203,11 +231,11 @@ const featured = cases.slice(0, 4);
       <div class="genoma-text">
         <p class="annot">Lámina 04 · Donde se guarda</p>
         <h2 id="genoma-t" class="t-display" data-split>Gen<span class="spark">.</span>oma</h2>
-        <p class="t-lead">Décadas de conocimiento de su especialidad, al alcance de cada médico. Agentes de IA que responden <em class="serif-em">solo</em> con las fuentes de su asociación.</p>
+        <p class="t-lead">Décadas de conocimiento de su especialidad, al alcance de cada médico. Responde <em class="serif-em">solo</em> con las fuentes de su asociación, y las muestra.</p>
         <div class="genoma-chips">
           <span class="chip"><i></i>Agentes de IA</span>
-          <span class="chip"><i></i>RAG · responde con sus fuentes</span>
-          <span class="chip"><i></i>Privado · su propio servidor</span>
+          <span class="chip"><i></i>Responde con las fuentes de su asociación</span>
+          <span class="chip"><i></i>Puede vivir en su propio servidor</span>
         </div>
         <div class="chat" data-reveal aria-label="Ejemplo ilustrativo de una consulta en Gen.oma">
           <p class="chat-q"><span class="t-mono">Especialista</span>¿Cuál es la recomendación vigente de nuestra asociación para este escenario clínico?</p>
@@ -227,13 +255,13 @@ const featured = cases.slice(0, 4);
   </section>
 
   <!-- ───────── ARMONÓGRAFO -->
-  <section class="harmo" aria-labelledby="harmo-t" data-harmo-section>
+  <section class="harmo muro" aria-labelledby="harmo-t" data-harmo-section>
     <div class="harmo-stage">
       <canvas class="harmo-canvas" data-harmo aria-hidden="true"></canvas>
       <div class="wrap harmo-text">
         <p class="annot">Principio físico · Péndulo amortiguado</p>
         <h2 id="harmo-t" class="t-display" data-split>Cada evento deja un <span class="serif-em accent">trazo medible.</span></h2>
-        <p class="t-lead soft">Como un armonógrafo, cada simposio, curso y congreso dibuja una huella: quién se conectó, qué aprendió y cuánto retuvo. La medimos para la asociación y para sus patrocinadores.</p>
+        <p class="t-lead soft">Los informes de cada simposio, curso y congreso muestran quiénes participaron y qué temas les interesaron. Con esa información, la asociación puede decidir qué conviene enseñar después.</p>
       </div>
     </div>
   </section>
@@ -241,7 +269,7 @@ const featured = cases.slice(0, 4);
   <!-- ───────── RESULTADOS -->
   <section class="section results" aria-labelledby="results-t">
     <div class="wrap">
-      <SectionHead id="results-t" annot="Lámina 05 · Resultados 2026" title="Lo que hemos logrado <span class='serif-em accent'>juntos</span>" lead="Eventos científicos en vivo, profesionales únicos y membresías: cifras de nuestras plataformas en 2026." />
+      <SectionHead id="results-t" annot="Lámina 05 · Resultados 2026" title="Lo que hemos logrado <span class='serif-em accent'>juntos</span>" lead="Estas cifras reúnen la participación de los profesionales de la salud en nuestros eventos y plataformas durante 2026." />
       <Stats stats={results2026.stats} source={results2026.source} cols={3} />
     </div>
   </section>
@@ -258,6 +286,7 @@ const featured = cases.slice(0, 4);
           <li class="hcard">
             <div class="frame hcard-img">
               <Image src={e.src} alt={e.alt} widths={[480, 800, 1200]} sizes="(min-width: 1000px) 34vw, 80vw" loading="lazy" />
+              {e.ref && <span class="marca-ref">Imagen de referencia</span>}
             </div>
             <div class="hcard-cap">
               <span class="t-mono accent">{String(i + 1).padStart(2, '0')}</span>
@@ -279,7 +308,7 @@ const featured = cases.slice(0, 4);
   <!-- ───────── CASOS -->
   <section class="section casos" aria-labelledby="casos-t">
     <div class="wrap">
-      <SectionHead id="casos-t" annot="Lámina 07 · Casos de congresos" title="Congresos que <span class='serif-em accent'>superaron sus metas</span>" />
+      <SectionHead id="casos-t" annot="Lámina 07 · Casos" title="Proyectos que <span class='serif-em accent'>hemos acompañado</span>" />
       <ol class="case-rows">
         {featured.map((c) => (
           <li class="case-row" data-reveal>
@@ -292,7 +321,7 @@ const featured = cases.slice(0, 4);
           </li>
         ))}
       </ol>
-      <a class="btn btn--ghost casos-more" href="/casos/">Todos los casos y resultados</a>
+      <a class="btn btn--ghost casos-more" href="/casos/">Ver todos los casos</a>
     </div>
   </section>
 
@@ -302,7 +331,7 @@ const featured = cases.slice(0, 4);
       <div class="start-head">
         <p class="annot">Lámina 08 · Cómo empezar</p>
         <h2 id="start-t" class="t-h2" data-split>¿Por dónde le gustaría empezar?</h2>
-        <p class="t-body">Nadie tiene que comprarlo todo. Lo normal es empezar por un servicio que complemente lo que su organización ya hace bien.</p>
+        <p class="t-body">Puede empezar por la necesidad que hoy sea más importante para su organización. Con el tiempo, si le resulta útil, podemos sumar otras soluciones.</p>
         <div class="start-fig" aria-hidden="true"><Figure kind="spiral" number="08" /></div>
       </div>
       <ol class="start-list">
@@ -333,7 +362,7 @@ const featured = cases.slice(0, 4);
         ))}
       </ol>
       <div class="pr-photo">
-        <BlobImage src={gallery.salaPosters} alt="Médicos conversando sobre su propia investigación en la sala de pósters de ACHO" caption="Lo que más disfrutamos: ver a los médicos conversar sobre su propia investigación. ACHO, 2024." ratio="16 / 9" seed={4} sizes="(min-width: 1000px) 70vw, 92vw" />
+        <BlobImage src={gallery.votando} alt="Dos asistentes, de espaldas, leen un póster en una pantalla táctil" caption="Asistentes consultan los pósters digitales. Congreso de ACHO, 2026." ratio="16 / 9" seed={4} sizes="(min-width: 1000px) 70vw, 92vw" />
       </div>
     </div>
   </section>
@@ -342,23 +371,27 @@ const featured = cases.slice(0, 4);
 <style>
   /* HERO */
   .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; padding: calc(var(--header-h) + 24px) 0 clamp(40px, 6vw, 80px); }
-  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Las semillas se apagan detrás del menú y del texto, para que se lean sin esfuerzo */
+  .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 56px, #000 130px, #000 46%, rgba(0, 0, 0, 0.22) 64%); mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 56px, #000 130px, #000 46%, rgba(0, 0, 0, 0.22) 64%); }
+  @media (min-width: 1000px) { .hero-canvas { -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 56px, #000 130px), radial-gradient(56% 42% at 20% 88%, rgba(0, 0, 0, 0.12) 62%, #000); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 56px, #000 130px), radial-gradient(56% 42% at 20% 88%, rgba(0, 0, 0, 0.12) 62%, #000); mask-composite: intersect; } }
+  .hero::before { content: ''; position: absolute; inset: auto -10% -46% 34%; height: 96%; background: radial-gradient(closest-side, rgba(250, 146, 9, 0.3), rgba(250, 146, 9, 0.1) 55%, transparent); pointer-events: none; }
+  .hero h1 .accent { color: var(--spark); }
   .hero-in { position: relative; z-index: 1; display: grid; gap: clamp(20px, 3vw, 40px); pointer-events: none; }
   .hero-in a, .hero-in button { pointer-events: auto; }
   .hero-title { margin-left: -0.04em; }
   .hero-foot { display: grid; gap: 28px; align-items: end; }
   .hero-foot .t-lead { color: var(--fg-soft); max-width: 40ch; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  @media (min-width: 1000px) { .hero-foot { grid-template-columns: 1fr auto; } }
+  @media (min-width: 1000px) { .hero-foot { grid-template-columns: 1fr auto; padding-right: 48px; } }
   .hero-annots .annot { position: absolute; z-index: 1; }
   .ha-1 { top: calc(var(--header-h) + 28px); left: var(--gutter); }
   .ha-2 { top: calc(var(--header-h) + 28px); right: var(--gutter); display: none !important; }
   .ha-3 { top: 46%; right: 8%; display: none !important; }
   @media (min-width: 900px) { .ha-3 { display: inline-flex !important; } }
   @media (min-width: 900px) { .ha-2 { display: inline-flex !important; } }
-  @media (max-height: 760px) { .ha-1, .ha-2 { display: none !important; } }
+  @media (max-height: 900px) { .ha-1, .ha-2 { display: none !important; } }
   .hero-scroll { position: absolute; right: var(--gutter); bottom: 28px; display: none; align-items: center; gap: 10px; color: var(--fg-soft); writing-mode: vertical-rl; }
-  .hero-scroll span { width: 1px; height: 60px; background: linear-gradient(var(--chloro), transparent); animation: drip 2.2s var(--ease) infinite; }
+  .hero-scroll span { width: 1px; height: 60px; background: linear-gradient(var(--lichen), transparent); animation: drip 2.2s var(--ease) infinite; }
   @keyframes drip { from { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } to { transform: scaleY(0); transform-origin: bottom; } }
   @media (min-width: 900px) { .hero-scroll { display: flex; } }
 
@@ -371,20 +404,39 @@ const featured = cases.slice(0, 4);
   .node { display: inline-flex; align-items: center; font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.35rem); }
   .node { padding: 0; }
   .node.solid { color: var(--moss); }
-  .node.question { padding: 8px 16px; border: 1.5px dashed var(--spark); border-radius: 999px; color: #a9500f; }
-  .paths-curve { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.6; }
+  .node.question { padding: 8px 16px; border: 1.5px dashed var(--spark); border-radius: 999px; color: #8a5510; }
+  .paths-curve { display: none; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.6; }
   .paths-curve path { fill: none; stroke: var(--sepia); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  @media (min-width: 1200px) { .paths-curve { display: block; } }
+  .cambio-orden { margin-top: 12px; color: var(--ink); }
+  .cambio-puente { max-width: 38ch; margin-left: auto; margin-top: 18px; }
   .cambio-answer { margin-top: clamp(24px, 4vw, 56px); }
 
   /* ACTORES */
   .actors-grid { display: grid; gap: 16px; }
   @media (min-width: 900px) { .actors-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
-  .actor { display: grid; gap: 14px; align-content: start; padding: 28px; background: var(--paper); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+  .actor { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 14px; align-content: start; padding: 28px; background: var(--paper); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); transition: background-color 0.5s var(--ease), color 0.5s var(--ease); }
   .actor-fig { width: 46%; aspect-ratio: 1; margin-bottom: 8px; }
-  .pact { margin-top: 32px; padding: 22px 28px; border-radius: 999px; background: var(--ink); color: #e9eedd; font-weight: 600; font-size: clamp(1rem, 1.5vw, 1.25rem); text-align: center; text-wrap: balance; }
-  .pact i { color: var(--spark); font-style: normal; margin-inline: 6px; }
-  .pact b { color: var(--chloro); }
-  @media (max-width: 700px) { .pact { border-radius: 18px; } }
+  .actor-go { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 640; }
+  .actor-go svg { width: 18px; height: 18px; transition: transform 0.4s var(--ease); }
+  @media (hover: hover) { .actor:hover { background: var(--ink); color: #fff; --fg: #fff; --fg-soft: #b9cad5; --accent: var(--lichen); --construct: #93b1c3; } .actor:hover .actor-go svg { transform: translateX(5px); } }
+
+  /* EL PACIENTE */
+  .paciente { position: relative; overflow-x: clip; padding-block: clamp(64px, 9vw, 150px) 0; }
+  .paciente-in { display: grid; gap: 36px; align-items: end; }
+  .paciente h2 { max-width: 9em; color: var(--ink); }
+  .paciente-texto { position: relative; z-index: 1; display: grid; gap: clamp(28px, 4vw, 56px); }
+  .cadena { display: grid; font-size: clamp(1.15rem, 1.6vw, 1.5rem); letter-spacing: -0.02em; line-height: 1.25; }
+  .cadena li { padding-block: 13px; border-top: 1px solid var(--line); }
+  .cadena b { font-weight: 740; }
+  .cadena .es-paciente { font-size: 1.32em; font-weight: 640; padding-block: 18px; }
+  .paciente-escena { position: relative; width: min(100%, 860px); margin-inline: auto; }
+  .paciente-escena :global(.rocio) { width: 92%; left: 12%; top: -26%; opacity: 0.62; }
+  .paciente-escena :global(.escena) { margin-bottom: 62px; }
+  @media (min-width: 1000px) {
+    .paciente-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px); }
+    .paciente-texto { padding-bottom: clamp(80px, 9vw, 150px); }
+  }
 
   /* CICLO */
   .ciclo { position: relative; }
@@ -396,13 +448,13 @@ const featured = cases.slice(0, 4);
   .o-ring { fill: none; stroke: var(--rule); stroke-width: 1.4; }
   .o-ring.thin { stroke: var(--construct); stroke-width: 0.8; stroke-dasharray: 2 8; opacity: 0.7; }
   .o-ticks line { stroke: var(--construct); stroke-width: 1; opacity: 0.6; }
-  .o-node circle { fill: var(--ink); stroke: var(--chloro); stroke-width: 1.6; transition: fill 0.4s, r 0.4s; }
-  .o-node text { fill: var(--chloro); font-family: var(--f-mono); font-size: 20px; }
-  .o-node.is-on circle { fill: var(--chloro); }
+  .o-node circle { fill: var(--ink); stroke: var(--lichen); stroke-width: 1.6; transition: fill 0.4s, r 0.4s; }
+  .o-node text { fill: var(--lichen); font-family: var(--f-mono); font-size: 20px; }
+  .o-node.is-on circle { fill: var(--chloro); stroke: var(--chloro); }
   .o-node.is-on text { fill: var(--ink); }
-  .core-ring { fill: none; stroke: var(--chloro); stroke-width: 1.2; stroke-dasharray: 4 6; }
+  .core-ring { fill: none; stroke: var(--lichen); stroke-width: 1.2; stroke-dasharray: 4 6; }
   .core-fill { fill: var(--moss); }
-  .core-t { fill: #eef3e2; font-family: var(--f-display); font-weight: 780; font-size: 46px; letter-spacing: -2px; }
+  .core-t { fill: #ffffff; font-family: var(--f-display); font-weight: 780; font-size: 46px; letter-spacing: -2px; }
   .core-s { fill: var(--lichen); font-family: var(--f-mono); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
   .ciclo-panels { display: grid; gap: 40px; }
   .cpanel { display: grid; gap: 14px; align-content: start; }
@@ -427,11 +479,11 @@ const featured = cases.slice(0, 4);
   }
   .genoma-text .t-display { font-size: clamp(4rem, 13vw, 12rem); }
   .genoma-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chat { display: grid; gap: 12px; padding: 22px; border-radius: 8px; background: rgba(11, 34, 25, 0.35); box-shadow: inset 0 0 0 1px var(--rule); }
+  .chat { display: grid; gap: 12px; padding: 22px; border-radius: 8px; background: rgba(19, 56, 81, 0.35); box-shadow: inset 0 0 0 1px var(--rule); }
   .chat p { display: grid; gap: 6px; max-width: 46ch; }
-  .chat-q { justify-self: end; text-align: right; padding: 14px 16px; border-radius: 14px 14px 2px 14px; background: rgba(238, 243, 226, 0.08); }
-  .chat-a { padding: 14px 16px; border-radius: 14px 14px 14px 2px; background: var(--chloro); color: var(--ink); }
-  .chat-a cite { font-style: normal; padding-top: 8px; border-top: 1px solid rgba(11, 34, 25, 0.25); }
+  .chat-q { justify-self: end; text-align: right; padding: 14px 16px; border-radius: 14px 14px 2px 14px; background: rgba(255, 255, 255, 0.08); }
+  .chat-a { padding: 14px 16px; border-radius: 14px 14px 14px 2px; background: #fff; color: var(--ink); }
+  .chat-a cite { font-style: normal; padding-top: 8px; border-top: 1px solid rgba(19, 56, 81, 0.25); }
   .chat .t-mono { font-size: 0.66rem; opacity: 0.8; }
   .chat-note { justify-self: end; }
   .genoma-mods { display: grid; gap: 0; }
@@ -441,7 +493,7 @@ const featured = cases.slice(0, 4);
   .genoma-text .btn { justify-self: start; }
 
   /* ARMONÓGRAFO */
-  .harmo { position: relative; background: var(--paper); }
+  .harmo { background: var(--paper); }
   .harmo-stage { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; }
   .harmo-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .harmo-text { position: relative; z-index: 1; display: grid; gap: 24px; max-width: 1100px; margin-left: 0; pointer-events: none; }
@@ -456,12 +508,12 @@ const featured = cases.slice(0, 4);
   .hscroll-track::-webkit-scrollbar { display: none; }
   :global(.hs-active) .hscroll-track { overflow: visible; }
   .hcard { flex: none; width: min(78vw, 520px); scroll-snap-align: start; display: grid; gap: 14px; }
-  .hcard-img { aspect-ratio: 4 / 3; border-radius: 6px; }
+  .hcard-img { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; }
   .hcard-cap { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; }
   .hcard-cap p { grid-column: 2; text-transform: none; letter-spacing: 0.02em; }
   .hcard--end { display: grid; place-items: center; }
   .hcard-more { display: grid; gap: 20px; justify-items: start; padding: 24px; }
-  .hcard-more svg { width: 72px; height: 72px; color: var(--chloro); }
+  .hcard-more svg { width: 72px; height: 72px; color: var(--spark); }
   @media (min-width: 1000px) { .hcard { width: 34vw; } }
 
   /* CASOS */

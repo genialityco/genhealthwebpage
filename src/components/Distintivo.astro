@@ -1,0 +1,36 @@
+---
+/** Las figuras del logo, ordenadas de una manera propia para cada producto. Una sola va en naranja. */
+interface Props { id: string; class?: string }
+const { id, class: clase } = Astro.props;
+type F = ['c', number, number, number, number?] | ['t', number, number, number, number?] | ['r', number, number, number, number?];
+/* [figura, x, y, tamaño, giro]. La última es la naranja. */
+const dibujos: Record<string, F[]> = {
+  geniality: [['r', 22, 48, 13], ['t', 50, 48, 15], ['c', 79, 48, 13]],
+  'gen-on': [['r', 11, 80, 4], ['r', 25, 76, 7], ['r', 45, 71, 11], ['r', 76, 62, 18]],
+  'gen-oma': [...Array.from({ length: 9 }, (_, i): F => ['r', 48 + Math.cos(i * 0.6283) * 35, 48 + Math.sin(i * 0.6283) * 35, 6, i * 36]), ['c', 48, 48, 17], ['r', 48 + Math.cos(-0.6283) * 35, 48 + Math.sin(-0.6283) * 35, 8, -36]],
+  'gen-live': [...[30, 48, 66].flatMap((r, j) => [-2, -1, 0, 1, 2].map((i): F => { const a = i * (0.36 - j * 0.03); return ['c', 14 + Math.cos(a) * r, 48 + Math.sin(a) * r, 5.4 - j * 1.1]; })), ['c', 14, 48, 9]],
+  'gen-campus': [['r', 18, 80, 9], ['r', 39, 80, 9], ['r', 39, 59, 9], ['r', 60, 80, 9], ['r', 60, 59, 9], ['r', 60, 38, 9], ['t', 82, 18, 9, 58]],
+  'gen-posters': [['t', 34, 62, 26], ['t', 66, 62, 7, 20], ['t', 60, 38, 5, 50], ['t', 84, 48, 4, 10], ['c', 78, 18, 8]],
+  'gen-lab': [['r', 22, 76, 13, 12], ['c', 46, 50, 12], ['t', 76, 22, 15, 24]],
+  magnetic: [['c', 18, 48, 15], ['c', 78, 48, 15]],
+  kinemo: [['t', 16, 66, 14, -12], ['t', 40, 54, 11, 18], ['t', 60, 40, 9, 48], ['t', 80, 24, 8, 80]],
+  comunicacion: [...Array.from({ length: 9 }, (_, i): F => ['c', 20 + (i % 3) * 28, 24 + Math.floor(i / 3) * 26, 8.5]).filter((_, i) => i !== 2), ['c', 78, 18, 12]],
+};
+const n = (v: number) => Number(v.toFixed(2));
+const figuras = (dibujos[id] ?? dibujos.geniality).map(([f, x, y, t, g = 0]) => ({
+  f, x: n(x), y: n(y), t: n(t), g: n(g),
+  p: `M0 ${n(-t * 1.2)}L${n(t * 1.12)} ${n(t * 0.86)}H${n(-t * 1.12)}Z`,
+}));
+---
+<svg class:list={['distintivo', clase]} viewBox="0 0 96 96" aria-hidden="true">
+  {id === 'magnetic' && <path d="M18 48C36 74 60 22 78 48" fill="none" stroke="var(--detalle, var(--naranja))" stroke-width="4.5" stroke-linecap="round" />}
+  {figuras.map((q, i) => {
+    const relleno = i === figuras.length - 1 && id !== 'magnetic' ? 'var(--detalle, var(--naranja))' : 'currentColor';
+    const mueve = `translate(${q.x} ${q.y}) rotate(${q.g})`;
+    /* desde dónde llega cada pieza cuando el distintivo se arma */
+    const a = i * 2.4 + 0.7, suelta = `--sx:${n(Math.cos(a) * (26 + (i % 3) * 16))}px;--sy:${n(Math.sin(a) * (26 + (i % 4) * 12))}px;--sg:${(i % 2 ? 1 : -1) * (40 + i * 17)}deg;--n:${i}`;
+    return <g class="pieza" style={suelta}>{q.f === 'c' ? <circle r={q.t} transform={mueve} fill={relleno} />
+      : q.f === 'r' ? <rect x={-q.t} y={-q.t} width={q.t * 2} height={q.t * 2} transform={mueve} fill={relleno} />
+      : <path d={q.p} transform={mueve} fill={relleno} />}</g>;
+  })}
+</svg>

@@ -1,33 +1,29 @@
 import type { ImageMetadata } from 'astro';
-import salaPosters from '@/assets/img/sala-posters-acho.jpg';
-import salaPostersV1 from '@/assets/img/sala-posters-vertical-1.jpg';
-import salaPostersV2 from '@/assets/img/sala-posters-vertical-2.jpg';
-import postersPantalla from '@/assets/img/gen-posters-pantalla.jpg';
-import totem1 from '@/assets/img/gen-posters-totem-1.jpg';
-import totem2 from '@/assets/img/gen-posters-totem-2.jpg';
-import totem3 from '@/assets/img/gen-posters-totem-3.jpg';
+import type { EscenaId } from '@/data/escenas';
+import votando from '@/assets/img/acho-2026-votando-de-espaldas.jpg';
+import totem from '@/assets/img/acho-2026-totem-de-espaldas.jpg';
+import aquaepi from '@/assets/img/aquaepi-2026-totem.jpg';
 import esmoversePantalla from '@/assets/img/esmoverse-pantalla.jpg';
-import esmoverseApp from '@/assets/img/esmoverse-app.jpg';
 import pepper from '@/assets/img/pepper-robot.jpg';
-import pepperAnfitrion from '@/assets/img/pepper-anfitrion.jpg';
 import desafiando from '@/assets/img/desafiando-el-cancer.jpg';
 import pinkPulse from '@/assets/img/pink-pulse.jpg';
-import lounge from '@/assets/img/lounge-connect-zone.jpg';
 import corazon from '@/assets/img/corazon-particulas.jpg';
 import adn from '@/assets/img/adn-molecula.jpg';
-import molecula from '@/assets/img/molecula.jpg';
 import campus from '@/assets/img/gen-campus-plataforma.jpg';
 import colfi1 from '@/assets/img/colfi-campana-1.jpg';
-import colfi2 from '@/assets/img/colfi-campana-2.jpg';
 import colfi3 from '@/assets/img/colfi-campana-3.jpg';
 import colfi4 from '@/assets/img/colfi-campana-4.jpg';
-import colfi7 from '@/assets/img/colfi-campana-7.jpg';
 
 export type FigureKind =
   | 'phyllotaxis' | 'spiral' | 'harmonograph' | 'lissajous' | 'orbit'
   | 'flower' | 'cell' | 'wave' | 'vesica' | 'rose';
 
-export type Status = 'Disponible' | 'Listo y operando' | 'En desarrollo' | 'Nuevo modelo' | 'Realizado';
+export type Status =
+  | 'Disponible' | 'Listo para un piloto' | 'Lista para demostrar'
+  | 'En desarrollo' | 'Nuevo modelo' | 'Realizada' | 'Diseñada';
+
+/** Toda imagen que muestra algo que aún no se ha hecho, o que se creó con IA, lleva esta marca. */
+export const REFERENCIA = 'Imagen de referencia';
 
 export interface Pic { src: ImageMetadata; alt: string; caption?: string }
 export interface Stat { value: number; label: string; prefix?: string; suffix?: string; decimals?: number }
@@ -38,24 +34,33 @@ export interface Product {
   slug: string;
   pillar: PillarSlug;
   name: string;
+  /** La marca de Geniality que firma la página, cuando no es la del nombre. */
+  firma?: string;
   kicker: string;
   /** H1 de la landing. */
   title: string;
-  /** Meta description: 140–160 caracteres. */
+  /** Meta description: 130–160 caracteres. */
   description: string;
+  /** Lo que se lee en la tarjeta. */
+  card: string;
   lead: string;
   status: Status;
   figure: FigureKind;
+  /** La escena con la que abre, la misma que tiene el producto en geniality.com.co. */
+  escena?: EscenaId;
   audiences: string[];
   features: Item[];
-  steps?: Item[];
   stats?: Stat[];
+  statsTitle?: string;
   statsSource?: string;
   gallery?: Pic[];
   compare?: { head: [string, string, string]; rows: [string, string, string][] };
-  quote?: string;
+  /** Lo que le interesa al laboratorio va aparte, en su propio bloque. */
+  industry?: { title: string; text: string };
   faqs: Faq[];
   keywords: string[];
+  /** Su página general, fuera de la salud. */
+  more?: { label: string; href: string };
 }
 
 export type PillarSlug =
@@ -70,10 +75,15 @@ export interface Pillar {
   title: string;
   description: string;
   lead: string;
+  /** La frase que acompaña la primera imagen. */
+  intro?: string;
   figure: FigureKind;
+  escena?: EscenaId;
   hero?: Pic;
   keywords: string[];
 }
+
+const familia = 'https://geniality.com.co';
 
 export const pillars: Pillar[] = [
   {
@@ -81,13 +91,14 @@ export const pillars: Pillar[] = [
     index: '01',
     name: 'Congresos y eventos',
     verb: 'Donde se comparte',
-    title: 'Que su congreso médico se llene, se financie y se recuerde',
+    title: 'El congreso donde una especialidad se encuentra',
     description:
-      'Arquitectura y comercialización de congresos médicos, convocatoria e inscripciones, free press, Gen.Pósters, Gen.Networking y experiencias interactivas.',
+      'Congresos médicos pensados con su comité: la idea, la convocatoria, los patrocinadores, los pósters digitales y los encuentros entre colegas.',
     lead:
-      'Del primer boceto a la última sesión, un solo equipo de salud y tecnología se encarga de llenar, financiar y hacer visible su congreso científico.',
+      'Un congreso reúne en pocos días lo que una especialidad aprendió en un año. Trabajamos junto a su comité en la idea, la convocatoria y la búsqueda de patrocinadores, y lo acompañamos hasta la última sesión.',
+    intro: 'En un congreso también se aprende conversando entre una sesión y otra. Por eso cuidamos los espacios donde los colegas se encuentran y comentan su trabajo.',
     figure: 'phyllotaxis',
-    hero: { src: salaPosters, alt: 'Asistentes recorriendo la sala de pósters digitales del congreso de ACHO', caption: 'Sala de pósters digitales · ACHO 2024' },
+    hero: { src: votando, alt: 'Dos asistentes, de espaldas, leen un póster en una pantalla táctil', caption: 'Pósters digitales · Congreso de ACHO, 2026' },
     keywords: ['congresos médicos', 'organización de congresos científicos', 'patrocinio de congresos', 'pósters digitales'],
   },
   {
@@ -97,24 +108,26 @@ export const pillars: Pillar[] = [
     verb: 'Donde se guarda',
     title: 'Décadas de conocimiento de su especialidad, al alcance de cada médico',
     description:
-      'Gen.oma: agentes de IA con RAG que responden solo con las guías, consensos e investigación de su asociación médica, con fuente, año y página.',
+      'Gen.oma responde las preguntas de los médicos con las guías, los consensos y la investigación de su asociación, y muestra la fuente, el año y la página.',
     lead:
       'Sus especialistas han construido guías, consensos e investigación durante años. Gen.oma reúne ese conocimiento y la experiencia de sus maestros, y lo pone a disposición de quien su asociación decida, con su aval.',
     figure: 'cell',
-    keywords: ['IA para asociaciones médicas', 'RAG medicina', 'agente de IA guías clínicas', 'biblioteca médica digital'],
+    escena: 'gen-oma',
+    keywords: ['IA para asociaciones médicas', 'inteligencia artificial en medicina', 'agente de IA guías clínicas', 'biblioteca médica digital'],
   },
   {
     slug: 'educacion-medica-continua',
     index: '03',
     name: 'Educación médica continua',
     verb: 'Donde se aprende',
-    title: 'Que sus afiliados se actualicen todo el año',
+    title: 'Aprender todo el año, en el tiempo que el médico tiene',
     description:
-      'Educación médica continua con Gen.Live, Gen.Campus, Gen.Cert, Gen.ON y Medinars LATAM: eventos en vivo, cursos certificables y medición del aprendizaje.',
+      'Educación médica continua con el aval de su asociación: simposios en vivo, cursos certificables en línea y certificados que se descargan al instante.',
     lead:
-      'Eventos científicos en vivo sobre infraestructura dedicada, cursos certificables con la marca de su organización, certificados al instante y medición real de lo que se retuvo.',
+      'El médico estudia entre consultas y turnos. Con el conocimiento y el aval de su asociación, preparamos simposios en vivo, cursos que cada quien hace a su ritmo y certificados que se descargan sin trámites.',
+    intro: 'Sabemos que un médico tiene poco tiempo para estudiar. Por eso cada curso se puede retomar en el punto donde quedó.',
     figure: 'harmonograph',
-    hero: { src: campus, alt: 'Plataforma Gen.Campus de EndoCampus vista en tres pantallas', caption: 'EndoCampus sobre Gen.Campus · ACE' },
+    hero: { src: campus, alt: 'EndoCampus, la escuela en línea de la asociación de endocrinología, en tres pantallas', caption: 'EndoCampus, la escuela en línea de la ACE' },
     keywords: ['educación médica continua', 'EMC Colombia', 'webinars médicos', 'cursos certificables médicos', 'Resolución 1644 de 2026'],
   },
   {
@@ -122,27 +135,29 @@ export const pillars: Pillar[] = [
     index: '04',
     name: 'Práctica clínica',
     verb: 'Donde se aplica',
-    title: 'Lo que construimos con asociaciones aliadas para la consulta',
+    title: 'El conocimiento de la especialidad, en el momento de la consulta',
     description:
-      'Gen.CareFlow, teleexperticia con IA, y Gen.ON Adherencia Pacientes, acompañamiento entre consultas por WhatsApp. La IA apoya; el médico decide.',
+      'Gen.CareFlow, consulta entre el médico general y el especialista, y Gen.On, compañía para el paciente entre una cita y otra. El médico siempre decide.',
     lead:
-      'Herramientas para clínicas, IPS y programas de soporte a pacientes que llevan el conocimiento de la asociación al momento de la consulta. Siempre con el especialista en el centro.',
+      'Herramientas para que el médico general cuente con el apoyo de un especialista y para que el paciente esté acompañado entre una cita y la siguiente. El criterio clínico siempre es del profesional.',
     figure: 'vesica',
-    keywords: ['teleexperticia', 'adherencia al tratamiento', 'programas de soporte a pacientes', 'telemedicina IPS'],
+    escena: 'gen-health',
+    keywords: ['consulta entre profesionales', 'adherencia al tratamiento', 'programas de soporte a pacientes', 'clínicas e IPS'],
   },
   {
     slug: 'comunicacion-y-audiencia-medica',
     index: '05',
     name: 'Comunicación y audiencia médica',
     verb: 'En todo el camino',
-    title: 'Que su institución siga presente y vigente',
+    title: 'Información confiable de su institución, fácil de encontrar',
     description:
-      'Comunicación científica y audiencia médica: estrategia editorial, redes, web, free press, campañas y bases de datos médicas autorizadas.',
+      'Comunicación en salud para asociaciones médicas: redes, web, prensa y campañas hechas por profesionales de la salud, y convocatoria con autorización.',
     lead:
-      'Estrategia editorial, redes, web, campañas y free press hechas por comunicadoras que son profesionales de la salud, con audiencias médicas autorizadas y medidas.',
+      'Médicos, residentes y pacientes buscan respuestas en redes, en Google y en asistentes de IA. Preparamos con su institución contenidos claros y con aval, escritos por comunicadoras que son profesionales de la salud.',
+    intro: 'Antes de publicar, leemos el estudio y consultamos al experto. Después lo explicamos con palabras que un paciente pueda entender.',
     figure: 'wave',
-    hero: { src: colfi1, alt: 'Sistema de identidad visual digital del Colegio Colombiano de Fisioterapeutas', caption: 'Sistema visual digital · COLFI 2026' },
-    keywords: ['comunicación en salud', 'marketing para asociaciones médicas', 'free press salud', 'audiencia médica'],
+    hero: { src: colfi1, alt: 'Sistema de identidad visual digital del Colegio Colombiano de Fisioterapeutas', caption: 'Sistema visual digital · COLFI, 2026' },
+    keywords: ['comunicación en salud', 'marketing para asociaciones médicas', 'prensa en salud', 'audiencia médica'],
   },
 ];
 
@@ -151,136 +166,152 @@ export const products: Product[] = [
   {
     slug: 'arquitectura-y-comercializacion',
     pillar: 'congresos-y-eventos',
-    name: 'Arquitectura y comercialización de congresos',
+    name: 'Arquitectura de congresos',
+    firma: 'Gen.Lab',
     kicker: 'Congresos médicos',
-    title: 'Congresos médicos con estructura de valor, patrocinio ético y metas que se superan',
+    title: 'Un congreso pensado para quienes asisten',
     description:
-      'Diseñamos el modelo académico, comercial y experiencial de su congreso médico: portal, app, patrocinios con propósito, convocatoria multicanal y free press.',
+      'Acompañamos la idea de su congreso médico, el recorrido, la convocatoria, los patrocinios y la prensa, junto a su comité y con patrocinio transparente.',
+    card: 'La idea, el recorrido, la convocatoria y los aliados de su congreso, trabajados con su comité.',
     lead:
-      'Durante años los congresos en salud han vendido espacio, no impacto. Diseñamos congresos como plataformas vivas de conexión, aprendizaje y retorno medible para la asociación y sus patrocinadores.',
+      'Gen.Lab trabaja con su comité en la idea del congreso, el recorrido, la convocatoria y el brochure comercial. Así cada médico encuentra una razón para asistir y cada patrocinador, una forma transparente de apoyar.',
     status: 'Disponible',
     figure: 'phyllotaxis',
-    audiences: ['Asociaciones médicas y colegios', 'Comités organizadores', 'Industria farmacéutica patrocinadora'],
+    escena: 'gen-lab',
+    audiences: ['Comités organizadores de congresos médicos', 'Asociaciones que quieren convocar a más colegas', 'Colegios profesionales y sociedades científicas'],
     features: [
-      { title: 'Modelo académico, comercial y experiencial', text: 'Concepto, recorrido del asistente (físico, digital o híbrido), portal web y app del congreso.' },
-      { title: 'Patrocinio con propósito', text: 'Niveles de patrocinio experiencial, desayunos comerciales y agendas 1:1 con Gen.Networking, siempre declarados.' },
-      { title: 'Convocatoria médica e inscripciones', text: 'Campañas multicanal para superar la meta de asistentes y conocer a cada inscrito por especialidad, ciudad e interés.' },
-      { title: 'Free press y medios', text: 'Ruedas de prensa y portavoces en radio, televisión y prensa digital, nacional y regional.' },
-      { title: 'Ecosistema de métricas', text: 'Leads, interacción y retorno medible para la asociación y para cada patrocinador.' },
+      { title: 'La idea del congreso', text: 'Definimos con su comité qué hará valioso el congreso para los colegas. De ahí salen el concepto, el recorrido, la página y la app.' },
+      { title: 'La convocatoria', text: 'Invitamos por correo, WhatsApp y redes, respondemos las dudas y acompañamos a cada inscrito hasta el día del congreso.' },
+      { title: 'Los patrocinios', text: 'Pensamos con usted qué puede ofrecerle cada aliado al asistente, como una zona de descanso o una experiencia, y le ayudamos a presentar la propuesta.' },
+      { title: 'La prensa', text: 'Buscamos espacios en radio, televisión y prensa para que sus voceros expliquen la importancia de los temas del congreso.' },
+      { title: 'El informe final', text: 'El comité recibe un informe con la asistencia, los temas de mayor interés y lo que convendría mejorar para el próximo año.' },
     ],
     stats: [
-      { value: 111, suffix: ' %', label: 'de la meta comercial con la industria · ACN' },
-      { value: 140, suffix: ' %', label: 'de la meta de inscritos · ACIS (560 frente a 400)' },
-      { value: 534, label: 'asistentes de 70 ciudades, 100 % perfilados · CNQF' },
-      { value: 11, label: 'impactos de free press en medios nacionales · ASCOFAME' },
+      { value: 534, label: 'profesionales de 70 ciudades llegaron al congreso de químicos farmacéuticos · CNQF' },
+      { value: 222564, label: 'visualizaciones en Instagram mientras se preparaba y vivía el congreso · ASCOFAME' },
+      { value: 11, label: 'apariciones en medios nacionales, entre radio, televisión y prensa digital · ASCOFAME' },
     ],
-    statsSource: 'Informes de resultados de cada proyecto (ACN, ACIS, CNQF y ASCOFAME)',
-    gallery: [
-      { src: salaPosters, alt: 'Sala de pósters digitales con asistentes en el congreso de ACHO', caption: 'ACHO 2024' },
-      { src: lounge, alt: 'Lounge Connect Zone con asistentes trabajando en mesas durante el ESMO Summit', caption: 'Lounge Connect Zone · referencia de diseño' },
-    ],
-    quote: 'Vender conexiones, no metros. Crear significado, no alquilar espacios. Ofrecer impacto medible, no visibilidad.',
+    statsTitle: 'Congresos que ya <span class="serif-em accent">acompañamos</span>',
+    statsSource: 'Informes de resultados de CNQF y ASCOFAME',
+    industry: {
+      title: 'Si usted quiere apoyar un congreso',
+      text: 'Su apoyo se declara y cuenta con el aval de la asociación, que decide los temas y los ponentes. Al terminar, usted recibe un reporte general de participación, nunca datos personales.',
+    },
     faqs: [
-      { q: '¿Qué incluye la arquitectura de un congreso médico?', a: 'El diseño del modelo académico, comercial y experiencial: concepto, portal y app, estructura de patrocinios, recorrido del asistente, convocatoria, free press y el sistema de métricas para la asociación y los patrocinadores.' },
-      { q: '¿Cómo se comercializan los patrocinios sin afectar la neutralidad científica?', a: 'El patrocinio es declarado y experiencial: la industria apoya espacios, experiencias y agendas de networking, y recibe reportes agregados, nunca datos personales. Los contenidos y ponentes los decide la asociación.' },
-      { q: '¿Trabajan congresos presenciales, virtuales e híbridos?', a: 'Sí. Diseñamos el recorrido del asistente para formato físico, digital o híbrido, con inscripciones, certificados y analítica en una sola plataforma.' },
+      { q: '¿Qué incluye la arquitectura de un congreso médico?', a: 'La idea del congreso, el recorrido del asistente, la página y la app, la convocatoria y las inscripciones, la propuesta para los patrocinadores, la prensa y el informe final. Puede contar con nosotros para todo el proceso o solo para una parte.' },
+      { q: '¿Cómo se buscan patrocinios sin afectar la neutralidad científica?', a: 'El patrocinio siempre se declara. Los temas y los ponentes los decide la asociación, y la industria recibe reportes generales, nunca datos personales.' },
+      { q: '¿Trabajan congresos presenciales, virtuales e híbridos?', a: 'Sí. En los tres casos el médico se inscribe, asiste y recibe su certificado en un mismo lugar.' },
     ],
     keywords: ['organización de congresos médicos', 'comercialización de congresos', 'patrocinio farmacéutico ético', 'inscripciones congreso médico'],
+    more: { label: 'Gen.Lab', href: `${familia}/gen-lab/` },
   },
   {
     slug: 'gen-posters',
     pillar: 'congresos-y-eventos',
     name: 'Gen.Pósters',
-    kicker: 'Exhibición académica interactiva',
-    title: 'La investigación médica merece ser vista, votada y recordada',
+    kicker: 'Pósters digitales',
+    title: 'Los trabajos del congreso, al alcance de todos los asistentes',
     description:
-      'Gen.Pósters digitaliza la exhibición de pósters científicos: web, app y tótems táctiles con buscador de IA, videopósters y votación en tiempo real.',
+      'Pósters digitales para congresos médicos: en la web, en el celular y en pantallas táctiles, con buscador, video del autor y votación en vivo.',
+    card: 'Los pósters del congreso en la web, en el celular y en pantallas táctiles, con votación en vivo.',
     lead:
-      'Una plataforma multicanal (web, app y tótems) que digitaliza, organiza y gamifica la exhibición de pósters científicos en congresos médicos, para que los investigadores conversen sobre su propio trabajo.',
+      'Gen.Pósters presenta la investigación del congreso en la web, en el celular y en pantallas táctiles. Los asistentes pueden buscar los trabajos, conversar con sus autores y votar en vivo.',
     status: 'Disponible',
     figure: 'flower',
-    audiences: ['Comités científicos de congresos', 'Investigadores y residentes', 'Asociaciones médicas'],
+    escena: 'gen-posters',
+    audiences: ['Comités científicos que reciben y evalúan trabajos', 'Investigadores y residentes que presentan su investigación', 'Asistentes que quieren consultar los trabajos'],
     features: [
-      { title: 'Carga y curaduría', text: 'Recepción, curaduría y exhibición digital de pósters académicos y videopósters.' },
-      { title: 'Buscador con IA', text: 'Búsqueda por tema, autor, institución o palabra clave, en el tótem o en el celular.' },
-      { title: 'Votación y ranking en vivo', text: 'Métricas para premiación y reconocimiento científico, en tiempo real.' },
-      { title: 'Tótems táctiles', text: 'Compatibles con web app, tótems táctiles y apps Android e iOS, con zoom y categorías.' },
-      { title: 'Analítica para el comité', text: 'Módulo de administración con visualizaciones y participación por póster.' },
+      { title: 'Cada trabajo, bien presentado', text: 'Recibimos los pósters y los videos de los autores, los revisamos con su comité y los dejamos listos para la sala.' },
+      { title: 'Una búsqueda sencilla', text: 'Se busca por tema, autor, institución o palabra clave, en la pantalla o desde el celular, con ayuda de la inteligencia artificial.' },
+      { title: 'Votación en vivo', text: 'Los asistentes votan por los trabajos y el comité ve los resultados al momento, lo que facilita la premiación.' },
+      { title: 'Una lectura cómoda', text: 'En la pantalla táctil la imagen se amplía con dos dedos y el autor puede explicar su trabajo en video.' },
+      { title: 'Disponibles después del congreso', text: 'La investigación se puede seguir consultando cuando termina el evento, y el comité sabe cuáles trabajos se leyeron más.' },
     ],
+    stats: [
+      { value: 259, label: 'investigaciones en el congreso de ACHO, en nueve pantallas' },
+      { value: 518, label: 'votos de 427 médicos' },
+      { value: 93, suffix: ' %', label: 'de los trabajos lo abrió por lo menos una persona' },
+      { value: 1193, label: 'veces se vieron los 22 pósters de AquaEpi, en Medellín' },
+    ],
+    statsTitle: 'Resultados en <span class="serif-em accent">dos eventos de 2026</span>',
+    statsSource: 'Informes del congreso de ACHO (13 al 15 de noviembre de 2026) y de AquaEpi IV (septiembre de 2026)',
     gallery: [
-      { src: salaPostersV1, alt: 'Asistentes consultando un tótem de pósters digitales', caption: 'Tótems con buscador y votación' },
-      { src: totem1, alt: 'Dos asistentes frente a un póster digital en un tótem táctil' },
-      { src: postersPantalla, alt: 'Pantalla de la app de pósters del congreso nacional de investigación', caption: 'App de pósters · congreso nacional' },
-      { src: salaPostersV2, alt: 'Pasillo de tótems de pósters digitales en el congreso de ACHO' },
-      { src: totem2, alt: 'Investigador presentando su póster en un tótem digital' },
-      { src: totem3, alt: 'Grupo de asistentes conversando frente a los tótems de pósters' },
+      { src: votando, alt: 'Dos asistentes, de espaldas, leen un póster en una pantalla táctil', caption: 'Consulta de pósters digitales · Congreso de ACHO, 2026' },
+      { src: totem, alt: 'Una asistente, de espaldas, toca la pantalla de un tótem', caption: 'Congreso de ACHO, 2026' },
+      { src: aquaepi, alt: 'Una asistente lee un póster digital en Medellín', caption: 'AquaEpi IV · Medellín, 2026' },
     ],
     faqs: [
-      { q: '¿Qué es un póster digital en un congreso médico?', a: 'Es la versión digital del póster científico, exhibida en tótems táctiles, web y app. Permite buscar, ampliar, votar y conversar con los autores, y deja métricas de visualización para el comité.' },
-      { q: '¿Se integra con los certificados del congreso?', a: 'Sí. Gen.Pósters se integra con Gen.Cert para emitir certificados de póster, ponencia y participación, y con Gen.Campus para conservar los trabajos después del evento.' },
+      { q: '¿Qué es un póster digital en un congreso médico?', a: 'Es el póster científico de siempre, en una pantalla táctil, en la web y en el celular. Se puede buscar, ampliar, votar y conversar con su autor, y queda disponible cuando el congreso termina.' },
+      { q: '¿Se integra con los certificados del congreso?', a: 'Sí. Los autores reciben su certificado con Gen.Cert, y los trabajos se pueden conservar en Gen.Campus después del evento.' },
     ],
-    keywords: ['pósters digitales congreso', 'e-posters médicos', 'tótems interactivos congreso', 'votación de pósters'],
+    keywords: ['pósters digitales congreso', 'e-posters médicos', 'pantallas táctiles congreso', 'votación de pósters'],
+    more: { label: 'Gen.Pósters', href: `${familia}/gen-posters/` },
   },
   {
     slug: 'gen-networking',
     pillar: 'congresos-y-eventos',
-    name: 'Gen.Networking',
-    kicker: 'Networking inteligente',
-    title: 'Conectar a los médicos correctos en el momento preciso',
+    name: 'Magnetic',
+    kicker: 'Encuentros entre colegas',
+    title: 'Una manera sencilla de conocer a colegas con intereses en común',
     description:
-      'Gen.Networking sugiere contactos con IA por especialidad e interés, agenda reuniones 1:1 por WhatsApp y proyecta en vivo las conexiones del congreso.',
+      'Networking para congresos médicos: Magnetic sugiere con quién hablar según la especialidad y los intereses, y ayuda a acordar el encuentro por WhatsApp.',
+    card: 'Sugiere a cada médico con quién valdría la pena conversar y le ayuda a acordar el encuentro.',
     lead:
-      'Pasamos de conversaciones casuales a conexiones estratégicas: perfiles profesionales completos, sugerencias con IA, reuniones agendadas y un mapa vivo de relaciones científicas en la pantalla principal.',
+      'En un congreso coinciden personas que podrían investigar, enseñar o trabajar juntas, y muchas veces no se conocen. Magnetic les sugiere con quién hablar, según su especialidad y sus intereses, y les ayuda a acordar el encuentro por WhatsApp.',
     status: 'Disponible',
     figure: 'orbit',
-    audiences: ['Asistentes a congresos', 'Industria con agendas 1:1', 'Comités organizadores'],
+    escena: 'magnetic',
+    audiences: ['Asistentes que quieren conocer a otros colegas', 'Investigadores que buscan con quién colaborar', 'Comités que quieren fortalecer los vínculos de la especialidad'],
     features: [
-      { title: 'Match inteligente', text: 'Sugiere a quién conocer según especialidad, cargo, institución, país e intereses.' },
-      { title: 'Agenda por WhatsApp', text: 'Notificaciones automáticas para conversar antes del evento y llegar a encuentros más productivos.' },
-      { title: 'Molécula en vivo', text: 'En la pantalla principal, cada nueva conexión hace crecer una molécula digital: la colaboración hecha visible.' },
-      { title: 'Métricas de afinidad', text: 'Interacción entre pares en datos anónimos y agregados para la asociación y los patrocinadores.' },
+      { title: 'Sugerencias según sus intereses', text: 'Cada asistente cuenta qué hace y qué le interesa. Magnetic le sugiere personas con las que podría conversar.' },
+      { title: 'Citas acordadas con anticipación', text: 'La invitación y el recordatorio llegan por WhatsApp, y cada persona sabe con quién se va a reunir.' },
+      { title: 'Los encuentros, en la pantalla', text: 'La pantalla principal puede mostrar una figura que crece con cada encuentro nuevo.' },
+      { title: 'Un resumen para la asociación', text: 'La asociación recibe un informe general de los encuentros. Los datos personales no salen de ella.' },
     ],
     gallery: [
-      { src: esmoversePantalla, alt: 'Dos asistentes frente a una pantalla gigante con una molécula digital de conexiones', caption: 'ESMOverse · diseñado para ESMO Summit Latin America 2026' },
-      { src: esmoverseApp, alt: 'Celular con la app de networking ESMOverse', caption: 'App de networking' },
-      { src: molecula, alt: 'Molécula tridimensional que representa las conexiones entre profesionales' },
+      { src: esmoversePantalla, alt: 'Dos personas frente a una pantalla con una molécula digital de conexiones', caption: `${REFERENCIA} · Diseño para un congreso de oncología, 2026` },
     ],
     faqs: [
-      { q: '¿Qué datos ven los patrocinadores?', a: 'Solo métricas anónimas y agregadas de conexión e interacción. Los datos personales quedan con la asociación y con la autorización de cada médico.' },
+      { q: '¿Qué datos ven los patrocinadores?', a: 'Solo reportes generales de participación. Los datos personales quedan con la asociación y con la autorización de cada médico.' },
+      { q: '¿Magnetic es el mismo Gen.Networking?', a: 'Sí. Gen.Networking ahora se llama Magnetic. También lo usan cámaras y gremios para sus ruedas de negocios.' },
     ],
-    keywords: ['networking congresos médicos', 'app de networking eventos', 'matchmaking científico'],
+    keywords: ['networking congresos médicos', 'app de networking eventos', 'Gen.Networking', 'encuentros entre especialistas'],
+    more: { label: 'Magnetic', href: 'https://magneticevents.co/' },
   },
   {
     slug: 'experiencias-interactivas',
     pillar: 'congresos-y-eventos',
     name: 'Experiencias interactivas',
-    kicker: 'Tecnología experiencial',
+    firma: 'KINEMO',
+    kicker: 'Juegos, robots e instalaciones',
     title: 'Experiencias científicas que se viven y se recuerdan',
     description:
-      'Experiencias interactivas para congresos médicos: juegos colaborativos masivos, robótica social, experiencias biométricas y arte interactivo con IA.',
+      'Experiencias interactivas para congresos médicos: juegos colaborativos desde el celular, robots anfitriones e instalaciones que acercan la ciencia.',
+    card: 'Experiencias que ayudan a los asistentes a entender una idea participando en ella.',
     lead:
-      'No hacemos stands: creamos interacción científica con propósito. Cada experiencia se diseña para emocionar, involucrar y medir. No son shows: son memorias científicas compartidas.',
+      'Una idea compleja se entiende mejor cuando se puede tocar, jugar o resolver en equipo. Con KINEMO diseñamos experiencias que acercan la ciencia a los asistentes de un congreso.',
     status: 'Disponible',
     figure: 'rose',
-    audiences: ['Congresos y simposios', 'Patrocinadores que buscan presencia educativa', 'Lanzamientos de programas'],
+    escena: 'kinemo',
+    audiences: ['Comités que buscan una participación más activa', 'Asociaciones que quieren explicar un tema complejo', 'Instituciones que lanzan un programa'],
     features: [
-      { title: 'Desafiando el Cáncer', text: 'Un pulmón virtual en el escenario principal: desde su celular, los asistentes resolvieron juntos el reto y fueron desintegrando el cáncer de pulmón de células pequeñas. 8.º Simposio de Cáncer de Pulmón de ACHO, con Conquer Cancer – ASCO Foundation.', status: 'Realizado', pic: { src: desafiando, alt: 'Pulmón virtual con dos celulares y un código QR, experiencia Desafiando el Cáncer' } },
-      { title: 'Pepper, robótica social', text: 'Un robot anfitrión que recibe a los asistentes, responde preguntas y se toma selfies, con guiones del evento y mensajes educativos del patrocinador.', status: 'Disponible', pic: { src: pepperAnfitrion, alt: 'Robot social Pepper con tableta, anfitrión de un congreso' } },
-      { title: 'ESMOverse', text: 'Networking con IA: sugiere a quién conocer, agenda por WhatsApp y, en la pantalla principal, cada nueva conexión hace crecer una molécula.', status: 'Disponible', pic: { src: adn, alt: 'Hélice de ADN y moléculas en un entorno digital' } },
-      { title: 'The Pink Pulse', text: 'Instalación inmersiva: el pulso real del visitante se convierte en una onda de luz rosa con su dedicatoria, y todos los latidos forman un mural vivo.', status: 'Disponible', pic: { src: pinkPulse, alt: 'Instalación luminosa rosa de The Pink Pulse' } },
-      { title: 'Lounge Connect Zone', text: 'Un espacio para recargar energía y seguir la conferencia con audífonos inalámbricos: networking natural con presencia sensorial de marca.', status: 'Disponible', pic: { src: lounge, alt: 'Lounge Connect Zone con asistentes y café' } },
-      { title: 'CorazónArt y MusicAI', text: 'Emoción y datos biométricos, creatividad científica con IA y juegos de supervivencia médica gamificados.', status: 'Disponible', pic: { src: corazon, alt: 'Corazón formado por partículas de luz' } },
+      { title: 'Desafiando el Cáncer', text: 'Un pulmón virtual en el escenario principal. Desde su celular, los asistentes respondieron juntos y, con cada respuesta, el tumor se fue deshaciendo. Fue en el 8.º Simposio de Cáncer de Pulmón de ACHO, con Conquer Cancer, la fundación de ASCO.', status: 'Realizada', pic: { src: desafiando, alt: 'Un pulmón virtual con dos celulares, de la experiencia Desafiando el Cáncer', caption: `${REFERENCIA} · Pieza gráfica de la experiencia, 2024` } },
+      { title: 'Pepper, el anfitrión', text: 'Un robot que recibe a los asistentes, responde preguntas y posa para la foto, con un guion escrito para el congreso.', status: 'Diseñada', pic: { src: pepper, alt: 'El robot Pepper, con una pantalla en el pecho, inclina la cabeza para saludar', caption: REFERENCIA } },
+      { title: 'ESMOverse', text: 'Cada vez que dos asistentes se conocen, una molécula crece en la pantalla principal. Al final del congreso, la figura reúne todos los encuentros.', status: 'Diseñada', pic: { src: adn, alt: 'Una hélice de ADN y moléculas en un entorno digital', caption: REFERENCIA } },
+      { title: 'The Pink Pulse', text: 'El pulso del visitante se vuelve una onda de luz rosa, con su dedicatoria. Todos los latidos juntos forman un mural.', status: 'Diseñada', pic: { src: pinkPulse, alt: 'Dos personas frente a un corazón de luz rosa', caption: REFERENCIA } },
+      { title: 'Lounge Connect Zone', text: 'Un espacio para descansar, tomar un café y seguir la conferencia con audífonos.', status: 'Diseñada' },
+      { title: 'CorazónArt', text: 'El ritmo del corazón de cada persona se convierte en una obra de arte.', status: 'Diseñada', pic: { src: corazon, alt: 'Un corazón del que salen hojas al viento', caption: REFERENCIA } },
     ],
-    gallery: [
-      { src: pepper, alt: 'Robot social Pepper saludando con las manos abiertas', caption: 'Pepper · robótica social' },
-      { src: esmoversePantalla, alt: 'Pantalla gigante con la molécula de conexiones de ESMOverse', caption: 'ESMOverse · networking con IA' },
-    ],
-    quote: 'Las palabras se las lleva el viento; las experiencias las guarda el corazón.',
+    industry: {
+      title: 'Si usted quiere patrocinar una de estas experiencias',
+      text: 'Su apoyo se declara y la asociación revisa los mensajes. Al terminar, usted recibe un reporte general de participación.',
+    },
     faqs: [
-      { q: '¿Las experiencias interactivas son compatibles con la educación médica continua?', a: 'Sí. Se integran con plataformas de EMC y de acreditación, y cada interacción queda como dato: participación, respuestas y recuerdo del mensaje.' },
-      { q: '¿Cómo participa el patrocinador?', a: 'Con patrocinio exclusivo y declarado de la experiencia, presencia de marca en el espacio y en el reporte posevento, y mensajes educativos o institucionales revisados por la asociación.' },
+      { q: '¿Las experiencias sirven para la educación médica continua?', a: 'Sí. Se diseñan alrededor de una idea que la asociación quiere que se recuerde, y las respuestas del grupo muestran qué quedó claro y qué conviene reforzar.' },
+      { q: '¿Cuáles ya se han hecho?', a: 'Desafiando el Cáncer se vivió en el simposio de ACHO de 2024. Las que dicen «Diseñada» tienen su concepto listo y se construyen para cada congreso.' },
     ],
-    keywords: ['experiencias interactivas congresos', 'activaciones médicas', 'robot Pepper eventos', 'gamificación médica'],
+    keywords: ['experiencias interactivas congresos', 'activaciones médicas', 'robot Pepper eventos', 'juegos para congresos médicos'],
+    more: { label: 'KINEMO', href: 'https://kinemo.co/' },
   },
 
   // ───────────── 02 · Gen.oma (pilar con landing propia)
@@ -290,149 +321,144 @@ export const products: Product[] = [
     slug: 'gen-live',
     pillar: 'educacion-medica-continua',
     name: 'Gen.Live',
-    kicker: 'Activación científica de audiencias',
-    title: 'Más que un webinar: un sistema de activación científica de audiencias',
+    kicker: 'Webinars médicos en vivo',
+    title: 'Una clase en vivo para toda una especialidad',
     description:
-      'Gen.Live convierte su base médica en una audiencia conectada, perfilada y medible: eventos científicos en vivo sobre infraestructura dedicada y con su marca.',
+      'Webinars y simposios médicos en vivo con la marca de su asociación: convocatoria, producción y transmisión. 61 eventos y 36.109 asistencias en 2026.',
+    card: 'Simposios en vivo con la marca de su asociación y un equipo que se encarga de todo.',
     lead:
-      'Un webinar es una transmisión. Gen.Live es un equipo de salud, creatividad, datos y tecnología que convierte la base médica de su asociación en audiencia conectada, perfilada y medible, lista para el patrocinio declarado de la industria.',
-    status: 'Listo y operando',
+      'Un médico en Pasto y otro en Ciudad de México pueden escuchar al mismo experto y hacerle una pregunta. Nuestro equipo se encarga de la convocatoria, la producción y la transmisión, en un espacio con la marca de su asociación.',
+    status: 'Disponible',
     figure: 'lissajous',
-    audiences: ['Asociaciones médicas con base de afiliados', 'Industria farmacéutica que patrocina EMC', 'Universidades'],
+    escena: 'gen-live',
+    audiences: ['Asociaciones con afiliados en distintas ciudades', 'Expertos que quieren enseñar sin tener que viajar', 'Médicos que se conectan después de la consulta'],
     features: [
-      { title: 'Activación de la base médica', text: 'Gestionamos y segmentamos la base de la asociación por perfil para cada evento.' },
-      { title: 'Captación y convocatoria', text: 'Landing de registro diseñada para conversión, y correos y WhatsApp redactados por comunicadoras en salud.' },
-      { title: 'Producción en estudio virtual', text: 'Piezas, máscaras, cortinillas y realización en vivo a cargo de creativos y productores.' },
-      { title: 'Infraestructura dedicada', text: 'Servidores dimensionados para 1.000 conexiones simultáneas sin caídas, con la marca de su organización.' },
-      { title: 'Contenido bajo demanda', text: 'La grabación queda publicada para consulta posterior.' },
-      { title: 'Inteligencia de audiencia', text: 'Perfil, especialidad y país de cada médico conectado, y el informe que la industria sí puede usar.' },
+      { title: 'La invitación', text: 'La escriben comunicadoras en salud y llega por correo y WhatsApp a quienes les interesa ese tema.' },
+      { title: 'La preparación del conferencista', text: 'Preparamos la imagen, las piezas y el estudio virtual, para que el experto pueda concentrarse en su presentación.' },
+      { title: 'Una sala con el nombre de su asociación', text: 'Un espacio sin anuncios de terceros, donde los médicos escuchan al experto y hacen sus preguntas por el chat.' },
+      { title: 'Apoyo durante la transmisión', text: 'Un equipo está pendiente de la imagen, del sonido y de quienes tengan dificultades para conectarse.' },
+      { title: 'La grabación', text: 'Quien no pudo asistir en vivo puede ver la sesión después.' },
+      { title: 'El informe para su asociación', text: 'Muestra qué temas reunieron a más colegas, desde dónde se conectaron y cuándo conviene volver a invitarlos.' },
     ],
     compare: {
-      head: ['', 'Una transmisión convencional', 'Gen.Live'],
+      head: ['', 'En una plataforma pública de video', 'En Gen.Live'],
       rows: [
-        ['Dónde corre', 'Plataformas públicas de video', 'Infraestructura dedicada, lista para 1.000 conexiones simultáneas'],
-        ['Su marca', 'Compite con anuncios y videos de otros', 'Protegida: el espacio es de su asociación'],
-        ['Los datos', 'Quedan en la plataforma pública', 'Quedan con la asociación, con la autorización de cada médico'],
-        ['Para la industria', 'Un número de vistas', 'Perfil, especialidad y país de cada médico conectado'],
+        ['Dónde ocurre', 'Junto a anuncios y videos de otros', 'En un espacio con la marca de su asociación'],
+        ['Capacidad', 'Depende de la plataforma', 'Preparado para 1.000 conexiones a la vez; el máximo de 2026 fue de 995'],
+        ['Los datos', 'Quedan en la plataforma', 'Quedan con la asociación, con la autorización de cada médico'],
+        ['Quién acompaña', 'Cada organizador se encarga', 'Un equipo, desde la invitación hasta el informe'],
       ],
     },
     stats: [
-      { value: 47, label: 'eventos científicos en vivo en 2026' },
-      { value: 43960, label: 'profesionales inscritos' },
-      { value: 1543, label: 'asistentes en vivo en una sola sesión' },
-      { value: 30679, label: 'asistentes en vivo acumulados' },
+      { value: 61, label: 'eventos en vivo en 2026' },
+      { value: 36109, label: 'asistencias en vivo' },
+      { value: 12032, label: 'personas asistieron en vivo, y casi la mitad volvió para otro evento' },
+      { value: 53453, label: 'inscripciones; una persona puede inscribirse a varios eventos' },
     ],
-    statsSource: 'Registro de ejecución de eventos en vivo, 24 de febrero a 15 de octubre de 2026',
+    statsTitle: 'La participación <span class="serif-em accent">en 2026</span>',
+    statsSource: 'Balance 2026 de Gen.Live, 1 de enero al 18 de noviembre de 2026',
+    industry: {
+      title: 'Si usted apoya la educación médica',
+      text: 'La asociación avala el evento y decide el contenido. Su apoyo se declara desde la invitación, y usted recibe un reporte general de participación, nunca datos personales de los médicos.',
+    },
     faqs: [
-      { q: '¿En qué se diferencia Gen.Live de un webinar en YouTube o Zoom?', a: 'El evento corre en infraestructura dedicada con la marca de la asociación, los datos quedan con la asociación con autorización de cada médico, y un equipo de comunicadoras, creativos, analistas e ingenieros opera la convocatoria, la producción y el informe.' },
-      { q: '¿Cuántas personas pueden conectarse a la vez?', a: 'La infraestructura estándar está preparada para picos de 1.000 conexiones simultáneas; por encima de esa cifra se configuran servidores especiales para alta demanda.' },
-      { q: '¿Quién es dueño de la base de datos médica?', a: 'La asociación. Gen.Health no reclama titularidad sobre ella: nuestro trabajo es activarla para que se convierta en audiencia conectada y medida.' },
+      { q: '¿En qué se diferencia Gen.Live de un webinar en YouTube o Zoom?', a: 'El evento ocurre en un espacio con la marca de su asociación, los datos quedan con ella y hay un equipo que se encarga de la invitación, la producción y el informe.' },
+      { q: '¿Cuántas personas pueden conectarse a la vez?', a: 'La configuración habitual está preparada para 1.000 conexiones simultáneas. Si espera más, preparamos una capacidad mayor para ese día.' },
+      { q: '¿Quién es dueño de la base de datos de los médicos?', a: 'La asociación, siempre. Cada médico autoriza el uso de sus datos y la industria solo recibe reportes generales.' },
     ],
-    keywords: ['webinars médicos', 'eventos científicos en vivo', 'plataforma de streaming médico', 'simposios virtuales'],
+    keywords: ['webinars médicos', 'eventos científicos en vivo', 'transmisión de simposios médicos', 'simposios virtuales'],
+    more: { label: 'Gen.Live', href: `${familia}/gen-live/` },
   },
   {
     slug: 'gen-campus',
     pillar: 'educacion-medica-continua',
     name: 'Gen.Campus',
-    kicker: 'Plataforma de aprendizaje',
-    title: 'Su biblioteca y sus cursos certificables, abiertos todo el año',
+    kicker: 'Cursos médicos en línea',
+    title: 'La escuela de su especialidad, abierta todo el año',
     description:
-      'Gen.Campus es la plataforma de educación médica continua con la marca de su asociación: cursos certificables, biblioteca, IA, gamificación y trazabilidad.',
+      'Campus virtual con la marca de su asociación: cursos médicos certificables, casos clínicos, conferencias y un asistente que responde con las clases.',
+    card: 'Conferencias, cursos y casos de su asociación, en un campus virtual con su marca.',
     lead:
-      'Una plataforma de educación médica continua (CME/CPD) con la marca de su organización. Para uso interno y también para crear y vender cursos al público, con visibilidad clara del progreso de cada profesional.',
+      'Las conferencias, los cursos y los casos de su asociación en un solo lugar, con su marca. Cada médico avanza a su ritmo y la asociación ve cómo va el grupo.',
     status: 'Disponible',
     figure: 'spiral',
-    audiences: ['Asociaciones y colegios', 'IPS que forman a su talento humano', 'Universidades y creadores de contenido'],
+    escena: 'gen-campus',
+    audiences: ['Asociaciones que quieren reunir sus cursos y conferencias', 'Médicos que estudian entre un turno y otro', 'Clínicas e IPS que forman a su equipo'],
     features: [
-      { title: 'Cursos certificables', text: 'Rutas de aprendizaje con evaluación y certificado, integradas con Gen.Cert.' },
-      { title: 'Biblioteca viva', text: 'Simposios, grabaciones de Gen.Live y contenidos del congreso, disponibles todo el año.' },
-      { title: 'Copiloto con IA', text: 'Microquizzes, recordatorios y aprendizaje personalizado.' },
-      { title: 'Trazabilidad', text: 'Reportes en tiempo real del progreso individual y global.' },
-      { title: 'Venta de cursos', text: 'Un nuevo canal de ingresos para la asociación, más allá de las cuotas.' },
+      { title: 'Estudiar a su ritmo', text: 'Cada médico avanza cuando tiene tiempo y, al volver, la clase continúa en el mismo punto.' },
+      { title: 'Un asistente para resolver dudas', text: 'Responde a cualquier hora, a partir de lo que el profesor explicó en clase.' },
+      { title: 'Práctica con casos clínicos', text: 'Además de ver las clases, el médico resuelve casos, simulacros y preguntas.' },
+      { title: 'Información para el profesor', text: 'Quien enseña puede ver en qué parte del curso su grupo necesita más apoyo.' },
+      { title: 'Nuevos ingresos para la asociación', text: 'Los cursos pueden ser un beneficio para los afiliados o abrirse a otros profesionales con inscripción.' },
+      { title: 'Apoyo para terminar el curso', text: 'Cuando alguien deja de avanzar, Gen.On le escribe y le ayuda a retomarlo.' },
     ],
     stats: [
-      { value: 3150, label: 'membresías en Gen.Campus' },
+      { value: 23, label: 'cursos nuevos en 2026' },
+      { value: 1480, label: 'inscripciones en esos cursos' },
       { value: 602, label: 'profesionales de 22 países usaron EndoCampus' },
-      { value: 132, label: 'certificados en el curso de ACE' },
-      { value: 8, label: 'días de mediana para certificarse' },
+      { value: 132, label: 'certificados en el curso de la ACE' },
     ],
-    statsSource: 'Plataforma Gen.Campus, 2026',
-    gallery: [{ src: campus, alt: 'EndoCampus 2024 en la plataforma Gen.Campus vista en tres monitores' }],
+    statsTitle: 'El año <span class="serif-em accent">en Gen.Campus</span>',
+    statsSource: 'Informe de uso de Gen.Campus, 1 de enero al 1 de octubre de 2026, y portafolio Gen.Health 2027',
+    gallery: [{ src: campus, alt: 'EndoCampus, la escuela en línea de la asociación de endocrinología, en tres pantallas', caption: 'EndoCampus, la escuela en línea de la ACE' }],
     faqs: [
-      { q: '¿Gen.Campus sirve para cumplir la Resolución 1644 de 2026?', a: 'Sí. La resolución pide formación continua del talento humano en TIC y conservar la evidencia de asistencia. Co-creamos con su asociación cursos certificables de telemedicina en Gen.Campus, con certificados en Gen.Cert y medición con Gen.ON.' },
-      { q: '¿La plataforma lleva la marca de la asociación?', a: 'Sí. Gen.Campus se configura con la marca, el dominio y los contenidos de su organización.' },
+      { q: '¿Gen.Campus sirve para cumplir la Resolución 1644 de 2026?', a: 'Ayuda a cumplir los requisitos de formación y de evidencia de asistencia (art. 6). Preparamos con su asociación cursos certificables de telemedicina, y cada asistente recibe su certificado.' },
+      { q: '¿La plataforma lleva la marca de la asociación?', a: 'Sí. El campus tiene el nombre, la dirección web y los contenidos de su organización.' },
     ],
-    keywords: ['plataforma LMS médica', 'cursos médicos certificables', 'campus virtual asociación médica', 'CME CPD Colombia'],
+    keywords: ['plataforma de cursos médicos', 'cursos médicos certificables', 'campus virtual asociación médica', 'CME CPD Colombia'],
+    more: { label: 'Gen.Campus', href: `${familia}/gen-campus/` },
   },
   {
     slug: 'gen-cert',
     pillar: 'educacion-medica-continua',
     name: 'Gen.Cert',
-    kicker: 'Certificados automáticos',
-    title: 'Certificados al instante, verificables y sin trámites para la secretaría',
+    kicker: 'Certificados digitales',
+    title: 'Certificados disponibles al terminar el evento',
     description:
-      'Gen.Cert genera, valida y entrega certificados digitales para congresos, cursos y eventos de EMC, con verificación por QR y autoconsulta del histórico.',
+      'Certificados digitales para congresos, cursos y simposios médicos: cada profesional descarga el suyo y un código QR confirma que es auténtico.',
+    card: 'Cada médico descarga su certificado cuando lo necesita, con un QR que confirma que es auténtico.',
     lead:
-      'Automatizamos el reconocimiento del conocimiento: certificados personalizados de participación, ponencia, comité o póster, generados al instante, verificables con QR y con el histórico de todos los eventos.',
+      'Cada médico descarga su certificado cuando lo necesita y la secretaría deja de enviarlos uno por uno. Un código QR confirma que es auténtico y el historial guarda todos los eventos.',
     status: 'Disponible',
     figure: 'flower',
-    audiences: ['Secretarías académicas', 'Comités de congresos', 'Profesionales que necesitan sus certificados'],
+    audiences: ['Asociaciones que hoy envían los certificados uno por uno', 'Médicos que necesitan consultar su historial', 'Comités que reconocen a sus ponentes y autores'],
     features: [
-      { title: 'Generación masiva', text: 'Certificados personalizados por tipo de participación, en segundos.' },
-      { title: 'Autoconsulta', text: 'Búsqueda por nombre, correo o documento, con el histórico de todos los eventos.' },
-      { title: 'Validación por QR', text: 'Cada certificado se verifica con un QR o enlace único.' },
-      { title: 'Integrado', text: 'Funciona con Gen.Live, Gen.Campus y Gen.Pósters, con reportes descargables.' },
+      { title: 'Para todos los participantes', text: 'Asistentes, ponentes, autores de pósters y miembros del comité reciben el suyo, con su nombre.' },
+      { title: 'Consulta directa', text: 'El médico busca con su nombre, su correo o su documento y descarga los certificados de todos sus eventos.' },
+      { title: 'Verificación con código QR', text: 'El código QR lleva a una página de la asociación que confirma que el certificado es real.' },
+      { title: 'Integrado con las demás soluciones', text: 'Funciona con Gen.Live, Gen.Campus y Gen.Pósters, sin tener que pasar listas de una plataforma a otra.' },
     ],
     faqs: [
-      { q: '¿Cómo se verifica que un certificado es auténtico?', a: 'Cada certificado tiene un código QR y un enlace único que lleva a la página de validación de la asociación.' },
+      { q: '¿Cómo se verifica que un certificado es auténtico?', a: 'Cada certificado tiene un código QR y un enlace único que llevan a la página de validación de la asociación.' },
     ],
-    keywords: ['certificados digitales congresos', 'certificados con QR', 'certificación automática EMC'],
-  },
-  {
-    slug: 'gen-on-adherencia-educacion',
-    pillar: 'educacion-medica-continua',
-    name: 'Gen.ON Adherencia Educación',
-    kicker: 'Retención del aprendizaje',
-    title: 'Más médicos que terminan sus cursos, y la medición real de cuánto retuvieron',
-    description:
-      'Gen.ON Adherencia Educación acompaña a los médicos por WhatsApp con preguntas socráticas tras cada curso o simposio, y mide la retención del aprendizaje.',
-    lead:
-      'Seguimiento por WhatsApp con preguntas socráticas durante las semanas posteriores al evento o curso. Logra que más médicos se certifiquen y entrega el indicador que todo patrocinador quiere ver: cuánto conocimiento se retuvo en la práctica.',
-    status: 'Listo y operando',
-    figure: 'wave',
-    audiences: ['Asociaciones con cursos o simposios', 'Industria que patrocina educación', 'Programas de EMC'],
-    features: [
-      { title: 'Preguntas socráticas', text: 'Microconversaciones que refuerzan el aprendizaje en las semanas posteriores.' },
-      { title: 'Más certificaciones', text: 'Recordatorios que ayudan a que más médicos terminen lo que empezaron.' },
-      { title: 'Retención medible', text: 'Un indicador de cuánto se retuvo después del evento, por tema y por cohorte.' },
-      { title: 'Se suma a lo que ya tiene', text: 'Funciona sobre los cursos y simposios que la asociación ya ofrece.' },
-    ],
-    faqs: [
-      { q: '¿Qué es una pregunta socrática en educación médica?', a: 'Una pregunta que invita al médico a razonar y aplicar lo aprendido en un caso, en lugar de repetir un dato. Ayuda a consolidar el conocimiento y permite medir su retención.' },
-    ],
-    keywords: ['retención del aprendizaje médico', 'WhatsApp educación médica', 'medición de impacto EMC'],
+    keywords: ['certificados digitales congresos', 'certificados con QR', 'certificados de educación médica continua'],
   },
   {
     slug: 'medinars-latam',
     pillar: 'educacion-medica-continua',
     name: 'Medinars LATAM',
-    kicker: 'Nuevo modelo regional',
-    title: 'Simposios regionales con su aval, abiertos a médicos de toda Latinoamérica',
+    kicker: 'Simposios regionales',
+    title: 'El conocimiento de su asociación, para colegas de toda Latinoamérica',
     description:
-      'Medinars LATAM: simposios científicos regionales con el aval de su asociación y patrocinio declarado de la industria. Nuevos ingresos y alcance regional.',
+      'Simposios médicos regionales con el aval de su asociación y el apoyo declarado de la industria, abiertos a colegas de toda Latinoamérica.',
+    card: 'Simposios con el aval de su asociación, abiertos a colegas de toda la región.',
     lead:
-      'Un nuevo canal de ingresos y de alcance regional: simposios con el aval científico de su asociación, patrocinio declarado de la industria y médicos de toda Latinoamérica conectados en un mismo espacio.',
+      'Simposios con el aval de su asociación y el apoyo declarado de la industria. La asociación define los temas y los ponentes; nosotros convocamos en la región y operamos cada sesión.',
     status: 'Nuevo modelo',
     figure: 'orbit',
-    audiences: ['Asociaciones con proyección regional', 'Industria con mandato LATAM'],
+    audiences: ['Asociaciones con expertos reconocidos en su especialidad', 'Especialistas de otros países de la región', 'Sociedades científicas que quieran sumarse'],
     features: [
-      { title: 'Aval científico', text: 'La asociación decide temas, ponentes y contenido.' },
-      { title: 'Patrocinio declarado', text: 'La industria apoya con transparencia y recibe reportes verificables de alcance y perfil.' },
-      { title: 'Alcance regional', text: 'Convocatoria multicanal en toda Latinoamérica, sobre la infraestructura de Gen.Live.' },
-      { title: 'Medición del aprendizaje', text: 'Retención pos-evento con Gen.ON Adherencia Educación.' },
+      { title: 'El criterio de la asociación', text: 'La asociación escoge los temas, los ponentes y el contenido. Su aval y su trayectoria les dan confianza a los colegas de otros países.' },
+      { title: 'Colegas de toda la región', text: 'Invitamos en varios países y tenemos en cuenta los horarios y las expresiones de cada lugar.' },
+      { title: 'La transmisión', text: 'Se realiza en Gen.Live, con el mismo equipo que acompaña cada simposio.' },
+      { title: 'Un ingreso para la asociación', text: 'El apoyo de la industria, siempre declarado, puede ayudar a financiar otros proyectos de la especialidad.' },
     ],
+    industry: {
+      title: 'Si su compañía trabaja en varios países',
+      text: 'Un solo simposio puede acompañar a médicos de toda la región, con el aval de una asociación. Su apoyo se declara y usted recibe un reporte general de participación, nunca datos personales.',
+    },
     faqs: [
-      { q: '¿Quién es dueño del contenido de un Medinar?', a: 'La asociación: avala y decide. La industria patrocina con transparencia, el médico aprende y Gen.Health opera y mide.' },
+      { q: '¿Quién es dueño del contenido de un Medinar?', a: 'La asociación. Ella avala y decide; la industria apoya de manera declarada y Gen.Health pone la tecnología y el equipo.' },
     ],
     keywords: ['simposios médicos Latinoamérica', 'webinars regionales médicos', 'patrocinio educación médica'],
   },
@@ -442,114 +468,134 @@ export const products: Product[] = [
     slug: 'gen-careflow',
     pillar: 'practica-clinica',
     name: 'Gen.CareFlow',
-    kicker: 'Teleexperticia con IA',
-    title: 'El médico general resuelve con el apoyo de un especialista de su asociación',
+    kicker: 'Consulta entre profesionales',
+    title: 'El médico general puede consultar antes de decidir',
     description:
-      'Gen.CareFlow es teleexperticia con IA: el médico general resuelve casos con un especialista de la asociación y sus guías en Gen.oma. Menos remisiones.',
+      'Consulta entre profesionales de la salud: el médico general comparte un caso con un especialista de la asociación y con sus guías antes de decidir.',
+    card: 'El médico general comparte un caso con un especialista de la asociación y consulta sus guías.',
     lead:
-      'El médico general resuelve casos con el apoyo de un especialista de la asociación y de sus guías clínicas en Gen.oma. El paciente espera menos, la IPS descongestiona remisiones y la asociación abre un nuevo canal para sus especialistas.',
+      'Cuando un caso genera dudas, el médico general consulta a un especialista de la asociación y sus guías. Con ese apoyo puede orientar mejor al paciente y remitirlo cuando sea necesario.',
     status: 'En desarrollo',
     figure: 'vesica',
-    audiences: ['Clínicas e IPS', 'Programas de acceso', 'Asociaciones con red de especialistas'],
+    audiences: ['Médicos generales que atienden lejos de un especialista', 'Especialistas que quieren apoyar a más colegas', 'Clínicas e IPS con listas de espera'],
     features: [
-      { title: 'Especialista en el centro', text: 'La IA apoya con las guías de la asociación; el especialista decide.' },
-      { title: 'Menos remisiones', text: 'Casos resueltos en el primer nivel cuando es posible, con trazabilidad.' },
-      { title: 'Marco normativo', text: 'Diseñado según la Resolución 1644 de 2026 de telemedicina.' },
-      { title: 'Nuevo canal para la asociación', text: 'Ingresos y posicionamiento para sus especialistas.' },
+      { title: 'Consulta con un especialista', text: 'El médico general describe el caso y un especialista de la asociación le responde.' },
+      { title: 'Las guías de la asociación', text: 'Gen.oma busca lo que la asociación ha publicado sobre ese tema y muestra de dónde sale cada respuesta.' },
+      { title: 'Mejor orientación para el paciente', text: 'Algunos casos pueden resolverse cerca de casa. Cuando hace falta el especialista, el paciente llega mejor orientado.' },
+      { title: 'El profesional decide', text: 'La inteligencia artificial ayuda a buscar. El criterio clínico es siempre del médico.' },
     ],
     faqs: [
-      { q: '¿La IA toma decisiones clínicas?', a: 'No. Como pide la Resolución 1644 de 2026, la IA es solo apoyo: consulta las guías de la asociación y el especialista decide.' },
+      { q: '¿La inteligencia artificial toma decisiones clínicas?', a: 'No. Como pide la Resolución 1644 de 2026, la IA es solo un apoyo: consulta las guías de la asociación, y el profesional decide.' },
+      { q: '¿Ya se puede usar?', a: 'Está en desarrollo. Si su asociación o su clínica quiere participar en su diseño, nos gustaría conversar.' },
     ],
-    keywords: ['teleexperticia Colombia', 'telemedicina IPS', 'IA guías clínicas', 'listas de espera especialistas'],
+    keywords: ['consulta entre médicos', 'apoyo al médico general', 'IA guías clínicas', 'listas de espera especialistas'],
   },
   {
     slug: 'gen-on-adherencia-pacientes',
     pillar: 'practica-clinica',
-    name: 'Gen.ON Adherencia Pacientes',
-    kicker: 'Acompañamiento entre consultas',
-    title: 'Que el paciente sostenga su tratamiento crónico entre una consulta y otra',
+    name: 'Gen.On',
+    kicker: 'Adherencia al tratamiento',
+    title: 'Compañía para completar un tratamiento',
     description:
-      'Gen.ON Adherencia Pacientes: educación y recordatorios por WhatsApp para pacientes crónicos, con tablero de seguimiento para la clínica o el programa.',
+      'Adherencia al tratamiento: Gen.On acompaña al paciente entre una cita y otra con recordatorios, educación y seguimiento, en el canal que ya usa.',
+    card: 'Acompaña al paciente entre una cita y otra, y al médico que está en un curso.',
     lead:
-      'Educación y recordatorios por WhatsApp para que el paciente sostenga su tratamiento crónico, con un tablero de seguimiento para la clínica o el programa de soporte. Opera bajo los lineamientos de teleorientación y protege los datos según la Ley 1581 de 2012.',
-    status: 'Disponible',
+      'Seguir un tratamiento durante meses puede ser difícil, y el equipo de salud no siempre se entera cuando el paciente necesita apoyo. Gen.On pregunta cómo va la persona, le recuerda lo que acordó en la consulta y la anima a continuar. También acompaña a los médicos que están en un curso.',
+    status: 'Listo para un piloto',
     figure: 'harmonograph',
-    audiences: ['Clínicas', 'Programas de soporte a pacientes', 'Asociaciones de pacientes'],
+    escena: 'gen-on',
+    audiences: ['Pacientes con tratamientos de varios meses', 'Equipos de salud que hacen seguimiento', 'Médicos que están haciendo un curso'],
     features: [
-      { title: 'Educación al paciente', text: 'Contenidos claros con aval científico, en el canal que el paciente ya usa.' },
-      { title: 'Recordatorios', text: 'Mensajes oportunos para sostener la adherencia al tratamiento.' },
-      { title: 'Tablero de seguimiento', text: 'Indicadores para la clínica o el programa de soporte.' },
-      { title: 'Teleorientación', text: 'Educación y recordatorios, nunca seguimiento clínico ni telemedicina.' },
+      { title: 'Un seguimiento cercano', text: 'Gen.On pregunta cómo va la persona y continúa según lo que ella responde. Si avanza, la felicita. Si se detuvo, le pregunta qué se le ha dificultado.' },
+      { title: 'En el canal que la persona ya usa', text: 'Puede ser WhatsApp, SMS o correo, o la plataforma de su institución por medio de un conector. El mensaje llega de parte de quien la persona conoce.' },
+      { title: 'Educación en palabras sencillas', text: 'Contenidos con el aval de la asociación o de la clínica, que explican por qué es importante continuar.' },
+      { title: 'Información para el equipo', text: 'El equipo de salud ve quién necesita apoyo y puede llamarlo antes de la siguiente cita.' },
+      { title: 'También en cursos médicos', text: 'Gen.On le escribe al médico que dejó de avanzar y le ayuda a retomar el curso.' },
     ],
+    stats: [
+      { value: 28.7, decimals: 1, suffix: ' %', label: 'de quienes habían abandonado el curso y recibieron los mensajes volvió en seis días' },
+      { value: 2.1, decimals: 1, suffix: ' %', label: 'volvió entre quienes no los recibieron' },
+      { value: 15, label: 'personas terminaron el curso en esos seis días, frente a 10 en los 28 anteriores' },
+    ],
+    statsTitle: 'Resultados en un <span class="serif-em accent">curso médico</span>',
+    statsSource: 'Informe del curso en línea de la Asociación Colombiana de Endocrinología, 18 al 23 de noviembre de 2026. Una parte de los inscritos, elegida al azar, quedó sin mensajes para poder comparar',
     faqs: [
-      { q: '¿Gen.ON reemplaza la consulta médica?', a: 'No. Es educación y recordatorios bajo lineamientos de teleorientación; el seguimiento clínico sigue a cargo del equipo tratante.' },
+      { q: '¿Gen.On reemplaza la consulta médica?', a: 'No. Gen.On acompaña con recordatorios, educación y seguimiento. La atención y las decisiones son del equipo que trata al paciente.' },
+      { q: '¿Ya se usa con pacientes?', a: 'Hoy está en uso en un curso de la Asociación Colombiana de Endocrinología. Con pacientes está listo para un primer piloto: un grupo pequeño, tres meses y una comparación clara de cuántos siguieron.' },
+      { q: '¿Qué pasa con los datos?', a: 'Cada persona autoriza su uso antes del primer mensaje, como lo pide la Ley 1581 de 2012.' },
     ],
-    keywords: ['adherencia al tratamiento', 'programas de soporte a pacientes', 'WhatsApp pacientes crónicos'],
+    keywords: ['adherencia al tratamiento', 'programas de soporte a pacientes', 'acompañamiento de pacientes crónicos', 'seguimiento de cursos médicos'],
+    more: { label: 'Gen.On', href: `${familia}/gen-on/` },
   },
 
   // ───────────── 05 · Comunicación y audiencia médica
   {
     slug: 'comunicacion-cientifica',
     pillar: 'comunicacion-y-audiencia-medica',
-    name: 'Comunicación científica digital',
-    kicker: 'Presencia y vigencia',
-    title: 'Presencia constante en redes, web y buscadores de IA',
+    name: 'Comunicación científica',
+    kicker: 'Redes, web y prensa',
+    title: 'Contenidos científicos claros para cada público',
     description:
-      'Comunicación científica para asociaciones médicas: estrategia editorial, redes, web, SEO, campañas para pacientes y free press, hecha por profesionales de la salud.',
+      'Comunicación científica para asociaciones médicas: redes, página web, campañas para pacientes y prensa, escritas por profesionales de la salud.',
+    card: 'El trabajo de su asociación, contado para que un residente o un paciente lo entienda.',
     lead:
-      'Estrategia editorial, redes, web, campañas y free press, hechas por comunicadoras que son profesionales de la salud. Para que su institución aparezca cuando sus profesionales —y los asistentes de IA— buscan respuestas.',
+      'Llevamos el trabajo de su asociación a contenidos que un médico, un residente o un paciente pueden entender y compartir.',
     status: 'Disponible',
     figure: 'wave',
-    audiences: ['Asociaciones y colegios profesionales', 'Congresos', 'Campañas con aval científico'],
+    escena: 'comunicacion',
+    audiences: ['Asociaciones que quieren dar a conocer su trabajo', 'Médicos y residentes de la especialidad', 'Pacientes que buscan información confiable'],
     features: [
-      { title: 'Estrategia editorial', text: 'Contenido de valor con rostros reales, logros de la comunidad y respuestas a necesidades concretas.' },
-      { title: 'Portal web y SEO', text: 'Sitios que posicionan a la institución en búsquedas de servicios y trámites, y en asistentes de IA.' },
-      { title: 'Campañas para pacientes', text: 'Con aval científico y apoyo declarado de la industria.' },
-      { title: 'Free press', text: 'Portavoces en radio, televisión y prensa digital.' },
+      { title: 'Historias de la profesión', text: 'Los logros y el trabajo diario de sus afiliados, contados por comunicadoras que conocen el sector de la salud.' },
+      { title: 'Una página web bien organizada', text: 'Organizamos la información para que un trámite, una guía o un curso aparezcan cuando alguien los busca en Google o le pregunta a un asistente de IA.' },
+      { title: 'Campañas para pacientes', text: 'Explicaciones claras, con el aval de la asociación. El apoyo de la industria siempre se declara.' },
+      { title: 'Presencia en medios', text: 'Acompañamos a sus voceros en radio, televisión y prensa, para que el trabajo de la asociación llegue a más personas.' },
     ],
     stats: [
-      { value: 285529, label: 'visualizaciones en Instagram · COLFI, 8 meses' },
-      { value: 2308, prefix: '+', suffix: ' %', label: 'interacciones en Instagram en un mes · COLFI' },
-      { value: 53668, label: 'impresiones en Google por búsquedas de ReTHUS en julio' },
-      { value: 889, prefix: '+', suffix: ' %', label: 'de alcance en Facebook en campañas para pacientes · ACN' },
+      { value: 44916, label: 'reproducciones de la publicación por el Día Mundial de la Fisioterapia · COLFI' },
+      { value: 105033, label: 'visualizaciones en Instagram en septiembre de 2026; un año antes fueron 35.041 · COLFI' },
+      { value: 222564, label: 'visualizaciones en Instagram mientras preparaba y vivía su congreso · ASCOFAME' },
+      { value: 2649, label: 'interacciones en junio de 2026; en mayo habían sido 110 · COLFI' },
     ],
-    statsSource: 'Informes de estrategia digital de COLFI (2026) y de las campañas de la ACN',
+    statsTitle: 'Resultados con <span class="serif-em accent">COLFI y ASCOFAME</span>',
+    statsSource: 'Informes de comunicación digital de COLFI (2026) y ASCOFAME (febrero a abril de 2026)',
     gallery: [
-      { src: colfi2, alt: 'Publicación de COLFI con la presidenta del Colegio en la camiseta de la Selección Colombia' },
-      { src: colfi3, alt: 'Calendario de fechas de salud de COLFI' },
-      { src: colfi4, alt: 'Convocatoria al II Concurso de Video Fisioterapia Colombia' },
-      { src: colfi7, alt: 'Publicación de COLFI sobre el Premio Nacional al Inventor Colombiano' },
+      { src: colfi1, alt: 'Sistema de identidad visual digital del Colegio Colombiano de Fisioterapeutas', caption: 'Sistema visual digital · COLFI, 2026' },
+      { src: colfi3, alt: 'Calendario de fechas de salud de COLFI', caption: 'Fechas de salud · COLFI' },
+      { src: colfi4, alt: 'Convocatoria al II Concurso de Video Fisioterapia Colombia', caption: 'Concurso de video · COLFI' },
     ],
     faqs: [
-      { q: '¿Por qué una asociación médica necesita aparecer en asistentes de IA?', a: 'Porque hoy el camino al conocimiento pasa por Google, redes e IA general. Un portal bien estructurado hace que ChatGPT o Gemini citen a la institución; COLFI ya recibe visitas desde esos asistentes.' },
+      { q: '¿Por qué una asociación médica necesita aparecer en los asistentes de IA?', a: 'Porque muchos médicos y pacientes ya les preguntan primero a ellos. Una página bien organizada ayuda a que ChatGPT o Gemini citen a su institución. COLFI ya recibe visitas desde esos asistentes.' },
     ],
     keywords: ['comunicación científica', 'marketing digital asociaciones médicas', 'redes sociales salud', 'SEO salud'],
+    more: { label: 'Comunicación en Geniality', href: `${familia}/comunicacion/` },
   },
   {
     slug: 'audiencia-medica',
     pillar: 'comunicacion-y-audiencia-medica',
     name: 'Audiencia médica',
-    kicker: 'Bases autorizadas y medición',
-    title: 'Audiencias médicas reales, autorizadas y medidas',
+    kicker: 'Convocatoria con autorización',
+    title: 'Cada médico recibe la información que le interesa',
     description:
-      'Bases médicas autorizadas por cada profesional, convocatoria por correo y WhatsApp, e informes que distinguen personas reales de simples visitas web.',
+      'Convocatoria médica con autorización de cada profesional, como pide la Ley 1581. La base de datos es de su asociación y nunca se comparte.',
+    card: 'Cada médico decide qué quiere recibir. La base de datos siempre es de la asociación.',
     lead:
-      'Bases autorizadas por cada médico, convocatoria por correo y WhatsApp, e informes que distinguen personas reales de visitas web. La base es de la asociación; nuestro trabajo es activarla.',
+      'Cada médico decide si quiere recibir información y sobre qué temas. Con esa autorización, su asociación lo invita a lo que corresponde con su especialidad. La base de datos siempre es de la asociación.',
     status: 'Disponible',
     figure: 'phyllotaxis',
-    audiences: ['Asociaciones y colegios', 'Congresos', 'Industria que necesita reportes verificables'],
+    audiences: ['Asociaciones que convocan a sus afiliados', 'Comités que organizan un evento', 'Médicos que quieren elegir qué información reciben'],
     features: [
-      { title: 'Autorización de datos', text: 'Cada médico autoriza el uso de sus datos, como pide la Ley 1581 de 2012.' },
-      { title: 'Convocatoria multicanal', text: 'Correo, WhatsApp e invitación de la asociación, redactados por comunicadoras en salud.' },
-      { title: 'Perfilamiento', text: 'Especialidad, ciudad, país e interés de cada inscrito.' },
-      { title: 'Informes verificables', text: 'Personas reales, no solo visitas, para la junta y los patrocinadores.' },
+      { title: 'Autorización previa', text: 'Cada médico autoriza el uso de sus datos, como lo pide la Ley 1581 de 2012.' },
+      { title: 'Una invitación clara', text: 'La redactan comunicadoras en salud y llega de parte de su asociación, por correo o por WhatsApp.' },
+      { title: 'Según la especialidad', text: 'Cada médico recibe invitaciones relacionadas con su especialidad y con los temas que eligió.' },
+      { title: 'Un informe para la junta', text: 'Distingue personas de visitas, para saber cuántos colegas respondieron a la convocatoria.' },
     ],
     stats: [
       { value: 96.1, decimals: 1, suffix: ' %', label: 'de los inscritos autorizó el uso de sus datos · CNQF' },
       { value: 75, suffix: ' %', label: 'de los residentes de neurología del país convocados · ACN' },
-      { value: 11902, label: 'profesionales únicos en 2026' },
+      { value: 12032, label: 'personas asistieron en vivo a eventos de Gen.Live en 2026' },
     ],
-    statsSource: 'Informes de resultados de CNQF y ACN; plataformas Gen.Live y Gen.Campus 2026',
+    statsTitle: 'Resultados de <span class="serif-em accent">las convocatorias</span>',
+    statsSource: 'Informes de resultados de CNQF y ACN, y balance 2026 de Gen.Live al 18 de noviembre',
     faqs: [
       { q: '¿Gen.Health vende o comparte bases de datos médicas?', a: 'No. La base es de la asociación, cada médico autoriza su uso y la industria recibe reportes generales, nunca datos personales.' },
     ],
@@ -564,10 +610,10 @@ export const productUrl = (p: Product) => `/${p.pillar}/${p.slug}/`;
 /** Gen.oma tiene landing de pilar con su propio contenido. */
 export const genoma = {
   modules: [
-    { title: 'Consulta con fuente', text: 'El especialista pregunta y recibe la respuesta de su asociación, con la guía, el año y la página.', status: 'Disponible' as Status },
-    { title: 'Biblioteca viva', text: 'Guías, consensos, revista, simposios y trabajos del congreso, con autor, fecha y aval.', status: 'Disponible' as Status },
+    { title: 'Consulta con fuente', text: 'El especialista pregunta y recibe la respuesta de su asociación, con la guía, el año y la página.', status: 'Lista para demostrar' as Status },
+    { title: 'Biblioteca viva', text: 'Guías, consensos, revista, simposios y trabajos del congreso, con autor, fecha y aval.', status: 'Lista para demostrar' as Status },
     { title: 'Legado del experto', text: 'La experiencia de sus grandes maestros, preservada y citada con su nombre.', status: 'En desarrollo' as Status },
-    { title: 'Qué se consulta', text: 'La junta ve qué temas buscan sus médicos y dónde faltan guías.', status: 'En desarrollo' as Status },
+    { title: 'Qué se consulta', text: 'La junta ve qué temas buscan sus médicos y dónde hacen falta guías.', status: 'En desarrollo' as Status },
   ],
   access: [
     { title: 'Su comité académico', text: 'que lo revisa y lo valida primero.' },
@@ -578,30 +624,31 @@ export const genoma = {
     'Inventar o responder con información general de internet.',
     'Reemplazar el criterio del médico.',
     'Compartir o mezclar su conocimiento con el de otras asociaciones.',
-    'Sacarlo de casa: puede funcionar en su propio servidor.',
+    'Exigir que ese conocimiento salga de la asociación: puede funcionar en su propio servidor.',
   ],
   steps: [
-    { title: 'Inventario', text: 'Revisamos con su comité qué conocimiento tiene la asociación y qué está vigente.' },
-    { title: 'Validación', text: 'Su comité lo prueba y valida las respuestas.' },
-    { title: 'Apertura', text: 'Lo abrimos a sus afiliados y, cuando ustedes quieran, a otros profesionales.' },
+    { title: 'Revisar el material', text: 'Revisamos con su comité qué ha escrito la asociación y qué sigue vigente.' },
+    { title: 'Probarlo con su comité', text: 'Su comité hace las preguntas, incluidas las más difíciles, y valida las respuestas.' },
+    { title: 'Abrirlo a los afiliados', text: 'Primero lo usan sus afiliados y, cuando ustedes lo decidan, otros profesionales.' },
   ],
   faqs: [
+    { q: '¿Se puede equivocar?', a: 'Sí, como cualquier herramienta. Por eso muestra la fuente, y por eso su comité lo prueba antes de abrirlo a los demás.' },
+    { q: '¿Gen.oma reemplaza el criterio del médico?', a: 'No. Pone el conocimiento de la asociación al alcance del médico; la decisión clínica siempre es del profesional.' },
     { q: '¿Qué es RAG y por qué importa en medicina?', a: 'RAG (generación aumentada por recuperación) significa que la IA consulta las fuentes de la asociación en cada respuesta y las cita, en vez de responder de memoria. Así cada respuesta lleva la guía, el año y la página.' },
-    { q: '¿Gen.oma reemplaza el criterio del médico?', a: 'No. Gen.oma pone el conocimiento avalado de la asociación al alcance del médico; la decisión clínica siempre es del profesional.' },
-    { q: '¿Dónde se aloja el conocimiento de la asociación?', a: 'Puede funcionar en el propio servidor de la asociación. El conocimiento no se comparte ni se mezcla con el de otras asociaciones.' },
+    { q: '¿Dónde se aloja el conocimiento de la asociación?', a: 'Puede funcionar en el propio servidor de la asociación. No se comparte ni se mezcla con el de otras.' },
     { q: '¿Hay referentes internacionales?', a: 'En Estados Unidos, el New England Journal of Medicine y JAMA ya licencian su contenido a herramientas de IA para médicos (Fierce Healthcare, 2025). Gen.oma lleva esa posibilidad a las sociedades científicas de la región, en español y con la sociedad como dueña.' },
   ],
 };
 
 export const telemedicina = {
-  title: 'Cursos certificables de telemedicina, co-creados con su asociación',
-  lead: 'Para las IPS que deben formar a su talento humano en telemedicina. Su asociación pone el aval y el contenido; nosotros, los cursos en Gen.Campus, los certificados en Gen.Cert y la medición con Gen.ON.',
+  title: 'Cursos de telemedicina, creados con su asociación',
+  lead: 'Las clínicas e IPS que atienden a distancia tienen que formar a su equipo. El conocimiento y el aval son de su asociación. Nosotros nos encargamos de los cursos en Gen.Campus, los certificados en Gen.Cert y el seguimiento con Gen.On.',
   points: [
-    { title: 'Formación continua obligatoria', text: 'del talento humano en el uso de TIC (art. 6).' },
-    { title: 'Evidencia de asistencia', text: 'que la IPS debe conservar y actualizar (art. 6).' },
-    { title: 'Periodo de transición', text: 'para que quienes ya prestan telemedicina se ajusten a la norma.' },
+    { title: 'Formación continua', text: 'del talento humano en el uso de las tecnologías (art. 6).' },
+    { title: 'Evidencia de asistencia', text: 'que la institución debe conservar y actualizar (art. 6).' },
+    { title: 'Hasta el 31 de julio de 2027', text: 'Son 12 meses de transición para los prestadores que ya tenían habilitada la telemedicina.' },
   ],
   source: 'Resolución 1644 del 31 de julio de 2026, Ministerio de Salud y Protección Social',
 };
 
-export const gallery = { desafiando, pepper, pinkPulse, esmoversePantalla, salaPosters, campus, lounge, molecula, adn };
+export const gallery = { desafiando, pepper, pinkPulse, esmoversePantalla, votando, totem, campus };

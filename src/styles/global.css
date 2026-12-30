@@ -6,19 +6,19 @@
 
 /* ───────────────────────── Tokens */
 :root {
-  --paper: #eef0e4;
-  --paper-2: #e3e8d4;
-  --paper-3: #d6dfc1;
-  --ink: #0b2219;
-  --ink-2: #163a2a;
-  --moss: #1f4d35;
-  --leaf: #3f7d4e;
-  --chloro: #9bcb4b;
-  --lichen: #c9dda0;
-  --sepia: #7a5a36;
-  --spark: #f08a24;
-  --muted: #4b5f53;
-  --line: rgba(11, 34, 25, 0.16);
+  --paper: #ffffff;
+  --paper-2: #f2f6f8;
+  --paper-3: #e1e9ee;
+  --ink: #133851;
+  --ink-2: #1b4763;
+  --moss: #1d4f70;
+  --leaf: #1f5f86;
+  --chloro: #fa9209;
+  --lichen: #bcd2df;
+  --sepia: #8a5510;
+  --spark: #fa9209;
+  --muted: #4a5661;
+  --line: rgba(19, 56, 81, 0.16);
 
   --bg: var(--paper);
   --fg: var(--ink);
@@ -26,6 +26,14 @@
   --rule: var(--line);
   --accent: var(--leaf);
   --construct: var(--sepia);
+
+  /* La paleta de Geniality, con los nombres que usan las piezas compartidas */
+  --azul: var(--ink);
+  --naranja: var(--spark);
+  --noche: #081c2b;
+  --alba: #ffe8cc;
+  --tinta: var(--ink);
+  --curva: var(--ease);
 
   --f-display: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --f-serif: 'Instrument Serif', 'Times New Roman', serif;
@@ -41,28 +49,42 @@
 @media (min-width: 768px) { :root { --gutter: 32px; --header-h: 76px; } }
 @media (min-width: 1280px) { :root { --gutter: 48px; } }
 
-/* Secciones oscuras: bosque profundo, trazo clorofila */
+/* Secciones oscuras: noche azul con grano. El naranja queda para el botón y un solo detalle; lo demás va en azul claro. */
 .theme-dark {
   --bg: var(--ink);
-  --fg: #e9eedd;
-  --fg-soft: #a9bba6;
-  --rule: rgba(201, 221, 160, 0.18);
-  --accent: var(--chloro);
-  --construct: #b99a6f;
-  background: var(--bg);
+  --fg: #ffffff;
+  --fg-soft: #c8d7e0;
+  --rule: rgba(188, 210, 223, 0.18);
+  --accent: var(--lichen);
+  --construct: #b0c9d7;
+  --tinta: #fff;
+  background: url('../assets/textura/grano.webp') 0 0 / 220px, radial-gradient(120% 85% at 82% 62%, #205475, rgba(19, 56, 81, 0) 62%), linear-gradient(180deg, var(--ink), #0d2a3f) var(--bg);
   color: var(--fg);
 }
 .theme-moss {
   --bg: var(--moss);
-  --fg: #eef3e2;
-  --fg-soft: #c3d4b9;
-  --rule: rgba(238, 243, 226, 0.2);
-  --accent: var(--chloro);
-  --construct: #d5bd96;
-  background: var(--bg);
+  --fg: #ffffff;
+  --fg-soft: #dbe6ed;
+  --rule: rgba(255, 255, 255, 0.24);
+  --accent: var(--lichen);
+  --construct: #d6e4ec;
+  --tinta: #fff;
+  background: url('../assets/textura/grano.webp') 0 0 / 220px, linear-gradient(165deg, var(--moss), #235f84 58%, #2d6b90) var(--bg);
   color: var(--fg);
 }
-.theme-paper2 { --bg: var(--paper-2); background: var(--bg); }
+/* La textura de muro va aparte para que aparezca y se vaya sin un corte */
+.theme-paper2, .theme-alba, .muro { position: relative; isolation: isolate; }
+.theme-paper2::before, .theme-alba::before, .muro::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url('../assets/textura/muro.webp') 0 0 / 560px;
+  -webkit-mask-image: linear-gradient(transparent, #000 min(260px, 30%), #000 calc(100% - min(260px, 30%)), transparent);
+  mask-image: linear-gradient(transparent, #000 min(260px, 30%), #000 calc(100% - min(260px, 30%)), transparent);
+}
+.theme-paper2 { --bg: var(--paper-2); background: linear-gradient(180deg, #fff, var(--bg) 22%, var(--bg) 78%, #fff); }
+/* Amanecer: la única sección cálida de cada página */
+.theme-alba { --bg: var(--alba); background: linear-gradient(180deg, #fff, var(--alba) 58%, #fdc987); }
+.theme-alba::before { -webkit-mask-image: linear-gradient(transparent, #000 260px); mask-image: linear-gradient(transparent, #000 260px); }
+.theme-dark > .borde { color: var(--ink); }
 
 /* ───────────────────────── Base */
 *, *::before, *::after { box-sizing: border-box; }
@@ -88,6 +110,7 @@ h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--spark); outline-offset: 3px; border-radius: 2px; }
 ::selection { background: var(--chloro); color: var(--ink); }
+.wbr-mail { overflow-wrap: anywhere; }
 
 /* grano de papel */
 body::after {
@@ -167,7 +190,6 @@ body::after {
   font-size: clamp(3rem, 7vw, 7.5rem);
   line-height: 0.9;
   letter-spacing: -0.06em;
-  font-variant-numeric: tabular-nums;
 }
 .accent { color: var(--accent); }
 .spark { color: var(--spark); }
@@ -175,7 +197,7 @@ body::after {
 .serif-em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
 
 /* máscaras de líneas para SplitText */
-.split-line { overflow: clip; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.renglon-mask { position: relative; top: -0.16em; padding: 0.16em 0.1em 0.24em; margin: 0 -0.1em -0.4em; }
 
 /* ───────────────────────── Anotaciones de lámina */
 .annot {
@@ -214,6 +236,7 @@ body::after {
 .btn--ghost { --b-bg: transparent; --b-fg: var(--fg); box-shadow: inset 0 0 0 1px var(--rule); }
 .theme-dark .btn, .theme-moss .btn { --b-bg: var(--chloro); --b-fg: var(--ink); }
 .theme-dark .btn::before, .theme-moss .btn::before { background: var(--paper); }
+.theme-dark .btn--ghost::before, .theme-moss .btn--ghost::before { background: var(--paper); }
 .theme-dark .btn--ghost, .theme-moss .btn--ghost { --b-bg: transparent; --b-fg: var(--fg); }
 
 .link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease); }
@@ -223,10 +246,10 @@ body::after {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule);
   font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+  justify-self: start;
 }
-.chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--chloro); box-shadow: 0 0 0 3px rgba(155, 203, 75, 0.25); }
-.chip[data-status='En desarrollo'] i { background: var(--spark); box-shadow: 0 0 0 3px rgba(240, 138, 36, 0.22); }
-.chip[data-status='Nuevo modelo'] i { background: var(--lichen); }
+.chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); }
+.chip:is([data-status='En desarrollo'], [data-status='Diseñada'], [data-status='Nuevo modelo']) i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
 
 /* ───────────────────────── Láminas SVG */
 .plate { width: 100%; height: auto; overflow: visible; }
@@ -244,6 +267,9 @@ body::after {
 .frame { position: relative; overflow: hidden; border-radius: 4px; background: var(--paper-3); }
 .frame img { width: 100%; height: 100%; object-fit: cover; transform-origin: center; }
 figcaption { margin-top: 10px; }
+
+/* Imagen de referencia: se dice sobre la foto, no solo al pie */
+.marca-ref { position: absolute; z-index: 2; left: 12px; bottom: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(8, 28, 43, 0.78); color: #fff; font-size: 0.8rem; font-weight: 560; line-height: 1.2; }
 
 /* ───────────────────────── Utilidades de movimiento */
 @media (prefers-reduced-motion: no-preference) {

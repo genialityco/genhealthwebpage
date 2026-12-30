@@ -11,7 +11,7 @@ import { results2026, associations, industry } from '@/data/site';
 import { breadcrumbLd } from '@/lib/ld';
 
 const crumbs = [{ name: 'Inicio', href: '/' }, { name: 'Casos y resultados', href: '/casos/' }];
-const description = 'Casos de Gen.Health con ACN, ASCOFAME, CNQF, ACIS, COLFI, ACHO y ACE: congresos que superaron sus metas, audiencias médicas y estrategia digital.';
+const description = 'Casos de Gen.Health con ACHO, ASCOFAME, CNQF, ACN, COLFI, ACE y ACIS: congresos médicos, educación continua y comunicación en salud, con sus cifras y su fuente.';
 const jsonLd = [
   breadcrumbLd(crumbs, Astro.site!),
   {
@@ -23,11 +23,11 @@ const jsonLd = [
 ];
 ---
 <Base title="Casos y resultados" description={description} jsonLd={jsonLd} headerTone="dark">
-  <PageHero crumbs={crumbs} kicker="Resultados comprobables" index="06" name="Casos" title="Congresos, eventos y estrategias que superaron sus metas" lead="Cuatro maneras de medir el éxito: meta comercial, alcance, perfil de la audiencia e inscripciones. Todas las cifras vienen de los informes de cada proyecto." figure="lissajous" />
+  <PageHero crumbs={crumbs} kicker="Con cifras y con fuente" index="06" name="Casos" title="Proyectos que hemos acompañado" lead="Aquí encuentra el trabajo que hicimos con cada institución y los resultados que se obtuvieron. Las cifras vienen del informe de cada proyecto." figure="lissajous" />
 
   <section class="section">
     <div class="wrap">
-      <SectionHead annot="Resultados 2026" title="Plataformas <span class='serif-em accent'>Gen.Live y Gen.Campus</span>" />
+      <SectionHead annot="2026, en números" title="Nuestro trabajo <span class='serif-em accent'>en 2026</span>" />
       <Stats stats={results2026.stats} source={results2026.source} cols={3} />
     </div>
   </section>
@@ -39,7 +39,7 @@ const jsonLd = [
           <li id={c.slug} class="case">
             <div class="case-head">
               <span class="t-mono soft">{String(i + 1).padStart(2, '0')} · {c.field}</span>
-              <h2 class="case-client" data-split>{c.client}</h2>
+              <h2 class:list={["case-client", c.client.length > 5 && "case-client--largo"]} data-split>{c.client}</h2>
               <p class="t-h3">{c.title}</p>
               <ul class="case-svc">{c.services.map((s) => <li class="chip"><i></i>{s}</li>)}</ul>
             </div>
@@ -55,13 +55,14 @@ const jsonLd = [
               {c.image && (
                 <div class="frame case-img" data-reveal>
                   <Image src={c.image.src} alt={c.image.alt} widths={[480, 900]} sizes="(min-width: 1000px) 40vw, 92vw" />
+                  {c.image.note && <span class="marca-ref">{c.image.note}</span>}
                 </div>
               )}
             </div>
           </li>
         ))}
       </ol>
-      <p class="t-mono soft src">Fuentes: informes de resultados de cada proyecto. Sin cifras de dinero; los montos se conversan en reunión.</p>
+      <p class="t-mono soft src">Fuentes: informes de resultados de cada proyecto.</p>
     </div>
   </section>
 
@@ -71,18 +72,20 @@ const jsonLd = [
     <div class="wrap ind">
       <p class="annot">Industria farmacéutica que ha participado en proyectos y espacios educativos</p>
       <ul class="ind-list">{industry.map((n) => <li>{n}</li>)}</ul>
-      <p class="t-mono soft">Participación en proyectos y espacios educativos; no implica aval de Gen.Health.</p>
+      <p class="t-mono soft">Su participación en estos espacios no implica un aval de esas compañías a Gen.Health.</p>
     </div>
   </section>
 
-  <CtaBand title="Su organización puede ser el próximo caso." />
+  <CtaBand />
 </Base>
 <style>
-  .clist { display: grid; }
+  .clist { display: grid; grid-template-columns: minmax(0, 1fr); }
   .case { display: grid; gap: 28px; padding-block: clamp(48px, 7vw, 100px); border-top: 1px solid var(--line); scroll-margin-top: 90px; }
-  @media (min-width: 1000px) { .case { grid-template-columns: 5fr 7fr; gap: 64px; } .case-head { position: sticky; top: 110px; align-self: start; } }
+  @media (min-width: 1000px) { .case { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } .case-head { position: sticky; top: 110px; align-self: start; } }
   .case-head { display: grid; gap: 14px; align-content: start; }
   .case-client { font-weight: 820; font-size: clamp(4rem, 12vw, 11rem); letter-spacing: -0.07em; line-height: 0.82; }
+  .case-client--largo { font-size: clamp(3rem, 14vw, 6rem); }
+  @media (min-width: 1000px) { .case-client--largo { font-size: min(6.2vw, 5.7rem); } }
   .case-svc { display: flex; flex-wrap: wrap; gap: 8px; }
   .case-body { display: grid; gap: 22px; align-content: start; }
   .case-num { font-weight: 780; font-size: clamp(3.6rem, 9vw, 8.5rem); letter-spacing: -0.065em; line-height: 0.85; color: var(--leaf); }

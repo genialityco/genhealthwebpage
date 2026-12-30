@@ -1,0 +1,9 @@
+---
+/** Las piezas dibujadas que usa una escena. La escena las toma de aquí con <use>. */
+import trazos from '@/data/trazos.json';
+import { piezasDe } from '@/data/piezas';
+interface Props { escenas: string[] }
+const familias = new Set(Astro.props.escenas.flatMap((e) => piezasDe[e] ?? []));
+const piezas = Object.entries(trazos).filter(([f]) => familias.has(f)).flatMap(([f, partes]) => Object.entries(partes).filter(([, d]) => typeof d === 'string' && d).map(([p, d]) => ({ id: `t-${f}-${p}`, d: d as string })));
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{piezas.map((p) => <path id={p.id} d={p.d} fill-rule="evenodd" />)}</defs></svg>

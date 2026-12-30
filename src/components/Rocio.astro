@@ -1,0 +1,14 @@
+---
+/** Una luz de aerosol: el centro es un degradado y el borde, gotas pintadas. Sin JavaScript queda el degradado. */
+interface Props { color?: string; densidad?: number; goteo?: number; class?: string }
+const { color = '#fa9209', densidad = 1, goteo = 0, class: clase } = Astro.props;
+---
+<div class:list={['rocio', clase]} style={`--rocio:${color}`} aria-hidden="true"><canvas data-rocio data-color={color} data-densidad={densidad} data-goteo={goteo}></canvas></div>
+<style is:global>
+  .rocio { position: absolute; aspect-ratio: 1; pointer-events: none; background: radial-gradient(closest-side, var(--rocio), color-mix(in srgb, var(--rocio) 62%, transparent) 42%, color-mix(in srgb, var(--rocio) 18%, transparent) 72%, transparent); }
+  .rocio canvas { width: 100%; height: 100%; }
+</style>
+<script>
+  import { rocio } from '@/scripts/rocio.js';
+  document.querySelectorAll('[data-rocio]').forEach((l) => rocio(l));
+</script>

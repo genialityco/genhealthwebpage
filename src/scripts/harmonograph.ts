@@ -11,10 +11,10 @@ export function harmonograph(canvas: HTMLCanvasElement, { reduce = false } = {})
   const section = canvas.closest<HTMLElement>('[data-harmo-section]')!;
   const stage = section.querySelector<HTMLElement>('.harmo-stage')!;
   const css = getComputedStyle(document.documentElement);
-  const moss = css.getPropertyValue('--moss').trim() || '#1f4d35';
-  const leaf = css.getPropertyValue('--leaf').trim() || '#3f7d4e';
-  const sepia = css.getPropertyValue('--sepia').trim() || '#7a5a36';
-  const spark = css.getPropertyValue('--spark').trim() || '#f08a24';
+  const moss = css.getPropertyValue('--moss').trim() || '#1d4f70';
+  const leaf = css.getPropertyValue('--leaf').trim() || '#1f5f86';
+  const sepia = css.getPropertyValue('--sepia').trim() || '#8a5510';
+  const spark = css.getPropertyValue('--spark').trim() || '#fa9209';
 
   let w = 0, h = 0, dpr = 1;
   let progress = reduce ? 1 : 0;

@@ -1,21 +1,24 @@
 ---
 import { site } from '@/data/site';
 import { pillars, productsOf, productUrl } from '@/data/catalog';
+import Borde from '@/components/Borde.astro';
 import Figure from '@/components/Figure.astro';
+import simbolo from '@/assets/marca/simbolo-claro.webp';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr theme-dark">
+  <Borde semilla={11} />
   <div class="wrap">
     <div class="ftr-cta grid">
       <div class="ftr-cta-text">
-        <p class="annot">Lámina final · Contacto</p>
-        <h2 class="t-display" data-split>Hagamos que su especialidad <span class="serif-em accent">siga avanzando.</span></h2>
+        <p class="annot">Escríbanos</p>
+        <h2 class="t-display" data-split>¿Qué le gustaría hacer posible <span class="serif-em accent">en su especialidad?</span></h2>
       </div>
       <div class="ftr-cta-side">
-        <p class="t-lead">Una reunión corta para conocer a su organización y escuchar lo que necesita. Después, una propuesta a su medida.</p>
+        <p class="t-lead">Nos gustaría conocer su contexto y conversar sobre cómo podemos ayudarle a lograrlo.</p>
         <div class="ftr-actions">
           <a class="btn" href="/contacto/" data-magnetic>
-            Agendar una reunión
+            Conversemos
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </a>
           <a class="btn btn--ghost" href={site.contact.whatsapp} rel="noopener" target="_blank">WhatsApp</a>
@@ -37,16 +40,28 @@ const year = new Date().getFullYear();
         <p class="t-mono accent">Gen.Health</p>
         <ul>
           <li><a class="link-u" href="/casos/">Casos y resultados</a></li>
-          <li><a class="link-u" href="/nosotros/">Nosotros y principios</a></li>
+          <li><a class="link-u" href="/nosotros/">Nosotros</a></li>
           <li><a class="link-u" href="/contacto/">Contacto</a></li>
         </ul>
         <address class="ftr-contact">
           <span>{site.contact.person}</span>
           <span class="soft">{site.contact.role}</span>
-          <a class="link-u" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          <a class="link-u" href={`mailto:${site.contact.email}`}>{site.contact.email.split('@')[0]}<wbr />@{site.contact.email.split('@')[1]}</a>
           <a class="link-u" href={site.contact.phoneHref}>{site.contact.phone}</a>
         </address>
       </div>
+    </div>
+
+    <div class="ftr-casa">
+      <a class="ftr-geniality" href={site.parent.href}>
+        <img src={simbolo.src} width="56" height="50" alt="" loading="lazy" />
+        <span>La solución de <b>Geniality</b> para la salud</span>
+      </a>
+      <ul>
+        <li><a class="link-u" href="https://magneticevents.co/">Magnetic</a></li>
+        <li><a class="link-u" href="https://kinemo.co/">KINEMO</a></li>
+        <li><a class="link-u" href="https://geniality.com.co/politica-de-datos/">Política de datos</a></li>
+      </ul>
     </div>
 
     <div class="ftr-word" aria-hidden="true">
@@ -55,7 +70,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="ftr-base t-mono soft">
-      <span>© {year} Gen.Health · Línea de salud de {site.legalName}</span>
+      <span>© {year} Gen.Health, de {site.legalName}</span>
       <span>Datos tratados según la Ley 1581 de 2012</span>
       <span>{site.city}, {site.country}</span>
     </div>
@@ -63,7 +78,11 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .ftr { position: relative; padding-top: clamp(80px, 12vw, 180px); overflow: hidden; }
+  .ftr { position: relative; padding-top: clamp(80px, 12vw, 180px); overflow-x: clip; }
+  .ftr-casa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 32px; padding-block: 24px; border-top: 1px solid var(--rule); }
+  .ftr-casa ul { display: flex; flex-wrap: wrap; gap: 10px 26px; color: var(--fg-soft); }
+  .ftr-geniality { display: inline-flex; align-items: center; gap: 14px; font-size: 1.1rem; letter-spacing: -0.02em; }
+  .ftr-geniality:hover b { text-decoration: underline; text-underline-offset: 4px; }
   .ftr-cta { align-items: end; padding-bottom: clamp(60px, 9vw, 140px); }
   .ftr-cta-text { grid-column: 1 / -1; display: grid; gap: 28px; }
   .ftr-cta-side { grid-column: 1 / -1; display: grid; gap: 28px; }
@@ -76,14 +95,15 @@ const year = new Date().getFullYear();
     display: grid; gap: 36px 24px; grid-template-columns: repeat(2, minmax(0, 1fr));
     padding-block: 48px; border-top: 1px solid var(--rule);
   }
-  @media (min-width: 900px) { .ftr-map { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .ftr-map { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .ftr-map { grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.45fr); } }
   .ftr-col { display: grid; gap: 12px; align-content: start; font-size: 0.95rem; }
   .ftr-col ul { display: grid; gap: 6px; color: var(--fg-soft); }
   .ftr-col a:hover { color: var(--fg); }
   .ftr-pillar { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
-  .ftr-contact { font-style: normal; display: grid; gap: 4px; margin-top: 10px; font-size: 0.9rem; }
+  .ftr-contact { overflow-wrap: anywhere; font-style: normal; display: grid; gap: 4px; margin-top: 10px; font-size: 0.9rem; }
   .ftr-word {
-    position: relative; font-weight: 820; letter-spacing: -0.075em; line-height: 0.75;
+    position: relative; overflow: clip; overflow-clip-margin: 20px; font-weight: 820; letter-spacing: -0.075em; line-height: 0.75;
     font-size: clamp(3.6rem, 18.4vw, 21rem); white-space: nowrap; margin-inline: -0.04em;
     padding-top: 40px; user-select: none;
   }

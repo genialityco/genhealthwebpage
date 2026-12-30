@@ -1,7 +1,10 @@
 ---
+import ArteVivo from '@/components/ArteVivo.astro';
 import Figure from '@/components/Figure.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import Rocio from '@/components/Rocio.astro';
 import type { FigureKind, Status } from '@/data/catalog';
+import type { EscenaId } from '@/data/escenas';
 interface Props {
   crumbs: { name: string; href: string }[];
   kicker: string;
@@ -10,45 +13,76 @@ interface Props {
   title: string;
   lead: string;
   figure: FigureKind;
+  /** Con escena, la figura matemática queda detrás, muy tenue. */
+  escena?: EscenaId;
   status?: Status;
   seed?: number;
+  cta?: string;
 }
-const { crumbs, kicker, index = '01', name, title, lead, figure, status, seed } = Astro.props;
+const { crumbs, kicker, index = '01', name, title, lead, figure, escena, status, seed, cta = 'Conversemos' } = Astro.props;
 ---
-<section class="phero theme-dark">
-  <div class="phero-fig" aria-hidden="true" data-speed="0.25">
-    <Figure kind={figure} number={index} seed={seed} spin />
+<section class:list={['phero theme-dark', { 'phero--escena': escena, 'phero--largo': name.length > 14 }]} data-arte={escena ? '' : undefined}>
+  <div class="phero-fig" aria-hidden="true" data-speed={escena ? undefined : '0.25'}>
+    <Figure kind={figure} number={index} seed={seed} annotate={false} spin />
   </div>
+  {escena && <div class="phero-luz"><Rocio color="#ffd7a3" densidad={0.5} /></div>}
   <div class="wrap phero-in">
     <Breadcrumbs items={crumbs} />
-    <div class="phero-meta">
+    <div class="phero-meta" data-despejar>
       <p class="annot">{kicker}</p>
       {status && <span class="chip" data-status={status}><i></i>{status}</span>}
     </div>
-    <p class="phero-name" data-split="chars">{name}</p>
-    <h1 class="t-h2 phero-title" data-split>{title}</h1>
-    <p class="t-lead phero-lead" data-reveal>{lead}</p>
-    <div class="phero-actions" data-reveal>
-      <a class="btn" href="/contacto/" data-magnetic>
-        Solicitar una demostración
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-      </a>
-      <slot name="actions" />
+    <p class="phero-name" data-split="chars" data-despejar>{name}</p>
+    <div class="phero-cuerpo" data-despejar>
+      <h1 class="t-h2 phero-title" data-split data-despejar>{title}</h1>
+      <p class="t-lead phero-lead" data-reveal data-despejar>{lead}</p>
+      <div class="phero-actions" data-reveal data-despejar>
+        <a class="btn" href="/contacto/" data-magnetic>
+          {cta}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+        <slot name="actions" />
+      </div>
     </div>
+    {escena && <ArteVivo escena={escena} class="phero-arte" />}
   </div>
 </section>
 <style>
   .phero { position: relative; overflow: hidden; padding-top: calc(var(--header-h) + 32px); padding-bottom: clamp(64px, 9vw, 140px); min-height: 92svh; display: flex; align-items: flex-end; }
-  .phero-in { position: relative; z-index: 1; display: grid; gap: 22px; }
-  .phero-meta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: clamp(40px, 10vh, 120px); }
+  .phero-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .phero-meta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-self: start; margin-top: clamp(40px, 10vh, 120px); }
   .phero-name {
     font-weight: 820; letter-spacing: -0.07em; line-height: 0.82;
-    font-size: clamp(3.4rem, 14vw, 15rem); color: var(--chloro);
-    margin-left: -0.05em; text-wrap: balance;
+    font-size: clamp(3.4rem, 14vw, 15rem); color: #fff;
+    margin-left: -0.05em; text-wrap: balance; justify-self: start;
   }
+  .phero--largo .phero-name { font-size: clamp(2.7rem, 9.4vw, 10rem); line-height: 0.88; }
+  .phero-cuerpo { display: grid; gap: 22px; justify-items: start; }
   .phero-title { max-width: 20ch; }
   .phero-lead { max-width: 46ch; color: var(--fg-soft); }
   .phero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
   .phero-fig { position: absolute; width: min(110vw, 980px); right: -24vw; top: 2vh; opacity: 0.55; pointer-events: none; }
   @media (min-width: 1000px) { .phero-fig { right: -6vw; top: -6vh; width: min(62vw, 1040px); opacity: 0.8; } }
+
+  /* Con la escena de un producto */
+  .phero--escena { padding-bottom: 0; }
+  .phero--escena .phero-fig { opacity: 0.13; }
+  .phero--escena .phero-meta { margin-top: clamp(14px, 3.4vh, 44px); }
+  .phero--escena .phero-name { font-size: clamp(3.4rem, 11vw, 11.5rem); }
+  .phero--escena.phero--largo .phero-name { font-size: clamp(2.6rem, 6.9vw, 7.4rem); }
+  .phero--escena .phero-title { font-size: clamp(1.9rem, 3.3vw, 3.7rem); line-height: 1; }
+  .phero--escena .phero-lead { font-size: clamp(1.1rem, 1.35vw, 1.35rem); line-height: 1.42; }
+  .phero-luz { position: absolute; z-index: 0; right: -20%; bottom: -14%; width: 110%; opacity: 0.2; pointer-events: none; }
+  .phero-luz :global(.rocio) { width: 100%; }
+  .phero--escena :global(.phero-arte) { width: 100%; height: auto; aspect-ratio: var(--razon); max-height: 440px; margin-top: 18px; margin-bottom: 26px; }
+  @media (min-width: 1000px) {
+    .phero--escena { min-height: 100svh; }
+    .phero--escena .phero-in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 5vw, 96px); grid-template-rows: auto auto auto minmax(clamp(300px, 46vh, 620px), 1fr); min-height: calc(100svh - var(--header-h) - 32px); }
+    .phero--escena .phero-in > :global(:is(nav, .phero-meta, .phero-name)) { grid-column: 1 / -1; }
+    .phero--escena .phero-cuerpo { grid-column: 1; grid-row: 4; align-self: end; padding-bottom: clamp(36px, 6vh, 72px); }
+    .phero--escena :global(.phero-arte) { grid-column: 2; grid-row: 4; align-self: stretch; height: auto; aspect-ratio: auto; max-height: none; margin: 0 0 clamp(20px, 3.4vh, 40px); }
+    /* el dibujo se acomoda al espacio; nunca lo empuja */
+    .phero--escena :global(.phero-arte img) { position: absolute; inset: 0; }
+    .phero-luz { right: -8%; bottom: -26%; width: 62%; opacity: 0.24; }
+  }
 </style>

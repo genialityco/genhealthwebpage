@@ -24,7 +24,7 @@ const organization = {
   url: new URL('/', Astro.site).href,
   logo: new URL('/favicon.svg', Astro.site).href,
   description: site.description,
-  parentOrganization: { '@type': 'Organization', name: site.legalName },
+  parentOrganization: { '@type': 'Organization', name: site.parent.name, url: site.parent.href },
   areaServed: ['CO', 'Latinoamérica'],
   knowsAbout: [
     'Educación médica continua', 'Congresos médicos', 'Inteligencia artificial en salud',

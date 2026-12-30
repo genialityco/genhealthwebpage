@@ -97,13 +97,13 @@ function splits() {
     const inHero = !!el.closest('[data-hero], .phero');
     const split = SplitText.create(el, {
       type: chars ? 'lines,words,chars' : 'lines,words',
-      linesClass: 'split-line',
+      linesClass: 'renglon',
       mask: 'lines',
       autoSplit: true,
       onSplit(self) {
         const targets = chars ? self.chars : self.lines;
         return gsap.from(targets, {
-          yPercent: 110,
+          yPercent: 150,
           rotate: chars ? 6 : 2,
           transformOrigin: '0% 100%',
           duration: chars ? 1.1 : 1.2,
@@ -119,7 +119,10 @@ function splits() {
 }
 
 function reveals() {
-  ScrollTrigger.batch('[data-reveal]', {
+  // Lo de la entrada se muestra al cargar: abajo de la pantalla, los botones esperarían a que alguien se desplazara
+  const entrada = $$('[data-hero] [data-reveal], .phero [data-reveal]');
+  if (entrada.length) gsap.fromTo(entrada, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.3 });
+  ScrollTrigger.batch($$('[data-reveal]').filter((el) => !entrada.includes(el)), {
     start: 'top 90%',
     once: true,
     onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, overwrite: true }),
@@ -235,8 +238,10 @@ function cycle(mm: gsap.MatchMedia) {
     return () => st.kill();
   });
   mm.add('(max-width: 999px)', () => {
-    nodes.forEach((nd) => nd.classList.add('is-on'));
+    nodes.forEach((nd) => nd.classList.remove('is-on'));
     gsap.to(rotor, { rotation: 360, svgOrigin: '0 0', duration: 90, repeat: -1, ease: 'none' });
+    /* los números giran al revés para quedar siempre derechos */
+    gsap.to(nodes.map((nd) => nd.querySelector('text')), { rotation: -360, transformOrigin: '50% 50%', duration: 90, repeat: -1, ease: 'none' });
   });
 }
 
