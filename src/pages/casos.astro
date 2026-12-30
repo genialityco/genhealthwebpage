@@ -39,7 +39,7 @@ const jsonLd = [
           <li id={c.slug} class="case">
             <div class="case-head">
               <span class="t-mono soft">{String(i + 1).padStart(2, '0')} · {c.field}</span>
-              <h2 class="case-client" data-split>{c.client}</h2>
+              <h2 class:list={["case-client", c.client.length > 5 && "case-client--largo"]} data-split>{c.client}</h2>
               <p class="t-h3">{c.title}</p>
               <ul class="case-svc">{c.services.map((s) => <li class="chip"><i></i>{s}</li>)}</ul>
             </div>
@@ -79,11 +79,13 @@ const jsonLd = [
   <CtaBand />
 </Base>
 <style>
-  .clist { display: grid; }
+  .clist { display: grid; grid-template-columns: minmax(0, 1fr); }
   .case { display: grid; gap: 28px; padding-block: clamp(48px, 7vw, 100px); border-top: 1px solid var(--line); scroll-margin-top: 90px; }
-  @media (min-width: 1000px) { .case { grid-template-columns: 5fr 7fr; gap: 64px; } .case-head { position: sticky; top: 110px; align-self: start; } }
+  @media (min-width: 1000px) { .case { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } .case-head { position: sticky; top: 110px; align-self: start; } }
   .case-head { display: grid; gap: 14px; align-content: start; }
   .case-client { font-weight: 820; font-size: clamp(4rem, 12vw, 11rem); letter-spacing: -0.07em; line-height: 0.82; }
+  .case-client--largo { font-size: clamp(3rem, 14vw, 6rem); }
+  @media (min-width: 1000px) { .case-client--largo { font-size: min(6.2vw, 5.7rem); } }
   .case-svc { display: flex; flex-wrap: wrap; gap: 8px; }
   .case-body { display: grid; gap: 22px; align-content: start; }
   .case-num { font-weight: 780; font-size: clamp(3.6rem, 9vw, 8.5rem); letter-spacing: -0.065em; line-height: 0.85; color: var(--leaf); }
